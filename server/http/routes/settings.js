@@ -1,7 +1,7 @@
 import { preferences, save } from '../../storage/repositories/settings.js'
 import { child } from '../../storage/repositories/profiles.js'
 import { replay } from '../../storage/repositories/receipts.js'
-import { validateChanges } from '../../services/preferences.js'
+import { validateChanges, stopFluency } from '../../services/preferences.js'
 import { checkRevision, invalid } from '../errors.js'
 export function settings(ctx) {
   const { actor, db, body, url, req } = ctx
@@ -22,7 +22,8 @@ export function settings(ctx) {
     checkRevision(revision, existing.revision)
     save(db, { ...existing, ...changes })
     const result = { profileId, ...changes, revision: revision + 1 }
-    if (changes.fluencyAllowed === false) result.interruptedSessionId = null
+    if (changes.fluencyAllowed === false)
+      result.interruptedSessionId = stopFluency(ctx, id)
     return [200, result]
   })
 }

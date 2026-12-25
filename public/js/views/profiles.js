@@ -1,3 +1,4 @@
+import { playMenu } from './challenge.js'
 import { screen } from '../navigation.js'
 import { state, message } from '../state.js'
 import { api } from '../api.js'
@@ -28,9 +29,10 @@ export async function home() {
     applySettings(data)
     const area = screen(
       'Bonjour ' + state.child.firstName + ' !',
-      'Choisis tes réglages pour lire et écouter à ton rythme.',
+      'Choisis ton défi. Tu peux avancer à ton rythme.',
     )
-    area.append(action('Mes réglages', () => settings(state.child, home), true))
+    await playMenu(area, home, data)
+    area.append(action('Mes réglages', () => settings(state.child, home)))
     return
   }
   applySettings()

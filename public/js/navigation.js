@@ -2,7 +2,13 @@ import { focusTitle } from './accessibility/focus.js'
 import { silence } from './accessibility/speech.js'
 import { promptAudio } from './components/controls.js'
 import { message, state } from './state.js'
+let cleanup
+export function onLeave(fn) {
+  cleanup = fn
+}
 export function screen(title, instruction, wide = false) {
+  cleanup?.()
+  cleanup = null
   message()
   silence()
   document.querySelector('#lock').hidden = !state.role

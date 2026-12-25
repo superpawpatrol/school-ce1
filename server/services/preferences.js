@@ -17,3 +17,21 @@ export function validateChanges(actor, changes) {
   for (const [key, value] of Object.entries(changes))
     if (!validators[key](value)) invalid()
 }
+
+import { tick } from './play.js'
+import { saveSession } from '../storage/repositories/sessions.js'
+// G10 • la révocation s’applique aussi à une séance en pause.
+export function stopFluency(ctx, profileId) {
+  const s = ctx.db
+    .prepare(
+      "SELECT * FROM sessions WHERE profile_id=? AND ended_at IS NULL AND mode='fluency'",
+    )
+    .get(profileId)
+  if (!s) return null
+  tick(ctx, s)
+  s.mode = 'zen'
+  s.timing = 'partial'
+  s.revision++
+  saveSession(ctx.db, s)
+  return s.id
+}

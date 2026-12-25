@@ -11,14 +11,17 @@ export function silence() {
   listen.setAttribute('aria-pressed', 'false')
   status.textContent = ''
 }
-export function speak(text) {
-  silence()
-  const voice = engine
+export function localVoice() {
+  return engine
     ?.getVoices()
     .find(
       (v) =>
         v.localService && v.lang.replace('_', '-').toLowerCase() === 'fr-fr',
     )
+}
+export function speak(text) {
+  silence()
+  const voice = localVoice()
   if (!voice || !window.SpeechSynthesisUtterance) {
     status.textContent =
       'La voix française locale manque. Demande à un adulte de l’installer. Tu peux continuer à lire.'

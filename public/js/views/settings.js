@@ -65,7 +65,7 @@ export async function settings(child, home) {
     form.append(
       toggle(
         'fluencyAllowed',
-        'Autoriser le choix du mode Fluence',
+        'Autoriser la Fluence pour le calcul (Zen par défaut)',
         data.fluencyAllowed,
       ),
     )

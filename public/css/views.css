@@ -77,3 +77,52 @@ body.wide aside {
     max-width: 700px;
   }
 }
+.score {
+  text-align: center;
+  background: #ffedbb;
+  border-radius: 0.7em;
+  padding: 0.35em;
+}
+.passage,
+.equation {
+  background: #e5f4ed;
+  padding: 0.6em 1em;
+  border-radius: 0.8em;
+}
+.equation {
+  text-align: center;
+  font-size: 1.45em;
+  font-weight: 600;
+  white-space: pre-wrap;
+}
+.guide .passage {
+  background: linear-gradient(to bottom, var(--guide) 0 90%, transparent 90%);
+  background-size: 100% 1lh;
+  background-origin: content-box;
+  padding-block: 0;
+}
+body.wide:has(progress) header {
+  padding-block: 0.5em;
+}
+body.wide:has(progress) main {
+  margin-top: 0.25em;
+}
+#panel:has(progress) {
+  padding-block: 1em;
+  gap: 0.45em;
+}
+#panel:has(progress) :is(form, .stack) {
+  gap: 0.7em;
+}
+@media (max-width: 500px) {
+  .choices button {
+    flex-basis: 100%;
+  }
+  .train button {
+    flex-basis: 3em;
+    padding-inline: 0.35em;
+  }
+  #panel:has(progress) {
+    padding-inline: 0.7em;
+  }
+}

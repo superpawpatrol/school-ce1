@@ -1,4 +1,5 @@
 [
-  ["numbers.compare", "math", "M03", "Comparer et ranger les nombres", 11, 1],
-  ["reading.pronoun", "fr", "F02", "Comprendre les reprises pronominales", 7, 1]
+  ["numbers.compare", "math", "M03", "Le train des nombres", 11, 1, 0],
+  ["reading.pronoun", "fr", "F02", "La piste des indices", 7, 1, 0],
+  ["calculation.tables", "math", "M09", "Les égalités mystères", 14, 2, 1]
 ]

@@ -42,3 +42,24 @@ test('I1-09 G01/G10 • réglages persistants et limites de rôle', async (t) =>
     reopened.close()
   }
 })
+
+import { learner } from '../helpers/fixtures.js'
+test('I2-14 • le retrait de la Fluence en pause conserve le défi et ses étoiles', async (t) => {
+  const s = await server(t),
+    c = await learner(s, true)
+  const row = (await c.start('calculation.tables', 5, 'fluency')).data
+  for (let i = 0; i < 2; i++)
+    row.revision = (await c.answer(row, { value: 987 })).data.revision
+  const paused = (await c.step(row, 'pause')).data
+  await s.login()
+  const res = await s.call('settings', 'PATCH', {
+    profileId: c.id,
+    revision: 2,
+    fluencyAllowed: false,
+  })
+  assert.equal(res.data.interruptedSessionId, paused.id)
+  const fresh = (await s.call('sessions/' + row.id)).data
+  assert.equal(fresh.state, 'paused')
+  assert.equal(fresh.stars, 1)
+  assert.equal(fresh.timing, 'partial')
+})

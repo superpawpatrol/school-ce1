@@ -1,6 +1,6 @@
 # 04 · Plan de développement et de recette de school-ce1
 
-**Version 0.3 • 25 décembre 2026 • Itération 1 livrée • Itérations 2 à 5 non lancées**
+**Version 0.3 • 25 décembre 2026 • Itérations 1 et 2 livrées • Itérations 3 à 5 non lancées**
 
 Ce plan remplace le découpage provisoire 0.2. Il s’appuie sur les copies 0.3 de [la constitution](01-constitution.md), des [spécifications fonctionnelles](02-functional-spec.md) et de [l’architecture](03-architecture-spec.md). Ces trois fichiers ont été relus sur main à la révision b75a6af. Ne pas traiter une proposition de seuil ou de barème comme une exigence scolaire.
 
@@ -16,7 +16,7 @@ Ce plan remplace le découpage provisoire 0.2. Il s’appuie sur les copies 0.3 
 
 ## Lecture du plan
 
-- Sur **80 tâches**, 14 sont réalisées et 66 restent à faire. Le porteur a autorisé uniquement l’itération 1. C06 impose de disposer de la référence fonctionnelle avant de coder. Vérifier la concordance des trois documents 0.3 sur la branche de travail. En cas de manque, rétablir la documentation concernée avant le développement.
+- Sur **80 tâches**, 29 sont réalisées et 51 restent à faire. Les itérations 1 et 2 ont été autorisées. C06 impose de disposer de la référence fonctionnelle avant de coder. Vérifier la concordance des trois documents 0.3 sur la branche de travail. En cas de manque, rétablir la documentation concernée avant le développement.
 - Les chemins partent de la racine. **+** indique les fichiers à créer, **Δ** ceux à modifier. Chaque symbole vaut jusqu’au suivant. Les accolades développent un chemin par nom. Le premier intervenant crée le fichier partagé, les suivants le complètent. La base et ses fichiers temporaires sont produits à l’exécution et restent hors Git.
 - Les dépendances sont cumulatives. Un numéro court reprend l’itération de la ligne, par exemple 03 dans I2-04 signifie I2-03. Les références entre itérations sont écrites en entier. Pour les fichiers partagés, intégrer les changements dans l’ordre du tableau. La clôture de chaque itération conditionne l’ouverture de la suivante.
 - Une référence fonctionnelle dans une ligne lie le travail à la story 0.3. Les références C01 à C06 restent applicables à toutes les tâches. Le tableau final affecte les 99 scénarios à leurs tâches de recette de référence. Une tâche intermédiaire ne clôt pas à elle seule une story transversale.
@@ -68,6 +68,28 @@ Livrer une interface française utilisable depuis le navigateur, sur le serveur 
 ## Itération 2 · Moteur générique et récompenses
 
 Prévoir des activités pilotes M03, M09 et F02 pour exercer le parcours avant les lots disciplinaires. Utiliser une liste simple des activités disponibles jusqu’à la carte de l’itération 5. Les sous-étapes et les réessais gardent le même rang.
+
+### Suivi de livraison
+
+- [x] I2-01 · Valider et figer les exercices
+- [x] I2-02 · Fournir un défi de référence
+- [x] I2-03 · Ouvrir et relire une séance
+- [x] I2-04 · Gérer les transitions et la reprise
+- [x] I2-05 · Construire le QCM visuel
+- [x] I2-06 · Construire le clic-pour-placer
+- [x] I2-07 · Construire la saisie guidée
+- [x] I2-08 · Afficher progression et commandes
+- [x] I2-09 · Corriger et persister les essais
+- [x] I2-10 · Rendre le retour immédiat
+- [x] I2-11 · Adapter les paliers
+- [x] I2-12 · Attribuer les étoiles et les pièces
+- [x] I2-13 · Débloquer les badges
+- [x] I2-14 · Gérer la Fluence volontaire
+- [x] I2-15 · Recetter le défi de bout en bout
+
+[Recette I2 et limites des contrôles](../tests/manual/accessibility.md) · 37 tests cumulés réussis. Parcours des trois pilotes, reprise après coupure et redémarrage, navigation clavier et tactile émulé. Voix française réelle et dispositif tactile physique à qualifier. L’intégration du moteur a également nécessité le raccordement des routes HTTP, de l’accueil enfant, du module vocal et de la suite de vérification du catalogue.
+
+### Détail des tâches
 
 | ID | Travail et références | Fichiers créés ou modifiés | Dépendances | Critère de validation |
 | --- | --- | --- | --- | --- |
@@ -216,4 +238,4 @@ Le suffixe reprend la lettre de la ligne Given/When/Then du document 02. G08-d f
 
 ## Décision de livraison
 
-La recette finale distingue les tests automatisés de la vérification humaine des textes, aides vocales, contrastes et interactions tactiles. Pour chaque anomalie, indiquer l’ID concerné, l’écart et le résultat du nouveau contrôle. Une suite automatisée verte seule ne clôt pas la recette manuelle. L’itération 2 reste en attente du feu vert du porteur.
+La recette finale distingue les tests automatisés de la vérification humaine des textes, aides vocales, contrastes et interactions tactiles. Pour chaque anomalie, indiquer l’ID concerné, l’écart et le résultat du nouveau contrôle. Une suite automatisée verte seule ne clôt pas la recette manuelle. L’itération 3 reste en attente du feu vert du porteur.

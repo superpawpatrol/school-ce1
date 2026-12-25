@@ -1,4 +1,12 @@
 [
-  ["star", "star", "Étoile"],
-  ["coin", "coin", "Pièce"]
+  ["star", "star", "Étoile", null],
+  ["coin", "coin", "Pièce", null],
+  ["badge-numbers.compare", "badge", "Le train des nombres", "numbers.compare"],
+  ["badge-reading.pronoun", "badge", "La piste des indices", "reading.pronoun"],
+  [
+    "badge-calculation.tables",
+    "badge",
+    "Les égalités mystères",
+    "calculation.tables"
+  ]
 ]

@@ -1,0 +1,110 @@
+[
+  {
+    "id": "numbers.compare-1-v1",
+    "skillId": "numbers.compare",
+    "variant": "palier-1",
+    "version": 1,
+    "level": 1,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "numbers.compare",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 11,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "numbers.compare-2-v1",
+    "skillId": "numbers.compare",
+    "variant": "palier-2",
+    "version": 1,
+    "level": 2,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "numbers.compare",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 11,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "numbers.compare-3-v1",
+    "skillId": "numbers.compare",
+    "variant": "palier-3",
+    "version": 1,
+    "level": 3,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "numbers.compare",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 11,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "calculation.tables-1-v1",
+    "skillId": "calculation.tables",
+    "variant": "palier-1",
+    "version": 1,
+    "level": 1,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "calculation.tables",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 14,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "calculation.tables-2-v1",
+    "skillId": "calculation.tables",
+    "variant": "palier-2",
+    "version": 1,
+    "level": 2,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "calculation.tables",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 14,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "calculation.tables-3-v1",
+    "skillId": "calculation.tables",
+    "variant": "palier-3",
+    "version": 1,
+    "level": 3,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "calculation.tables",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 14,
+        "scope": "CE1"
+      }
+    }
+  }
+]

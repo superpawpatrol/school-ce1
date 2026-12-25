@@ -7,6 +7,7 @@ import { send } from './http/json.js'
 import { guard } from './http/csrf.js'
 import { missing } from './http/errors.js'
 export function app({ db, key, origin, now }) {
+  const ticks = new Map()
   const auth = authStore(origin?.startsWith('https:'), now)
   const server = createServer(async (req, res) => {
     res.setHeader('X-Content-Type-Options', 'nosniff')
@@ -25,6 +26,8 @@ export function app({ db, key, origin, now }) {
         missing()
       const url = new URL(req.url, expected)
       const ctx = {
+        ticks,
+        now: now ?? Date.now,
         req,
         res,
         db,
@@ -55,6 +58,7 @@ export function app({ db, key, origin, now }) {
             ? e.message
             : 'Une difficulté est survenue. Réessaie dans un instant.',
           currentRevision: e.currentRevision,
+          sessionId: e.sessionId,
         },
       })
     }

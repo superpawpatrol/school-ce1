@@ -45,3 +45,39 @@ test('I1-07 • une panne ne laisse ni reçu ni mutation', async (t) => {
     0,
   )
 })
+
+import { learner, solution } from '../helpers/fixtures.js'
+test('I2-12 • panne avant étoile, aucun résultat ni reçu partiel', async (t) => {
+  const s = await server(t),
+    c = await learner(s)
+  const row = (await c.start()).data
+  const answer = solution(s.db, row.itemId)
+  s.db.exec(
+    "CREATE TRIGGER panne BEFORE INSERT ON profile_rewards BEGIN SELECT RAISE(ABORT,'Panne simulée'); END",
+  )
+  const headers = { 'idempotency-key': 'after-failure' }
+  assert.equal((await c.answer(row, answer, headers)).status, 500)
+  for (const table of ['attempts', 'profile_rewards'])
+    assert.equal(
+      s.db
+        .prepare('select count(*) from ' + table)
+        .pluck()
+        .get(),
+      0,
+    )
+  assert.equal(
+    s.db
+      .prepare(
+        "select count(*) from request_receipts where request_key='after-failure'",
+      )
+      .pluck()
+      .get(),
+    0,
+  )
+  assert.equal(
+    s.db.prepare('select result from session_items').pluck().get(),
+    null,
+  )
+  s.db.exec('DROP TRIGGER panne')
+  assert.equal((await c.answer(row, answer, headers)).status, 201)
+})

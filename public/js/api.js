@@ -7,8 +7,13 @@ export async function api(path, method = 'GET', body) {
   if (csrf) headers['X-CSRF-Token'] = csrf
   if (body) headers['Content-Type'] = 'application/json'
   const mutation =
-    method === 'PATCH' || (path === 'profiles' && method === 'POST')
-  if (mutation) {
+    method !== 'GET' &&
+    !path.includes('login') &&
+    !path.includes('logout') &&
+    !path.includes('/select')
+  if (body?.action === 'heartbeat')
+    headers['Idempotency-Key'] = crypto.randomUUID()
+  else if (mutation) {
     const intent = JSON.stringify([csrf, path, method, body])
     if (pending?.intent !== intent)
       pending = { intent, key: crypto.randomUUID() }
@@ -34,9 +39,9 @@ export async function api(path, method = 'GET', body) {
       reset()
       location.reload()
     }
-    throw Error(data.error.message)
+    throw Object.assign(Error(data.error.message), { status: response.status })
   }
-  if (mutation || data.csrf) pending = null
+  if ((mutation && body?.action !== 'heartbeat') || data.csrf) pending = null
   if (data.csrf) {
     sessionStorage.setItem('csrf', data.csrf)
     sessionStorage.setItem('role', data.role)
