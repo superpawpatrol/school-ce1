@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { server } from '../helpers/server.js'
-import { learner } from '../helpers/fixtures.js'
+import { returning } from '../helpers/fixtures.js'
 test('I2-01 • la projection avant réponse ne livre ni graine ni correction', async (t) => {
   const s = await server(t),
-    c = await learner(s)
+    c = await returning(s)
   for (const skill of [
     'reading.pronoun',
     'numbers.compare',

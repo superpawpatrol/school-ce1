@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { database } from '../helpers/database.js'
 import { server } from '../helpers/server.js'
-import { learner, finish } from '../helpers/fixtures.js'
+import { returning, finish } from '../helpers/fixtures.js'
 import { publish } from '../../server/storage/repositories/catalog.js'
 import { checkCoverage } from '../../server/pedagogy/french/bank.js'
 import { grade } from '../../server/pedagogy/grading.js'
@@ -135,7 +135,7 @@ test('F12-a/b F13-a/b • affixes, relations et inclusion', () => {
 })
 test('I4-15 • défis de huit questions par objectif corrigé automatiquement', async (t) => {
   const s = await server(t),
-    c = await learner(s)
+    c = await returning(s)
   const catalog = await s.call('exercises?profileId=' + c.id + '&domain=fr')
   assert.equal(new Set(catalog.data.items.map((x) => x.story)).size, 13)
   for (const { skillId, story } of catalog.data.items) {
@@ -147,7 +147,7 @@ test('I4-15 • défis de huit questions par objectif corrigé automatiquement',
 })
 test('F04 • une deuxième séance courte donne accès aux mots suivants', async (t) => {
   const s = await server(t),
-    c = await learner(s)
+    c = await returning(s)
   let row = (await c.start('spelling.dictation')).data
   for (let i = 0; i < 5; i++) {
     const a = (await c.answer(row, { text: 'essai' })).data

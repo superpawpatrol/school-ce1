@@ -6,6 +6,8 @@ test('I1-04 • seule la racine publique est servie', async (t) => {
   for (const path of [
     '/',
     '/js/main.js',
+    '/assets/images/worlds/math.svg',
+    '/assets/images/accessories/chapeau-bleu.svg',
     '/assets/fonts/Atkinson.woff2',
     '/assets/fonts/Lexend.woff2',
   ])

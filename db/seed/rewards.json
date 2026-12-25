@@ -51,5 +51,7 @@
   ["badge-verbs.er.past","badge","Premier groupe · passé composé","verbs.er.past"],
   ["badge-verbs.parts","badge","Infinitif et radical","verbs.parts"],
   ["badge-vocabulary.family","badge","L’arbre des mots","vocabulary.family"],
-  ["badge-vocabulary.meaning","badge","Les cartes de sens","vocabulary.meaning"]
+  ["badge-vocabulary.meaning","badge","Les cartes de sens","vocabulary.meaning"],
+  ["hat","accessory","Chapeau bleu",null,5,"chapeau-bleu"],
+  ["scarf","accessory","Foulard rouge",null,5,"foulard-rouge"]
 ]

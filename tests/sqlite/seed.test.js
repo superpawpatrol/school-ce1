@@ -20,7 +20,7 @@ test('I1-03/05 • catalogue idempotent et premier adulte conservé', async (t) 
   )
   assert.deepEqual(
     db.prepare('SELECT kind FROM rewards ORDER BY kind').pluck().all(),
-    [...Array(51).fill('badge'), 'coin', 'star'],
+    ['accessory', 'accessory', ...Array(51).fill('badge'), 'coin', 'star'],
   )
 })
 

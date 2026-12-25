@@ -1,7 +1,7 @@
 import { check, assert, test, answer, draws, sign } from '../helpers/oracle.js'
 import { additive, groups } from '../../server/pedagogy/math/problems.js'
 import { server } from '../helpers/server.js'
-import { learner } from '../helpers/fixtures.js'
+import { returning } from '../helpers/fixtures.js'
 check('problems.additive', (_, { text }) => {
   const [x, y, z] = text.match(/\d+/g).map(Number)
   return text.includes('perles')
@@ -37,7 +37,7 @@ test('M15-a/b M16-a/b • unités et étapes', () => {
 })
 test('M16-b • un indice, deux étapes, une seule décision SQLite', async (t) => {
   const s = await server(t),
-    c = await learner(s),
+    c = await returning(s),
     row = (await c.start('problems.groups')).data
   const { evaluation, ...q } = groups(draws(1, 4, 1), 3, 4)
   s.db

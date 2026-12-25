@@ -6,17 +6,30 @@ import { available } from '../storage/repositories/catalog.js'
 import { current } from './progress.js'
 import { fail } from '../http/errors.js'
 export function catalog(db, profile, domain) {
+  const history = db
+    .prepare(
+      `SELECT k.id,k.position, max(s.state='completed') AS done,max(s.ended_at IS NULL) AS playing
+ FROM sessions s JOIN skills k ON k.id=s.skill_id WHERE s.profile_id=? AND k.domain_id=? GROUP BY k.id`,
+    )
+    .all(profile, domain)
+  const reached = Math.max(
+    0,
+    ...history.filter((x) => x.done).map((x) => x.position),
+  )
   return db
     .prepare('SELECT * FROM skills WHERE domain_id=? ORDER BY position')
     .all(domain)
     .map((skill) => {
       const level = current(db, profile, skill.id)?.level ?? 1
+      const prior = history.find((x) => x.id === skill.id)
       return {
         skillId: skill.id,
         story: skill.story,
         label: skill.label,
         level,
-        unlocked: true,
+        unlocked: Boolean(prior) || skill.position <= reached + 1,
+        completed: Boolean(prior?.done),
+        inProgress: Boolean(prior?.playing),
         available: available(db, skill.id, level).length > 0,
         fluencyCapable: Boolean(skill.fluency_capable),
       }

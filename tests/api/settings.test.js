@@ -43,10 +43,10 @@ test('I1-09 G01/G10 • réglages persistants et limites de rôle', async (t) =>
   }
 })
 
-import { learner } from '../helpers/fixtures.js'
+import { returning } from '../helpers/fixtures.js'
 test('I2-14 • le retrait de la Fluence en pause conserve le défi et ses étoiles', async (t) => {
   const s = await server(t),
-    c = await learner(s, true)
+    c = await returning(s, true)
   const row = (await c.start('calculation.tables', 5, 'fluency')).data
   for (let i = 0; i < 2; i++)
     row.revision = (await c.answer(row, { value: 987 })).data.revision

@@ -5,6 +5,7 @@
   "type": "module",
   "engines": { "node": ">=24 <25" },
   "scripts": {
+    "db:backup": "node server/scripts/db-backup.js",
     "db:init": "node server/scripts/db-init.js",
     "start": "node server/main.js",
     "test": "node --test"

@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { server } from '../helpers/server.js'
-import { learner, finish, solution } from '../helpers/fixtures.js'
+import { returning, finish, solution } from '../helpers/fixtures.js'
 test('I2-03/04 • bornes, conflit, pause, reprise et abandon', async (t) => {
   const s = await server(t),
-    c = await learner(s)
+    c = await returning(s)
   for (const n of [4, 9, 5.5])
     assert.equal((await c.start('numbers.compare', n)).status, 422)
   const { data: first } = await c.start('reading.pronoun', 8)
@@ -33,7 +33,7 @@ test('I2-03/04 • bornes, conflit, pause, reprise et abandon', async (t) => {
 })
 test('I2-14 G10 • accord, choix volontaire, pause, temps partiel et retrait adulte', async (t) => {
   const s = await server(t),
-    c = await learner(s, true)
+    c = await returning(s, true)
   const zen = (await c.start()).data
   assert.equal(zen.mode, 'zen')
   await c.step(zen, 'abandon')
@@ -66,7 +66,7 @@ test('I2-14 G10 • accord, choix volontaire, pause, temps partiel et retrait ad
 })
 test('I2-15 • 5 et 8 questions, QCM, rangement, saisie, clôtures rejouées', async (t) => {
   const s = await server(t),
-    c = await learner(s)
+    c = await returning(s)
   for (const [skill, size, types] of [
     ['numbers.compare', 5, ['choice', 'order']],
     ['calculation.tables', 8, ['integer']],
@@ -82,7 +82,7 @@ test('I2-15 • 5 et 8 questions, QCM, rangement, saisie, clôtures rejouées', 
 })
 test('I2-08 T01-b • une erreur au rang 3 sur 6 ne déclenche pas la clôture après 5 minutes', async (t) => {
   const s = await server(t),
-    c = await learner(s)
+    c = await returning(s)
   let row = (await c.start('calculation.tables', 6)).data
   for (let i = 0; i < 2; i++) {
     row.revision = (

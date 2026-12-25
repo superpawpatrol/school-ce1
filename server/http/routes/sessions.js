@@ -1,3 +1,4 @@
+import { history } from '../../storage/repositories/reporting.js'
 import { pending } from '../../pedagogy/french/observation.js'
 import { child } from '../../storage/repositories/profiles.js'
 import { replay } from '../../storage/repositories/receipts.js'
@@ -17,7 +18,11 @@ export function sessions(ctx) {
       id ? change(ctx, session(db, actor, id)) : start(ctx),
     )
   }
-  if (id) return [200, summary(db, session(db, actor, id))]
+  if (id) {
+    const data = summary(db, session(db, actor, id))
+    if (actor.role !== 'child') data.items = history(db, id)
+    return [200, data]
+  }
   const profile = url.searchParams.get('profileId')
   if (profile && url.searchParams.get('state') === 'pending')
     return pending(db, actor, profile)

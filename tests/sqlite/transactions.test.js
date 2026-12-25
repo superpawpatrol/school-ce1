@@ -46,10 +46,10 @@ test('I1-07 • une panne ne laisse ni reçu ni mutation', async (t) => {
   )
 })
 
-import { learner, solution } from '../helpers/fixtures.js'
+import { returning, solution } from '../helpers/fixtures.js'
 test('I2-12 • panne avant étoile, aucun résultat ni reçu partiel', async (t) => {
   const s = await server(t),
-    c = await learner(s)
+    c = await returning(s)
   const row = (await c.start()).data
   const answer = solution(s.db, row.itemId)
   s.db.exec(
@@ -80,4 +80,20 @@ test('I2-12 • panne avant étoile, aucun résultat ni reçu partiel', async (t
   )
   s.db.exec('DROP TRIGGER panne')
   assert.equal((await c.answer(row, answer, headers)).status, 201)
+})
+test('I5-04 • panne après débit avant reçu, aucun changement', async (t) => {
+  const s = await server(t),
+    c = await returning(s)
+  const { finish } = await import('../helpers/fixtures.js')
+  await finish(s, c, 'calculation.tables', 7)
+  const wallet = async () => (await s.call('rewards?profileId=' + c.id)).data
+  const before = await wallet()
+  s.db.exec(
+    "CREATE TRIGGER refus BEFORE INSERT ON request_receipts BEGIN SELECT RAISE(ABORT,'Panne simulée'); END",
+  )
+  assert.equal(
+    (await s.call('rewards', 'POST', { rewardId: 'hat' })).status,
+    500,
+  )
+  assert.deepEqual(await wallet(), before)
 })

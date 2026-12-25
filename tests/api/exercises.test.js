@@ -41,3 +41,38 @@ test('I3-23 • terminer les 22 défis via HTTP et vérifier les gains', async (
   assert.equal(wallet.stars, 110)
   assert.equal(wallet.coins, 110)
 })
+test('G02-a/b • chaque monde ouvre sa première mission et une correction suffit pour avancer', async (t) => {
+  const s = await server(t),
+    c = await learner(s)
+  const map = async (domain) =>
+    (await s.call('exercises?profileId=' + c.id + '&domain=' + domain)).data
+      .items
+  for (const domain of ['math', 'fr'])
+    assert.deepEqual(
+      (await map(domain)).filter((x) => x.unlocked).map((x) => x.skillId),
+      [domain === 'fr' ? 'reading.pronoun' : 'numbers.compare'],
+    )
+  assert.equal((await c.start('calculation.tables')).status, 409)
+  let row = (await c.start('numbers.compare')).data
+  const { solution } = await import('../helpers/fixtures.js')
+  for (let i = 0; i < 5; i++) {
+    const correct = solution(s.db, row.itemId)
+    if (i === 0 || i === 2) {
+      const wrong = { choice: correct.choice === 's0' ? 's1' : 's0' }
+      row.revision = (await c.answer(row, wrong)).data.revision
+      row.revision = (await c.answer(row, wrong)).data.revision
+    } else row.revision = (await c.answer(row, correct)).data.revision
+    row = (await c.step(row, i === 4 ? 'complete' : 'next')).data
+  }
+  assert.equal(row.stars, 5)
+  assert.equal(row.coinsGranted, 5)
+  assert.equal((await map('fr')).filter((x) => x.unlocked).length, 1)
+  const items = await map('math')
+  assert.ok(
+    items[0].completed &&
+      items[0].unlocked &&
+      items[1].unlocked &&
+      !items[2].unlocked,
+  )
+  assert.equal((await c.start(items[1].skillId)).status, 201)
+})

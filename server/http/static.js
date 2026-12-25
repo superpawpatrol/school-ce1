@@ -3,6 +3,7 @@ import { join, extname, sep } from 'node:path'
 import { root } from '../config.js'
 import { missing } from './errors.js'
 const types = {
+  '.svg': 'image/svg+xml',
   '.html': 'text/html',
   '.js': 'text/javascript',
   '.css': 'text/css',

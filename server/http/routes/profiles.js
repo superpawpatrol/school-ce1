@@ -5,7 +5,7 @@ import {
   requireAdult,
   insertChild,
 } from '../../storage/repositories/profiles.js'
-import { nameOf } from '../../services/identity.js'
+import { nameOf, canEquip } from '../../services/identity.js'
 import { replay } from '../../storage/repositories/receipts.js'
 export function profiles(ctx) {
   const { db, actor, auth, req, body, path } = ctx
@@ -45,13 +45,16 @@ export function profiles(ctx) {
   fields(body, ['avatar', 'firstName', 'revision'])
   if ('firstName' in body) requireAdult(actor)
   if (!('avatar' in body || 'firstName' in body)) invalid()
-  // Seul le compagnon gratuit existe avant la boutique de l’itération 5.
-  if ('avatar' in body && body.avatar !== 'renard') denied()
+  if ('avatar' in body && !canEquip(db, id, body.avatar)) denied()
   return replay(ctx, () => {
     checkRevision(body.revision, current.revision)
     db.prepare(
-      'UPDATE profiles SET first_name=?,revision=revision+1 WHERE id=?',
-    ).run('firstName' in body ? nameOf(body.firstName) : current.firstName, id)
+      'UPDATE profiles SET first_name=?,avatar=?,revision=revision+1 WHERE id=?',
+    ).run(
+      'firstName' in body ? nameOf(body.firstName) : current.firstName,
+      body.avatar ?? current.avatar,
+      id,
+    )
     return [200, child(db, actor, id)]
   })
 }

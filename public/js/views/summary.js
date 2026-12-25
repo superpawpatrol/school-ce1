@@ -1,3 +1,4 @@
+import { badgeCard } from '../components/avatar.js'
 import { screen } from '../navigation.js'
 import { action } from '../components/controls.js'
 export function summary(s, home) {
@@ -22,14 +23,6 @@ export function summary(s, home) {
     note.textContent = 'Lectures en attente de ton adulte : ' + s.pending
     area.append(note)
   }
-  for (const badge of s.badgeDetails) {
-    const p = document.createElement('p')
-    p.textContent =
-      'Badge obtenu : ' +
-      badge.label +
-      ' · ' +
-      new Date(badge.date).toLocaleDateString('fr-FR')
-    area.append(p)
-  }
+  for (const badge of s.badgeDetails) area.append(badgeCard(badge))
   area.append(action('Mon carnet', home, true))
 }

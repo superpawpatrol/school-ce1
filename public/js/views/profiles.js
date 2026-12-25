@@ -1,3 +1,4 @@
+import { dashboard } from './dashboard.js'
 import { playMenu } from './challenge.js'
 import { screen } from '../navigation.js'
 import { state, message } from '../state.js'
@@ -29,7 +30,8 @@ export async function home() {
     applySettings(data)
     const area = screen(
       'Bonjour ' + state.child.firstName + ' !',
-      'Choisis ton défi. Tu peux avancer à ton rythme.',
+      'Choisis ton monde. Tu peux avancer à ton rythme.',
+      true,
     )
     await playMenu(area, home, data)
     area.append(action('Mes réglages', () => settings(state.child, home)))
@@ -65,6 +67,7 @@ export async function home() {
         state.role = 'child'
         await home()
       }),
+      action('Bilan de ' + name, () => dashboard(child, home, observations)),
       action('Lectures de ' + name, () => observations(child)),
       action('Réglages de ' + name, () => settings(child, home)),
     )

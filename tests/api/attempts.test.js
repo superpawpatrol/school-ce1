@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { server } from '../helpers/server.js'
-import { learner, solution } from '../helpers/fixtures.js'
+import { returning, solution } from '../helpers/fixtures.js'
 test('I2-09 T02 • erreur, nouvel essai aidé et rejeu après coupure', async (t) => {
   const s = await server(t),
-    c = await learner(s),
+    c = await returning(s),
     row = (await c.start()).data
   assert.equal((await c.answer(row, { value: '' })).status, 422)
   assert.equal(s.db.prepare('select count(*) from attempts').pluck().get(), 0)
@@ -27,7 +27,7 @@ test('I2-09 T02 • erreur, nouvel essai aidé et rejeu après coupure', async (
 })
 test('I2-10 T02-c • deux erreurs, correction retrouvée et rang inchangé', async (t) => {
   const s = await server(t),
-    c = await learner(s),
+    c = await returning(s),
     row = (await c.start()).data
   for (let i = 1; i <= 2; i++) {
     const a = (await c.answer(row, { value: 900 })).data
@@ -41,7 +41,7 @@ test('I2-10 T02-c • deux erreurs, correction retrouvée et rang inchangé', as
 })
 test('I2-09 T02-b • 8 + 5, réponse 12, passage par 10 et réussite aidée', async (t) => {
   const s = await server(t),
-    c = await learner(s)
+    c = await returning(s)
   const row = (await c.start()).data
   const { calculation } =
     await import('../../server/pedagogy/math/calculation.js')
@@ -62,7 +62,7 @@ test('I2-09 T02-b • 8 + 5, réponse 12, passage par 10 et réussite aidée', a
 })
 test('F01 F03-a/b • consigne neutre, cible aidée et reprise du texte identique', async (t) => {
   const s = await server(t),
-    c = await learner(s)
+    c = await returning(s)
   for (const [skill, audio, result] of [
     ['reading.sounds', false, 'independent'],
     ['reading.sounds', true, 'audio_only'],
@@ -91,7 +91,7 @@ test('F01 F03-a/b • consigne neutre, cible aidée et reprise du texte identiqu
 })
 test('F04-a/b • accents en NFC et réécoutes sans essai ni aide', async (t) => {
   const s = await server(t),
-    c = await learner(s)
+    c = await returning(s)
   let row = (await c.start('spelling.dictation')).data
   assert.equal((await c.answer(row, { text: ' ' })).status, 422)
   const first = (await c.answer(row, { text: 'ecole' })).data
@@ -118,7 +118,7 @@ test('F04-a/b • accents en NFC et réécoutes sans essai ni aide', async (t) =
 })
 test('F03-c G09-b • dépôt, droits, grille unique datée, ancien palier et gains', async (t) => {
   const s = await server(t),
-    c = await learner(s)
+    c = await returning(s)
   let row = (await c.start('reading.oral')).data
   const list = () => s.call('sessions?state=pending&profileId=' + c.id)
   const rubric = { accuracy: true, expression: true, punctuation: true }

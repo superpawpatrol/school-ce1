@@ -130,3 +130,16 @@ export async function finish(s, client, skillId, size) {
   )
   return { ...completed.data, types }
 }
+// Profil de reprise des itérations précédentes. Les deux mondes ont déjà été parcourus.
+export async function returning(s, fluency = false) {
+  const c = await learner(s, fluency)
+  for (const domain of ['math', 'fr']) {
+    s.db
+      .prepare(
+        `INSERT INTO sessions(id,profile_id,skill_id,state,size,started_at,ended_at)
+ SELECT ?,?,id,'completed',5,'1969-12-01T00:00:00.000Z','1969-12-01T00:01:00.000Z' FROM skills WHERE domain_id=? ORDER BY position DESC LIMIT 1`,
+      )
+      .run('prior-' + domain + '-' + c.id, c.id, domain)
+  }
+  return c
+}

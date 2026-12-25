@@ -2,52 +2,6 @@ import { action } from '../components/controls.js'
 import { node } from './diagram.js'
 import { guide } from '../accessibility/reading-guide.js'
 import { speak, localVoice } from '../accessibility/speech.js'
-import { screen } from '../navigation.js'
-
-export function frenchMenu(items, home, choose) {
-  function list(title, filter, back) {
-    const area = screen(title, 'Choisis ton défi.')
-    for (const item of items.filter(filter))
-      area.append(action(item.label, () => choose(item)))
-    area.append(action('Retour', back))
-  }
-  function verbs() {
-    const area = screen('Conjugaison', 'Choisis une famille de verbes.')
-    for (const [name, id] of [
-      ['Être', 'etre'],
-      ['Avoir', 'avoir'],
-      ['Premier groupe', 'er'],
-    ]) {
-      area.append(
-        action(name, () =>
-          list(name, (x) => x.skillId.startsWith('verbs.' + id + '.'), verbs),
-        ),
-      )
-    }
-    const parts = items.find((x) => x.skillId === 'verbs.parts')
-    if (parts) area.append(action(parts.label, () => choose(parts)))
-    area.append(action('Retour', topics))
-  }
-  function topics() {
-    const area = screen('Français', 'Choisis un thème.')
-    for (const [name, lo, hi] of [
-      ['Lecture', 1, 3],
-      ['Orthographe', 4, 6],
-      ['Grammaire', 7, 10],
-      ['Conjugaison', 11, 11],
-      ['Vocabulaire', 12, 13],
-    ]) {
-      const belongs = (x) =>
-        Number(x.story.slice(1)) >= lo && Number(x.story.slice(1)) <= hi
-      if (items.some(belongs))
-        area.append(
-          action(name, lo === 11 ? verbs : () => list(name, belongs, topics)),
-        )
-    }
-    area.append(action('Mon carnet', home))
-  }
-  return topics
-}
 
 export function reading(area, item, mark) {
   const { text } = item.stimulus

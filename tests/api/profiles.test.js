@@ -105,3 +105,30 @@ test('I1-07/08 • contrôle du périmètre avant la restitution du reçu', asyn
   s.db.prepare('DELETE FROM supervision WHERE child_id=?').run(id)
   assert.equal((await rename()).status, 404)
 })
+test('G07-a/b • enseignant restreint, code erroné et ancien jeton', async (t) => {
+  const s = await server(t)
+  await s.login()
+  const a = await s.create(),
+    b = await s.create()
+  s.db.prepare("UPDATE profiles SET role='teacher' WHERE id='other'").run()
+  s.db
+    .prepare("INSERT INTO supervision(adult_id,child_id) VALUES('other',?)")
+    .run(a.id)
+  await s.call('profiles/login', 'POST', { adultId: 'other', code: '104972' })
+  const path = 'dashboard?profileId='
+  assert.equal((await s.call(path + a.id)).status, 200)
+  assert.equal((await s.call(path + b.id)).status, 404)
+  const old = s.credentials()
+  await s.call('profiles/' + a.id + '/select', 'POST')
+  assert.equal((await s.call(path + a.id, 'GET', undefined, old)).status, 401)
+  assert.equal(
+    (
+      await s.call('profiles/login', 'POST', {
+        adultId: 'other',
+        code: '999000',
+      })
+    ).status,
+    401,
+  )
+  assert.equal((await s.call(path + a.id)).status, 403)
+})

@@ -1,4 +1,7 @@
-import { reading, frenchMenu, proof } from '../renderers/reading.js'
+import { world } from './map.js'
+import { avatar } from '../components/avatar.js'
+import { shop, collection } from './shop.js'
+import { reading, proof } from '../renderers/reading.js'
 import { dictation } from '../renderers/dictation.js'
 import { accents } from '../renderers/input.js'
 import { diagram, fraction } from '../renderers/diagram.js'
@@ -15,87 +18,69 @@ import { feedback, praise } from '../components/feedback.js'
 import { choice } from '../renderers/choice.js'
 import { sorting } from '../renderers/sorting.js'
 import { input } from '../renderers/input.js'
-import { speak } from '../accessibility/speech.js'
+import { speak, localVoice } from '../accessibility/speech.js'
 import { summary } from './summary.js'
 
 export async function playMenu(area, home, settings) {
   const profile = 'profileId=' + state.child.id
   const open = await api('sessions?' + profile + '&state=open')
-  if (open.items.length) {
-    area.append(
-      action('Retrouver mon défi', () => challenge(open.items[0], home), true),
-    )
-  } else {
-    for (const domain of ['math', 'fr']) {
-      const { items } = await api('exercises?' + profile + '&domain=' + domain)
-      if (domain === 'math') {
-        const themes = [
-          ['Nombres', 1, 5],
-          ['Fractions', 6, 8],
-          ['Calcul', 9, 14],
-          ['Problèmes', 15, 16],
-          ['Mesures', 17, 19],
-          ['Espace et données', 20, 22],
-        ]
-        function topics() {
-          const pane = screen('Mathématiques', 'Choisis un thème.')
-          for (const [name, min, max] of themes)
-            pane.append(
-              action(name, () => {
-                const list = screen(name, 'Choisis ton défi.')
-                for (const skill of items
-                  .filter((x) => x.available)
-                  .sort((a, b) => a.story.localeCompare(b.story))) {
-                  const n = Number(skill.story.slice(1))
-                  if (n >= min && n <= max)
-                    list.append(
-                      action(
-                        skill.label,
-                        () => configure(skill, home, settings),
-                        true,
-                      ),
-                    )
-                }
-                list.append(action('Retour', topics))
-              }),
+  const active = open.items[0]
+  const resume = () => challenge(active, home)
+  if (active) area.append(action('Retrouver mon défi', resume, true))
+  const worlds = document.createElement('div')
+  worlds.className = 'pair'
+  for (const domain of ['math', 'fr']) {
+    const { items } = await api('exercises?' + profile + '&domain=' + domain)
+    worlds.append(
+      world(
+        domain,
+        items,
+        (skill) => {
+          if (active) {
+            message(
+              'Reprends ton défi en cours avant de commencer une autre mission.',
             )
-          pane.append(action('Mon carnet', home))
-        }
-        if (items.some((x) => x.available))
-          area.append(action('Mathématiques', topics, true))
-        continue
-      }
-      const available = items.filter((x) => x.available)
-      if (available.length)
-        area.append(
-          action(
-            'Français',
-            frenchMenu(available, home, (skill) =>
-              configure(skill, home, settings),
-            ),
-            true,
-          ),
-        )
-    }
+            return
+          }
+          configure(skill, home, settings)
+        },
+        home,
+        resume,
+      ),
+    )
   }
   const wallet = await api('rewards?' + profile)
-  const score = document.createElement('p')
-  score.className = 'score'
-  score.textContent =
-    '★ ' +
-    wallet.stars +
-    ' étoiles · ' +
-    wallet.coins +
-    ' pièces · ' +
-    wallet.badges.length +
-    ' badges'
-  area.append(score)
+  const menu = document.createElement('div')
+  menu.className = 'row'
+  const buddy = action('Mon renard · ' + wallet.coins + ' pièces', () =>
+    shop(home),
+  )
+  buddy.prepend(avatar(state.child.avatar))
+  menu.append(
+    buddy,
+    action(
+      '★ ' +
+        wallet.stars +
+        ' étoiles · Mes badges (' +
+        wallet.badges.length +
+        ')',
+      () => collection(wallet, home),
+    ),
+  )
+  area.append(worlds, menu)
 }
 function configure(skill, home, settings) {
   const area = screen(
     skill.label,
     'Choisis la longueur de ton défi. Tu peux faire une pause à tout moment.',
   )
+  if (skill.story === 'F04' && !localVoice()) {
+    message(
+      'La voix française locale manque. Demande à un adulte de l’installer.',
+    )
+    area.append(action('Choisir un autre défi', home, true))
+    return
+  }
   const form = document.createElement('form')
   form.innerHTML =
     '<label>Nombre de questions<select name="size"><option>5</option><option>6</option><option>7</option><option>8</option></select></label>'

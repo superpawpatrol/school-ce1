@@ -1,3 +1,4 @@
+import { report } from './routes/dashboard.js'
 import { rewards } from './routes/rewards.js'
 import { attempts } from './routes/attempts.js'
 import { sessions } from './routes/sessions.js'
@@ -11,8 +12,10 @@ const routes = [
   [/^\/api\/exercises(?:\/[\w-]+)?$/, ['GET'], exercises],
   [/^\/api\/sessions$/, ['GET', 'POST'], sessions],
   [/^\/api\/sessions\/[\w-]+$/, ['GET', 'PATCH'], sessions],
-  [/^\/api\/attempts(?:\/observations)?$/, ['POST'], attempts],
-  [/^\/api\/rewards$/, ['GET'], rewards],
+  [/^\/api\/attempts$/, ['GET', 'POST'], attempts],
+  [/^\/api\/attempts\/observations$/, ['POST'], attempts],
+  [/^\/api\/dashboard$/, ['GET'], report],
+  [/^\/api\/rewards$/, ['GET', 'POST'], rewards],
   [/^\/api\/profiles$/, ['GET', 'POST'], profiles],
   [/^\/api\/profiles\/(login|logout)$/, ['POST'], profiles],
   [/^\/api\/profiles\/[\w-]+\/select$/, ['POST'], profiles],
@@ -29,6 +32,16 @@ export async function route(ctx) {
     fail(405, 'METHOD', 'Méthode non autorisée.')
   }
   const params = {
+    '/api/dashboard': [
+      'profileId',
+      'skillId',
+      'domain',
+      'from',
+      'to',
+      'cursor',
+      'limit',
+    ],
+    '/api/attempts': ['sessionId'],
     '/api/settings': ['profileId'],
     '/api/exercises': ['profileId', 'domain'],
     '/api/sessions': ['profileId', 'state'],

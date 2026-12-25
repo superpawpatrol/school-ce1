@@ -37,10 +37,34 @@ export function totals(db, profileId, sessionId = null) {
     .get(...args)
   const badgeDetails = db
     .prepare(
-      'SELECT p.reward_id AS id,r.label,p.granted_at AS date FROM profile_rewards p JOIN rewards r ON r.id=p.reward_id' +
+      'SELECT p.reward_id AS id,r.label,r.skill_id AS skillId,p.granted_at AS date FROM profile_rewards p JOIN rewards r ON r.id=p.reward_id' +
         where +
         " AND p.kind='badge' ORDER BY p.granted_at",
     )
     .all(...args)
+    .map((b) => ({
+      ...b,
+      reason:
+        'Au palier 3, au moins quatre réussites sans aide sur cinq, dont la dernière, sur deux défis ou plus et au moins trois exercices différents.',
+    }))
   return { stars, coins, badges: badgeDetails.map((b) => b.id), badgeDetails }
+}
+export function stock(db, profile) {
+  return db
+    .prepare(
+      `SELECT id,asset,label,cost,EXISTS(SELECT 1 FROM profile_rewards p WHERE p.profile_id=? AND p.reward_id=r.id) AS owned FROM rewards r WHERE kind='accessory' ORDER BY cost,id`,
+    )
+    .all(profile)
+    .map((r) => ({ ...r, owned: Boolean(r.owned) }))
+}
+export function debit(db, profile, article) {
+  db.prepare(
+    "INSERT INTO profile_rewards(id,profile_id,reward_id,kind,coin_delta,granted_at) VALUES(?,?,?,'accessory',?,?)",
+  ).run(
+    randomUUID(),
+    profile,
+    article.id,
+    -article.cost,
+    new Date().toISOString(),
+  )
 }

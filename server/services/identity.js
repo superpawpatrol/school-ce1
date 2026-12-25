@@ -1,3 +1,4 @@
+import { stock } from '../storage/repositories/rewards.js'
 import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto'
 import { invalid } from '../http/errors.js'
 export function nameOf(value) {
@@ -20,4 +21,10 @@ export function matches(code, stored) {
   const [salt, expected] = (stored ?? '').split(':')
   const actual = scryptSync(code, salt || 'unknown', 64)
   return !!expected && timingSafeEqual(actual, Buffer.from(expected, 'hex'))
+}
+export function canEquip(db, id, avatar) {
+  return (
+    avatar === 'renard' ||
+    stock(db, id).some((r) => r.owned && r.asset === avatar)
+  )
 }

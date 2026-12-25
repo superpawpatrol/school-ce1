@@ -1,13 +1,13 @@
 import { submit } from '../pedagogy/french/observation.js'
 import { randomUUID } from 'node:crypto'
-import { invalid, denied, checkRevision, fields } from '../http/errors.js'
+import { invalid, denied, fail, checkRevision, fields } from '../http/errors.js'
 import {
   latest,
   conflict,
   summary,
   saveSession,
 } from '../storage/repositories/sessions.js'
-import { createItem } from './catalog.js'
+import { createItem, catalog } from './catalog.js'
 import { pay } from './rewards.js'
 
 export function start(ctx) {
@@ -40,7 +40,15 @@ export function start(ctx) {
       .get(skillId, actor.id)
   )
     denied()
-  if (!db.prepare('SELECT 1 FROM skills WHERE id=?').get(skillId)) invalid()
+  const skill = db
+    .prepare('SELECT domain_id FROM skills WHERE id=?')
+    .get(skillId)
+  if (!skill) invalid()
+  if (
+    !catalog(db, actor.id, skill.domain_id).find((x) => x.skillId === skillId)
+      ?.unlocked
+  )
+    fail(409, 'LOCKED', 'Termine la mission précédente pour ouvrir celle-ci.')
   const id = randomUUID()
   db.prepare(
     "INSERT INTO sessions(id,profile_id,skill_id,state,mode,size,started_at,timing) VALUES(?,?,?,'active',?,?,?,?)",

@@ -19,8 +19,8 @@ export function seed(db) {
       ).run(...row)
     for (const row of entries('rewards'))
       db.prepare(
-        'INSERT INTO rewards(id,kind,label,skill_id) VALUES(?,?,?,?) ON CONFLICT(id) DO NOTHING',
-      ).run(...row)
+        'INSERT INTO rewards(id,kind,label,skill_id,cost,asset) VALUES(?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING',
+      ).run(...row.slice(0, 4), row[4] ?? 0, row[5] ?? null)
     const bank = ['reading', 'spelling', 'grammar', 'vocabulary'].flatMap(
       (file) => entries('french/' + file),
     )

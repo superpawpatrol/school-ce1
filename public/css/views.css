@@ -322,3 +322,137 @@ form.first-step > button:last-child {
   flex: 1 0 2.45em;
   padding: 0.2em;
 }
+.world {
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0 0 0.75em;
+  gap: 0.22em;
+}
+.world img {
+  width: 100%;
+  display: block;
+  margin-bottom: 0.3em;
+}
+.world strong {
+  font-size: 1.15em;
+}
+.world:nth-child(2) {
+  background: #f3e5f6;
+  color: var(--ink);
+}
+.avatar {
+  width: 8em;
+  max-width: 100%;
+  display: grid;
+  margin: auto;
+}
+.avatar img {
+  grid-area: 1/1;
+  width: 100%;
+}
+button .avatar {
+  width: 3.4em;
+  flex: none;
+  margin: 0;
+}
+.missions {
+  display: grid;
+  gap: 0.6em;
+  position: relative;
+}
+.missions:before {
+  content: '';
+  position: absolute;
+  inset: 1em auto 1em 2.45em;
+  border-left: 4px dashed var(--rule);
+}
+.missions button {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3em minmax(0, 1fr);
+  text-align: left;
+  gap: 0 0.55em;
+}
+.missions button:disabled {
+  background: #f4efe5;
+  color: var(--ink);
+  opacity: 1;
+  cursor: default;
+}
+.missions button span:last-child {
+  font-weight: 400;
+}
+.number {
+  grid-row: span 2;
+  text-align: center;
+  background: #ffdd91;
+  border-radius: 50%;
+  line-height: 2.5em;
+  width: 2.5em;
+  color: var(--ink);
+}
+.badge-card,
+.report {
+  background: var(--mint);
+  padding: 1em;
+  border-radius: 1em;
+}
+.badge-card img {
+  width: 4em;
+  float: left;
+  margin-right: 0.8em;
+}
+.report summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 44px;
+}
+.report > * + * {
+  margin: 0.5em 0 0;
+}
+.report button {
+  width: 100%;
+}
+.filters {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr));
+}
+.filters label,
+.filters input {
+  min-width: 0;
+}
+@media (max-width: 520px) {
+  .world img {
+    max-height: 6em;
+    object-fit: cover;
+  }
+  .pair:has(.world) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .missions button {
+    padding-inline: 0.35em;
+  }
+  .missions:before {
+    left: 1.7em;
+  }
+}
+.row:has(.avatar) button {
+  flex-basis: 15em;
+}
+button:has(.avatar) {
+  flex-wrap: wrap;
+}
+.missions button span {
+  min-width: 0;
+}
+.report .passage {
+  white-space: pre-wrap;
+}
+@media (max-width: 440px) {
+  .missions button {
+    grid-template-columns: 2.5em minmax(0, 1fr);
+  }
+  .row:has(.avatar) button {
+    flex-basis: 100%;
+  }
+}
