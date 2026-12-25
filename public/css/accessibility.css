@@ -33,3 +33,22 @@
   background: linear-gradient(to bottom, var(--guide) 0 90%, transparent 90%);
   background-size: 100% 1lh;
 }
+/* Le trait repère la ligne même sans perception des couleurs. */
+body .passage.guided-lines {
+  background:
+    linear-gradient(var(--guide), var(--guide)) 0 var(--line-top) / 100% 1lh
+      no-repeat,
+    var(--mint);
+  position: relative;
+}
+.passage.guided-lines::before {
+  content: '';
+  position: absolute;
+  top: var(--line-top);
+  left: 0;
+  height: 1lh;
+  border-left: 0.22em solid var(--ink);
+}
+.guided-lines .reading-focus {
+  background: transparent;
+}

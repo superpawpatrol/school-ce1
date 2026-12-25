@@ -9,7 +9,7 @@ export function action(label, fn, primary = false) {
   return el
 }
 export async function run(fn, el) {
-  if (el.disabled) return
+  if (el.disabled || el.getAttribute('aria-disabled') === 'true') return
   el.disabled = true
   message()
   try {

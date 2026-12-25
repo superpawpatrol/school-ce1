@@ -43,11 +43,14 @@ export function speak(text) {
     if (current !== speech) return
     stop.hidden = true
     current = null
-    if (event.type === 'error')
+    if (event.type === 'error') {
+      listen.setAttribute('aria-pressed', 'false')
       status.textContent =
         'La lecture est indisponible. Tu peux continuer à lire.'
+    }
   }
   engine.speak(speech)
+  return true
 }
 // Le prochain clic ou appui clavier écoute le libellé, sans soumettre le formulaire.
 export function setupSpeech() {
@@ -56,18 +59,23 @@ export function setupSpeech() {
     const active = listen.getAttribute('aria-pressed') === 'true'
     silence()
     if (!active) {
-      speak(
-        'Écouter un bouton. Choisis un bouton pour entendre son nom. Pour arrêter la lecture, utilise le bouton Arrêter la lecture.',
+      if (
+        !speak(
+          'Écouter un bouton. Choisis une commande pour entendre son nom. Pour arrêter la lecture, utilise le bouton Arrêter la lecture.',
+        )
       )
+        return
       listen.setAttribute('aria-pressed', 'true')
       status.textContent =
-        'Choisis le bouton à écouter. Son action sera suspendue.'
+        'Choisis la commande à écouter. Son action sera suspendue.'
     }
   }
   document.addEventListener(
     'click',
     (event) => {
-      const button = event.target.closest('button')
+      const button = event.target.closest(
+        'button, summary, input, select, label',
+      )
       if (
         button &&
         button !== listen &&
@@ -76,7 +84,17 @@ export function setupSpeech() {
       ) {
         event.preventDefault()
         event.stopImmediatePropagation()
-        speak(button.getAttribute('aria-label') || button.innerText)
+        const label = button.closest('label')
+        const name =
+          button.getAttribute('aria-label') ||
+          (label
+            ? Array.from(label.childNodes)
+                .filter((n) => n.nodeType === 3)
+                .map((n) => n.textContent)
+                .join(' ')
+                .trim()
+            : button.innerText)
+        speak(name || 'Champ de saisie')
       }
     },
     true,

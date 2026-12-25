@@ -1,5 +1,5 @@
 import { action } from '../components/controls.js'
-import { node } from './diagram.js'
+import { node, viewport } from './diagram.js'
 export function time(
   area,
   {
@@ -23,7 +23,7 @@ export function time(
     output = node('output'),
     controls = node('div', '', 'row')
   dial.append(short, long)
-  area.append(dial, output, controls)
+  area.append(viewport(dial, 'Horloge'), output, controls)
   let minutes = 0
   function paint() {
     const n = read ? angle * 2 : (start ?? 0) + minutes

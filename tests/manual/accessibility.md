@@ -192,3 +192,21 @@ Le verdict par cas combine les suites automatisées et les parcours consignés c
 | G10-a | OK | I5-08 · Sessions et réglages | Zen seul est disponible. La vitesse n’influence ni progression ni récompense. |
 | G10-b | OK | I5-08 · Sessions et réglages | Le défi reste en Zen. |
 | G10-c | OK | I5-08 · Sessions et réglages | Arrêter la mesure, masquer le chronomètre et conserver les réponses. Le relevé partiel reste identifié comme tel. |
+
+## Lot B · Accessibilité · 25 décembre 2026
+
+Base GitHub `39c8756`. Les contrôles ci-dessous portent sur les modifications du lot B. Sous Debian 13, `node --test` donne 102 réussites, zéro échec et zéro test ignoré. Les parcours Chromium sont distincts des tests Node.
+
+| Audit | Parcours de contrôle | Résultat |
+| --- | --- | --- |
+| AUD-A01 · T01-a | Sur la carte, activer « Écouter un bouton » puis presser Entrée sur une mission verrouillée. Essayer de la lancer au toucher. | Le nom et le statut sont lus. La carte reste affichée. Les cartes de rangement déjà posées utilisent la même protection. |
+| AUD-A02 · T01-d, F03 | Activer le guidage du profil, ouvrir « La piste des indices », avancer d’une ligne dans une phrase longue puis changer la largeur et appliquer un zoom CSS de 200 %. Mettre en pause, reprendre puis écouter la phrase suivante. | Le repère conserve sa position dans le texte. Le fond et le trait suivent la ligne, le soulignement suit la phrase. La voix simulée reçoit la phrase sélectionnée. |
+| AUD-A03 · T01-c | Sans voix locale, activer « Écouter un bouton ». | Le message d’indisponibilité reste visible et le mode d’écoute est inactif. |
+| AUD-A04 · C02.1 | À 320 puis 390 pixels CSS, rendre les 176 présentations de maths et les 696 projections de français par largeur avec API simulée. Régler la taille à 32 px et l’espacement à 0,12 em. | Sur 1 744 rendus, minimum mesuré de 32 px, interligne 1,6 et espacement de 3,84 px. Aucun débordement horizontal de la page. Les schémas larges disposent d’un défilement local. Une commande de consigne et un appel fr-FR simulé par rendu. |
+| AUD-A05 · T01-d | Bloquer tour à tour la police choisie, à 320 pixels. | Lexend prend le relais d’Atkinson et réciproquement. |
+| AUD-A06 · C02.3 | Dans le bilan, activer l’écoute et presser Entrée sur un résumé de section. | Le libellé est prononcé sans modifier l’état ouvert ou fermé. |
+| AUD-A07 · C02.3 | Qualification physique | En attente sur le poste cible. |
+
+### Contrôle restant sur le poste de l’enfant
+
+Avec le serveur local joignable et Internet coupé, écouter puis arrêter une consigne, une phrase et une dictée. Vérifier la prononciation, le débit et l’absence de double lecture. Au doigt, écouter une mission verrouillée, parcourir les lignes et les phrases, agrandir le texte et manipuler les schémas larges. Vérifier le confort avec l’enfant. Consigner appareil, navigateur, voix, date et résultat avant de lever AUD-A07.

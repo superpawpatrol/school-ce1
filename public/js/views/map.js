@@ -38,7 +38,10 @@ export function world(domain, items, choose, home, resume) {
       const btn = action('', () =>
         mission.inProgress ? resume() : choose(mission),
       )
-      btn.disabled = !mission.available || !mission.unlocked
+      btn.setAttribute(
+        'aria-disabled',
+        String(!mission.available || !mission.unlocked),
+      )
       btn.append(
         node('span', first + i + 1, 'number'),
         node('span', mission.label),

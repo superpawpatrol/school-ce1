@@ -59,7 +59,7 @@ button[aria-pressed='true'] {
   padding: 0 0.32em;
 }
 .tools button {
-  font-size: max(18px, 0.9em);
+  font-size: var(--size);
 }
 #message:not(:empty),
 #voice:not(:empty) {
@@ -117,7 +117,7 @@ progress::-webkit-progress-value {
 .choices button[aria-pressed='true']::before {
   content: '✓';
 }
-.train button:disabled {
+.train button[aria-disabled='true'] {
   background: #e8e6db;
   color: #445056;
   border: 2px dashed #657f7c;

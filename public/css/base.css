@@ -8,7 +8,6 @@ body {
   color: var(--ink);
   font:
     var(--size)/var(--leading) var(--font),
-    Atkinson,
     sans-serif;
   overflow-wrap: anywhere;
 }
@@ -33,7 +32,7 @@ p {
 h1 {
   font-size: clamp(1.35em, 3.8vw, 2em);
   line-height: var(--leading);
-  letter-spacing: 0.025em;
+  letter-spacing: var(--spacing);
 }
 h1:focus {
   outline: none;

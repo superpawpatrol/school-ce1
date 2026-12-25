@@ -195,6 +195,7 @@ export async function challenge(s, home) {
     true,
   )
   progress(area, s)
+  let disposeGuide
   const tools = document.createElement('div')
   tools.className = 'row'
   if (terminal) {
@@ -215,7 +216,7 @@ export async function challenge(s, home) {
     const { stimulus } = item
     if (item.domain === 'fr') {
       if (item.type !== 'dictation')
-        reading(area, item, () =>
+        disposeGuide = reading(area, item, () =>
           interact(async () => {
             Object.assign(s, await update('target_audio'))
             return !closed
@@ -324,6 +325,7 @@ export async function challenge(s, home) {
   }
   document.addEventListener('visibilitychange', hide)
   onLeave(() => {
+    disposeGuide?.()
     closed = true
     clearInterval(heartbeat)
     clearInterval(timer)

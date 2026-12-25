@@ -38,7 +38,7 @@ export function sorting(area, item) {
   })
   function refresh() {
     tokens.forEach((b, i) => {
-      b.disabled = placed.includes(options[i])
+      b.setAttribute('aria-disabled', String(placed.includes(options[i])))
       b.setAttribute('aria-pressed', selected === options[i])
       slots[i].textContent = placed[i]?.label ?? 'Place ' + (i + 1)
       slots[i].setAttribute(

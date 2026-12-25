@@ -5,6 +5,15 @@ export function node(tag, text = '', cls = '') {
   e.textContent = text
   return e
 }
+// Préserver les distances entre repères quand la police grandit.
+export function viewport(content, label) {
+  const box = node('div', '', 'visual-scroll')
+  box.tabIndex = 0
+  box.setAttribute('role', 'group')
+  box.setAttribute('aria-label', label)
+  box.append(content)
+  return box
+}
 function band(d, a = 0, interactive = false) {
   const el = node('div', '', 'band')
   for (let i = 0; i < d; i++) {
@@ -53,7 +62,7 @@ export function fraction(
     }
   }
   const el = band(d, op === '−' ? a : 0, true)
-  area.append(el)
+  area.append(viewport(el, 'Parts à colorier'))
   return () => ({
     numerator: el.querySelectorAll('[aria-pressed=true]').length,
     denominator: d,
@@ -113,7 +122,7 @@ function graph(area, kind, { values, step }) {
     }
     add([0, '', '', ''])
   }
-  area.append(table)
+  area.append(viewport(table, 'Données'))
 }
 export function diagram(area, { stimulus: { kind, data }, hint }) {
   if (!data) return
@@ -152,7 +161,7 @@ export function diagram(area, { stimulus: { kind, data }, hint }) {
       ].forEach((label, i) =>
         line.append(node('span', i === index && i ? '◆' : label)),
       )
-      area.append(line)
+      area.append(viewport(line, 'Droite graduée'))
       break
     }
     case 'rank': {
@@ -166,7 +175,7 @@ export function diagram(area, { stimulus: { kind, data }, hint }) {
         }
         file.append(row)
       }
-      area.append(file)
+      area.append(viewport(file, 'File'))
       break
     }
     case 'fractionBars': {
@@ -211,7 +220,7 @@ export function diagram(area, { stimulus: { kind, data }, hint }) {
         }),
       )
       paint()
-      area.append(tray, controls)
+      area.append(viewport(tray, 'Rangées'), controls)
       break
     }
     case 'story':

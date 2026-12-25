@@ -22,7 +22,7 @@ export function reading(area, item, mark) {
   controls.append(action('Écouter le texte', () => play(text)))
   area.append(controls)
   if (['F02', 'F03'].includes(item.story))
-    guide(controls, passage, play, item.itemId)
+    return guide(controls, passage, play, item.itemId)
 }
 export function proof(area, item) {
   const p = node('p', '', 'passage')

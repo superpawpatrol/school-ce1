@@ -1,5 +1,5 @@
 import { action } from '../components/controls.js'
-import { node } from './diagram.js'
+import { node, viewport } from './diagram.js'
 export function input(area, item) {
   const label = document.createElement('label')
   label.textContent = 'Ta réponse'
@@ -58,7 +58,7 @@ export function columns(
       return field
     })
   })
-  area.append(table)
+  area.append(viewport(table, 'Calcul posé'))
   return () => {
     const values = rows.slice(1).map((row) => {
       if (row.every((f) => !f.value) || row.some((f) => !/^\d?$/.test(f.value)))

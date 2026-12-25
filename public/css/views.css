@@ -264,7 +264,7 @@ form.first-step > button:last-child {
     table-layout: fixed;
   }
   .chart:not(.board, .pose) {
-    font-size: 18px;
+    font-size: var(--size);
   }
   .chart:not(.board, .pose) tr > :first-child {
     width: 32%;
@@ -275,14 +275,11 @@ form.first-step > button:last-child {
   .chart .bar {
     line-height: 1.5;
   }
-  .tray {
-    letter-spacing: 0.03em;
-  }
   .axis {
-    font-size: 18px;
+    font-size: var(--size);
   }
   .band button {
-    font-size: 18px;
+    font-size: var(--size);
   }
 }
 .overlay .band:last-child {
@@ -307,7 +304,6 @@ form.first-step > button:last-child {
   }
   .chart.bars th {
     padding: 0;
-    letter-spacing: 0.025em;
   }
   .chart.table th:first-child {
     width: 36%;
@@ -373,7 +369,7 @@ button .avatar {
   text-align: left;
   gap: 0 0.55em;
 }
-.missions button:disabled {
+.missions button[aria-disabled='true'] {
   background: #f4efe5;
   color: var(--ink);
   opacity: 1;
@@ -455,4 +451,36 @@ button:has(.avatar) {
   .row:has(.avatar) button {
     flex-basis: 100%;
   }
+}
+.visual-scroll {
+  min-width: 0;
+  overflow-x: auto;
+  padding: 6px;
+}
+.visual-scroll .axis {
+  min-width: 10em;
+  padding-bottom: 0.3em;
+}
+.axis span {
+  white-space: nowrap;
+}
+.visual-scroll .chart:not(.board, .pose) {
+  min-width: 15em;
+}
+.visual-scroll .pose,
+.visual-scroll .board,
+.visual-scroll .dial {
+  min-width: 12em;
+}
+.visual-scroll .band button {
+  min-width: max(44px, 1.5em);
+}
+.tray > div {
+  white-space: nowrap;
+}
+.file span {
+  min-width: 1.1em;
+}
+.visual-scroll .file {
+  min-width: 11em;
 }

@@ -1,5 +1,5 @@
 import { action } from '../components/controls.js'
-import { node } from './diagram.js'
+import { node, viewport } from './diagram.js'
 export function grid(
   area,
   {
@@ -54,7 +54,7 @@ export function grid(
     action('Tourner à droite', () => move('right')),
   )
   area.append(
-    table,
+    viewport(table, 'Quadrillage'),
     status,
     controls,
     action('Repartir du début', () => {
