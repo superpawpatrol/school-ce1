@@ -1,0 +1,21 @@
+[Unit]
+Description=School CE1 - Mon carnet
+After=network.target
+
+[Service]
+Type=simple
+User=school-ce1
+Group=school-ce1
+WorkingDirectory=/srv/school-ce1
+ExecStart=/usr/bin/node /srv/school-ce1/server/main.js
+UMask=0077
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/school-ce1/data
+
+[Install]
+WantedBy=multi-user.target

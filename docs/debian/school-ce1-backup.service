@@ -1,0 +1,15 @@
+[Unit]
+Description=Sauvegarde SQLite de School CE1
+
+[Service]
+Type=oneshot
+User=school-ce1
+Group=school-ce1
+WorkingDirectory=/srv/school-ce1
+ExecStart=/usr/bin/node /srv/school-ce1/server/scripts/db-backup.js /var/backups/school-ce1
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/school-ce1/data /var/backups/school-ce1

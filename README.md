@@ -2,9 +2,26 @@
 
 Application locale de mathématiques et de français pour un enfant de CE1 accompagné par un adulte. Deux mondes, 51 objectifs, des défis de 5 à 8 questions et un bilan par profil. L’interface et les polices sont servies localement. Le serveur Node.js 24 utilise HTTP natif et SQLite via better-sqlite3. Le navigateur exécute des modules JavaScript sans compilation.
 
+## Par où commencer ?
+
+| Votre besoin | Guide |
+| --- | --- |
+| Accompagner un enfant dès aujourd’hui | [Guide du parent en cinq minutes](docs/parents.md) |
+| Régler la lecture, les pauses ou le mode Zen | [Réglages expliqués et illustrés](docs/parents.md#2-essayer-les-réglages-ensemble) |
+| Installer la voix française et tester une dictée | [Voix locale sur ordinateur ou tablette](docs/voix.md) |
+| Comprendre les résultats et choisir le prochain défi | [Lire le bilan](docs/parents.md#4-lire-le-bilan-et-choisir-la-prochaine-séance) |
+| Tester sur un seul ordinateur | [Démarrage manuel](#démarrer-sur-debian-13) |
+| Installer un serveur permanent et raccorder une tablette | [Debian 13, systemd, HTTPS et sauvegardes](docs/debian.md) |
+
+**Premier essai pour le parent.** Connectez-vous, créez un carnet, choisissez **Réglages** puis **Ouvrir** à côté du prénom. Commencez par cinq questions en Zen. Pour retrouver les résultats, choisissez **Verrouiller**, reconnectez-vous puis ouvrez **Bilan**. Les captures utilisent un profil fictif.
+
+[![Exemple de lecture guidée avec Lina](docs/images/lecture.png)](docs/parents.md)
+
 ## Démarrer sur Debian 13
 
-Utiliser un compte local dédié, sans droits administrateur, dans son répertoire privé. Prérequis installés avant de commencer : Git, Node.js 24.x avec npm, espace inscriptible sur disque local et navigateur récent. En cas de compilation du pilote natif, prévoir Python 3, make, g++ et les en-têtes Node 24. Le clonage et la première installation demandent l’accès au dépôt et au registre npm, ou des copies déjà disponibles.
+Ce parcours lance le serveur dans le terminal. Pour une installation permanente neuve sous `/srv`, commencez directement par le [guide du serveur](docs/debian.md) afin de ne pas créer deux bases.
+
+Utiliser un compte local dédié, sans droits administrateur, dans son répertoire privé. Prévoyez Git, Node.js 24.x avec npm, de l’espace inscriptible sur disque local et un navigateur récent. Contrôlez la version de Node avant de poursuivre avec npm. En cas de compilation du pilote natif, prévoir Python 3, make, g++ et les en-têtes Node 24. Le clonage et la première installation demandent l’accès au dépôt et au registre npm, ou des copies déjà disponibles.
 
 ```bash
 umask 077
@@ -27,7 +44,7 @@ Ouvrir [Mon carnet sur cet ordinateur](http://127.0.0.1:3000). Se connecter, cr�
 
 ### Actualiser une installation existante
 
-Depuis le dépôt, préserver le fichier `.env` existant. Avant de changer le code, arrêter le service et conserver une copie privée complète de `data/`, de la configuration et de la révision actuelle. Sur une version antérieure à l’itération 5, la commande de sauvegarde intégrée peut manquer.
+Si systemd gère le service, suivre les [consignes de mise à jour du serveur](docs/debian.md#5-mettre-à-jour-sans-lancer-une-deuxième-instance). Depuis le dépôt, préserver le fichier `.env` existant. Avant de changer le code, arrêter le service et conserver une copie privée complète de `data/`, de la configuration et de la révision actuelle. Sur une version antérieure à l’itération 5, la commande de sauvegarde intégrée peut manquer.
 
 ```bash
 umask 077
@@ -48,7 +65,7 @@ Les migrations vérifient leurs empreintes. L’amorçage complète le catalogue
 
 - `PORT` vaut 3000 par défaut. Pour changer de port en HTTP, adapter aussi `ORIGIN` dans `.env` avec le même port et l’adresse 127.0.0.1. Redémarrer après modification.
 - Pour une tablette du réseau privé, prévoir un nom DNS local et un proxy HTTPS sur la machine du service, avec certificat reconnu par la tablette. Transmettre les requêtes à `http://127.0.0.1:3000` en préservant Host avec son port public éventuel et Origin. Déclarer par exemple `ORIGIN=https://ecole.maison.test` sans chemin ni barre finale. Garder l’accès restreint au réseau privé. Éviter la journalisation des données enfant et des requêtes d’API. Ne pas exposer ce service sur Internet.
-- L’utilisation quotidienne fonctionne sans Internet lorsque le serveur reste accessible. Installer une voix française locale fr-FR sur **l’appareil de lecture**. Vérifier la consigne et « Écouter un bouton ». Le prochain appui prononce son libellé sans agir. Échap coupe la voix. Sans voix locale, choisir une autre activité. Aucune synthèse distante de secours.
+- L’utilisation quotidienne fonctionne sans Internet lorsque le serveur reste accessible. Installer une voix française locale fr-FR sur **l’appareil de lecture**. Vérifier la consigne et « Écouter un bouton ». Le prochain appui prononce son libellé sans agir. Échap coupe la voix. Sans voix locale, la préparation de la dictée propose de vérifier la voix ou de passer à la prochaine mission disponible sans consommer d’essai. Aucune synthèse distante de secours.
 - Le mode Zen est initial. Dans les réglages adultes, autoriser éventuellement la Fluence. L’enfant doit la choisir au départ d’un défi compatible. Une révocation arrête le chronomètre et laisse une mesure partielle.
 
 ## Utiliser le carnet
@@ -70,7 +87,7 @@ umask 077
 npm run db:backup -- "$HOME/sauvegardes-ce1"
 ```
 
-Conserver le chemin affiché, le code correspondant, le verrou npm et la configuration séparément. Prévoir une seconde copie sur un support privé distinct. Il n’y a pas de purge automatique.
+Conserver le chemin affiché, la révision Git correspondante, le fichier package-lock.json et la configuration séparément. Prévoir une seconde copie sur un support privé distinct. Il n’y a pas de purge automatique.
 
 ### Contrôler une copie isolée
 
@@ -93,6 +110,15 @@ PORT=3100 ORIGIN=http://127.0.0.1:3100 npm start
 Sur [la copie de contrôle](http://127.0.0.1:3100), comparer bilan, soldes, préférences et rang du défi suspendu. Arrêter la copie. Pour la remise en service, arrêter l’instance principale, archiver intégralement son ancien `data/`, créer un répertoire privé vide puis y remettre les deux fichiers de la sauvegarde vérifiée. Ne pas mélanger de vieux fichiers WAL avec la copie. Relancer `npm run db:init` et `npm start` avec la configuration d’origine.
 
 ## Tests et dépannage
+
+Pour la qualification du lot C sur Linux x64, exécuter les commandes suivantes depuis le dépôt après `npm ci`. Les dépendances de test navigateur restent facultatives pour jouer.
+
+```bash
+npm ci --prefix tests/e2e
+npm run test:lot-c
+```
+
+Le rapport est généré dans `tests/reports/lot-c.json`. Voir le [protocole](tests/e2e/README.md) et les [preuves des 99 scénarios](tests/manual/lot-c.md). La synthèse simulée et le toucher émulé ne permettent pas de conclure sur l’appareil de l’enfant.
 
 - `node --test` ou `npm test` utilise des bases temporaires. `node --test tests/sqlite/restore.test.js` contrôle la restauration. Les manipulations navigateur sont documentées séparément dans la [recette](tests/manual/accessibility.md).
 - Si le pilote natif échoue, vérifier Node 24, l’architecture et les outils de compilation, puis réinstaller les dépendances sur la machine cible. Ne pas transférer des modules compilés pour une autre plateforme.

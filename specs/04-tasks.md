@@ -309,3 +309,15 @@ La recette finale distingue les tests automatisés de la vérification humaine d
 - [x] AUD-S02 · Rapprocher les 99 identifiants de 02, des tâches et des critères de recette, puis associer les tests exécutés et leur révision ou empreinte.
 
 [Protocole reproductible du lot C](../tests/e2e/README.md). La validation de la constitution reste du ressort du porteur. Le lot C ne prononce pas la recette finale.
+
+## Lot D · Documentation familiale et exploitation locale
+
+- [x] AUD-R01 · T01, F04. [Voix française](../docs/voix.md), installation, diagnostic et essai hors Internet.
+- [x] AUD-R02 · G01, G02. [Guide du parent](../docs/parents.md) accessible depuis le README.
+- [x] AUD-R03 · C02, C03. Exemples de réglages et parcours Zen avec pause et reprise.
+- [x] AUD-R04 · C05, G07. [Serveur et tablette](../docs/debian.md) avec exemple HTTPS local.
+- [x] AUD-R05 · G08, G09. Exemple de bilan, filtres, quatre statuts et grille de lecture.
+- [x] AUD-R06 et AUD-D03 · C05. Modèles systemd, sauvegarde quotidienne, rétention manuelle et essai de restauration.
+- [x] AUD-R07 · C01. Cinq captures sur données fictives, de la création du carnet au bilan.
+
+Contrôles sur Debian 13.7 avec Node 24, copie vierge, double initialisation et restauration isolée. Caddy 2.6.2 a validé le modèle. L’essai HTTPS en boucle locale sur le port 8443 a inclus une connexion adulte et un cookie Secure. Vérification statique des unités avec le chemin Node du banc. Le démarrage par systemd, le déclenchement planifié, le DNS familial et la confiance sur tablette restent à vérifier sur l’installation cible. La réserve AUD-A07 est inchangée.
