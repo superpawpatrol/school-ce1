@@ -42,7 +42,7 @@ export function fraction(
   },
 ) {
   if (kind === 'share') {
-    area.append(band(d, a))
+    area.append(viewport(band(d, a), 'Parts égales'))
     const fields = [
       'Numérateur · parts coloriées',
       'Dénominateur · toutes les parts',
@@ -179,9 +179,9 @@ export function diagram(area, { stimulus: { kind, data }, hint }) {
       break
     }
     case 'fractionBars': {
-      const pair = node('div', '', 'stack')
+      const pair = node('div', '', 'stack fraction-pair')
       pair.append(band(d, a), band(e, b))
-      area.append(pair)
+      area.append(viewport(pair, 'Bandes à comparer'))
       if (hint)
         area.append(
           action('Superposer les bandes', () => {

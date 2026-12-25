@@ -12,7 +12,8 @@
     "start": "node server/main.js",
     "test": "node --test",
     "test:e2e": "node --test tests/e2e/browser.mjs",
-    "test:lot-c": "node tests/qualification.mjs"
+    "test:lot-c": "node tests/qualification.mjs",
+    "test:lot-e": "node tests/qualification.mjs --final"
   },
   "dependencies": {
     "better-sqlite3": "13.2.0"

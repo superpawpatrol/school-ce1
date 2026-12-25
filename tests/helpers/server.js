@@ -6,8 +6,12 @@ import { login, adults } from './fixtures.js'
 export async function server(t) {
   const { db, file } = database(t)
   adults(db)
+  return serveTestDatabase(t, db, file)
+}
+
+export async function serveTestDatabase(t, db, file, key = randomBytes(32)) {
   let time = 0
-  const http = app({ db, key: randomBytes(32), now: () => time })
+  const http = app({ db, key, now: () => time })
   http.listen(0, '127.0.0.1')
   await once(http, 'listening')
   t.after(() => {

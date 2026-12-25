@@ -27,3 +27,11 @@ Chaque test utilise un profil fictif et une base SQLite temporaire. Pour les deu
 - G07-b. Retarder une réponse réelle du catalogue français et verrouiller le carnet. Aucune requête de récompenses ne doit ensuite partir.
 
 Les événements de console de niveau erreur, exceptions de page, échecs réseau et réponses HTTP de statut 400 ou plus font échouer ces parcours. Les requêtes externes sont bloquées et signalées. Les refus HTTP attendus restent testés séparément dans les tests API. Les deux commandes de recette ne couvrent pas les appareils physiques. La voix et le toucher sont simulés. Suivre la [recette AUD-A07](../manual/accessibility.md) avant de valider le poste cible.
+
+## Lot E · Qualification étendue
+
+Après les deux installations ci-dessus, lancer `npm run test:lot-e` depuis la racine. La commande inclut les contrôles du lot C et ajoute les mesures de rendu du lot E. Le rapport distinct `tests/reports/lot-e.json` contient les résultats et les cas, les mesures par largeur dans `screens`, les scénarios à confirmer sur appareil dans `physicalChecks` et les réserves dans `pending`. Le champ `success` indique uniquement la réussite automatique.
+
+Pour chaque largeur, les tests préparent 696 entrées de français et 528 questions de maths (22 objectifs, trois paliers, huit rangs, graines fixes). Les mesures portent sur les textes visibles du panneau de question. Les appels à la voix sont simulés. Le test de rendu injecte les projections publiques dans le navigateur, tandis que les cinq parcours interactifs utilisent le serveur réel. Les essais de repli retirent la police principale de la pile. Un schéma peut défiler dans sa propre zone, la page doit garder sa largeur.
+
+Le test de reprise utilise un dossier temporaire, une base de test et la commande d’initialisation du dépôt. Les répertoires de sauvegarde sont supprimés à la fin du test. La procédure ne touche pas à la base familiale. [Décision de recette et contrôles sur appareil](../../docs/recette-finale.md).

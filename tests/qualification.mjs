@@ -22,7 +22,9 @@ function filesIn(dir) {
       return x.isDirectory() ? filesIn(path) : [path]
     })
 }
-const output = 'tests/reports/lot-c.json'
+const final = process.argv.includes('--final')
+const output = final ? 'tests/reports/lot-e.json' : 'tests/reports/lot-c.json'
+process.env.CE1_SCREEN_TESTS = final ? '1' : '0'
 mkdirSync('tests/reports', { recursive: true })
 rmSync(output, { force: true })
 const cases = new Map()
@@ -99,6 +101,7 @@ const report = {
   arch: process.arch,
   chromium: null,
   results: [],
+  screens: [],
   cases: Object.fromEntries(cases),
   reserve: 'AUD-A07',
 }
@@ -111,6 +114,8 @@ for (const files of [
   for await (const { type, data } of run({ files })) {
     if (type === 'test:stdout' && data.message.startsWith('Chromium '))
       report.chromium = data.message.trim()
+    if (type === 'test:stdout' && data.message.startsWith('SCREEN '))
+      report.screens.push(JSON.parse(data.message.slice(7)))
     if (!['test:pass', 'test:fail'].includes(type)) continue
     const ok = type === 'test:pass' && !data.skip && !data.todo
     const proof = {
@@ -159,6 +164,17 @@ for (const id of [
     failed = true
     console.error('Preuve navigateur manquante', id)
   }
+}
+if (final) {
+  const widths = report.screens.map((s) => s.width).sort((a, b) => a - b)
+  if (widths.join(',') !== '320,390,768,1280') {
+    failed = true
+    console.error('Matrice de rendus incomplète', widths)
+  }
+  report.physicalChecks = [...cases]
+    .filter(([, v]) => v.manual === 'Appareil requis')
+    .map(([id]) => id)
+  report.pending = ['AUD-A07', 'AUD-S03', 'AUD-F04', 'AUD-M03']
 }
 report.success = !failed && Boolean(report.chromium)
 writeFileSync(output, JSON.stringify(report, null, 2) + '\n')

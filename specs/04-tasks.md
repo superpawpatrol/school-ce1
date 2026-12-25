@@ -321,3 +321,13 @@ La recette finale distingue les tests automatisés de la vérification humaine d
 - [x] AUD-R07 · C01. Cinq captures sur données fictives, de la création du carnet au bilan.
 
 Contrôles sur Debian 13.7 avec Node 24, copie vierge, double initialisation et restauration isolée. Caddy 2.6.2 a validé le modèle. L’essai HTTPS en boucle locale sur le port 8443 a inclus une connexion adulte et un cookie Secure. Vérification statique des unités avec le chemin Node du banc. Le démarrage par systemd, le déclenchement planifié, le DNS familial et la confiance sur tablette restent à vérifier sur l’installation cible. La réserve AUD-A07 est inchangée.
+
+## Lot E · Qualification finale
+
+- [x] E01 · C01–C06, I5-10 à I5-13. Rapprocher les 99 critères, les tâches et les tests. Faire échouer la qualification technique si une preuve manque.
+- [x] E02 · T01-d, M06 et M07. Contrôler les projections à 320, 390, 768 et 1 280 px. Préserver la largeur commune des deux bandes à comparer sous agrandissement.
+- [x] E03 · T01-b, G01-a, G09-a. Restaurer la base, relancer deux fois l’initialisation et reprendre la question suspendue sur une nouvelle instance.
+- [x] E04 · I5-13. [Consigner le verdict et les réserves](../docs/recette-finale.md). La réussite technique ne vaut pas acceptation sans réserve.
+- [ ] AUD-A07 · Vérifier la voix française réelle et le toucher physique sur le poste cible.
+- [ ] AUD-S03 · Consigner la décision du porteur concernant la constitution 0.3.
+- [ ] AUD-F04 et AUD-M03 · Consigner séparément la relecture pédagogique indépendante et l’observation des durées avec l’enfant.

@@ -1,3 +1,4 @@
+import { profiles, inspect } from './screens.mjs'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -304,3 +305,12 @@ test(
     assert.ok(await page.locator('[name=adultId]').isVisible())
   },
 )
+
+if (process.env.CE1_SCREEN_TESTS === '1') {
+  for (const profile of profiles) {
+    test('T01-d • projections à ' + profile.width + ' px', async (t) => {
+      const metrics = await inspect(await open(t), profile)
+      console.log('SCREEN ' + JSON.stringify(metrics))
+    })
+  }
+}

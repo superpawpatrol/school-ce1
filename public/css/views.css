@@ -484,3 +484,8 @@ button:has(.avatar) {
 .visual-scroll .file {
   min-width: 11em;
 }
+/* M06–M07 : conserver le même tout et la place des dix marques au zoom. */
+.visual-scroll > .band:has(> span),
+.fraction-pair {
+  min-width: 12em;
+}
