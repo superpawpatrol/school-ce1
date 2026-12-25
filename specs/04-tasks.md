@@ -1,8 +1,8 @@
 # 04 · Plan de développement et de recette de school-ce1
 
-**Version 0.3 • 25 décembre 2026 • Itérations 1 à 4 livrées • Itération 5 non lancée**
+**Version 0.3 • 25 décembre 2026 • Itérations 1 à 5 livrées • Recette sur banc**
 
-Ce plan remplace le découpage provisoire 0.2. Il s’appuie sur les copies 0.3 de [la constitution](01-constitution.md), des [spécifications fonctionnelles](02-functional-spec.md) et de [l’architecture](03-architecture-spec.md). Ces trois fichiers ont été relus sur main à la révision 8988c4c. Ne pas traiter une proposition de seuil ou de barème comme une exigence scolaire.
+Ce plan remplace le découpage provisoire 0.2. Il s’appuie sur les copies 0.3 de [la constitution](01-constitution.md), des [spécifications fonctionnelles](02-functional-spec.md) et de [l’architecture](03-architecture-spec.md). Ces trois fichiers ont été relus sur main à la révision d9b8874. Ne pas traiter une proposition de seuil ou de barème comme une exigence scolaire.
 
 ## Livraisons
 
@@ -16,7 +16,7 @@ Ce plan remplace le découpage provisoire 0.2. Il s’appuie sur les copies 0.3 
 
 ## Lecture du plan
 
-- Sur **80 tâches**, 67 sont réalisées et 13 restent à faire. Les itérations 1 à 4 ont été autorisées. C06 impose de disposer de la référence fonctionnelle avant de coder. Vérifier la concordance des trois documents 0.3 sur la branche de travail. En cas de manque, rétablir la documentation concernée avant le développement.
+- Sur **80 tâches**, 80 sont réalisées. Les cinq itérations ont été autorisées. C06 impose de disposer de la référence fonctionnelle avant de coder. Vérifier la concordance des trois documents 0.3 sur la branche de travail. En cas de manque, rétablir la documentation concernée avant le développement.
 - Les chemins partent de la racine. **+** indique les fichiers à créer, **Δ** ceux à modifier. Chaque symbole vaut jusqu’au suivant. Les accolades développent un chemin par nom. Le premier intervenant crée le fichier partagé, les suivants le complètent. La base et ses fichiers temporaires sont produits à l’exécution et restent hors Git.
 - Les dépendances sont cumulatives. Un numéro court reprend l’itération de la ligne, par exemple 03 dans I2-04 signifie I2-03. Les références entre itérations sont écrites en entier. Pour les fichiers partagés, intégrer les changements dans l’ordre du tableau. La clôture de chaque itération conditionne l’ouverture de la suivante.
 - Une référence fonctionnelle dans une ligne lie le travail à la story 0.3. Les références C01 à C06 restent applicables à toutes les tâches. Le tableau final affecte les 99 scénarios à leurs tâches de recette de référence. Une tâche intermédiaire ne clôt pas à elle seule une story transversale.
@@ -207,6 +207,22 @@ Pour chaque tâche F, alimenter la banque SQLite via le seed versionné, renseig
 
 ## Itération 5 · Aventure, suivi et qualification
 
+- [x] I5-01 · Afficher la carte des deux mondes
+- [x] I5-02 · Personnaliser le compagnon
+- [x] I5-03 · Rendre la collection consultable
+- [x] I5-04 · Sécuriser les achats fictifs
+- [x] I5-05 · Ouvrir la boutique
+- [x] I5-06 · Produire le bilan depuis SQLite
+- [x] I5-07 · Exposer le journal des séances
+- [x] I5-08 · Construire le tableau adulte
+- [x] I5-09 · Qualifier sauvegarde et restauration
+- [x] I5-10 · Exécuter la régression automatisée
+- [x] I5-11 · Recetter les parcours complets
+- [x] I5-12 · Rédiger et vérifier le guide Debian 13
+- [x] I5-13 · Prononcer la recette finale
+
+Révision [41ce462e](https://github.com/superpawpatrol/school-ce1/commit/41ce462e94d2f59d02b31d243de104b750a9bc8c) · [Résultats et 99 verdicts](../tests/manual/accessibility.md). Le contrôle I5-13 porte sur le banc Debian 13. La voix locale et le tactile physique restent à qualifier sur le poste cible.
+
 Assembler les parcours enfant et adulte sur la même base. Rejouer les épreuves des quatre livraisons précédentes et vérifier qu’une restauration conserve progression, préférences et récompenses.
 
 | ID | Travail et références | Fichiers créés ou modifiés | Dépendances | Critère de validation |
@@ -282,4 +298,4 @@ Le suffixe reprend la lettre de la ligne Given/When/Then du document 02. G08-d f
 
 ## Décision de livraison
 
-La recette finale distingue les tests automatisés de la vérification humaine des textes, aides vocales, contrastes et interactions tactiles. Pour chaque anomalie, indiquer l’ID concerné, l’écart et le résultat du nouveau contrôle. Une suite automatisée verte seule ne clôt pas la recette manuelle. L’itération 5 reste en attente du feu vert du porteur.
+La recette finale distingue les tests automatisés de la vérification humaine des textes, aides vocales, contrastes et interactions tactiles. Pour chaque anomalie, indiquer l’ID concerné, l’écart et le résultat du nouveau contrôle. Une suite automatisée verte seule ne clôt pas la recette manuelle. La recette sur banc est terminée. La validation sur appareil conserve la réserve C02.3.

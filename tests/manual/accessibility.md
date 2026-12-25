@@ -71,3 +71,124 @@ Les exercices originaux suivent les références de F01 à F13 dans la spécific
 Chromium a rendu les 696 projections publiques avec réponses HTTP simulées à 375 × 820 en Lexend puis à 1 280 × 820 en Atkinson avec guidage. Sur les 1 392 affichages, une question, une barre de progression, une commande de consigne et un appel fr-FR simulé par écran. Minimum mesuré sur les textes du panneau de 20 px, interligne 1,6 et espacement positif. Aucun débordement horizontal de la page. Les couleurs de texte et fonds pastel sont contrôlés au seuil de 4,5 pour 1 par les tests existants. Le repère de phrase ajoute un soulignement au fond coloré.
 
 Les parcours dictée, pause et reprise, observation adulte et classement ont aussi été joués à 390 × 844 avec le serveur local et une base SQLite temporaire. Restent à qualifier sur le poste cible la prononciation par une voix fr-FR réelle, le toucher physique et le confort de lecture avec l’enfant.
+
+## Itération 5 · Recette finale du 25 décembre 2026
+
+Révision testée [41ce462e](https://github.com/superpawpatrol/school-ce1/commit/41ce462e94d2f59d02b31d243de104b750a9bc8c) sur Debian 13.7 avec Node 24.24.0, npm 11.21.3, better-sqlite3 13.2.0, SQLite 3.54.1 et Chromium 158.0.8127.0. Profils fictifs et répertoires isolés.
+
+**Verdict technique sur banc** — 99 cas couverts, aucun écart constitutionnel observé dans les conditions testées. La recette sur appareil reste assortie d’une réserve C02.3. Écouter une vraie voix locale fr-FR hors connexion, contrôler débit, prononciation et arrêt, puis vérifier le toucher physique et le confort de lecture avec l’enfant avant de valider ce poste. Aucun envoi vers une voix distante.
+
+### Parcours de contrôle
+
+- I5-01 à I5-05. Sur copie vierge, installer avec `npm ci`, copier `.env.example` vers `.env`, initialiser deux fois et démarrer. Ouvrir les deux mondes, terminer cinq questions de maths et retrouver la mission suivante. Prévisualiser le chapeau, annuler, confirmer puis équiper. Le solde passe de 5 à 0 une seule fois. Avec 7 pièces en test API, deux achats concurrents à 5 laissent 2 pièces. Le refus et la panne simulée préservent les données.
+- I5-06 à I5-08. Suspendre une séance en Fluence. Redémarrer, filtrer le bilan par matière et objectif, consulter la version jouée et retirer la Fluence. Retrouver la même question en Zen et le chapeau équipé. Vérifier par API les périmètres adultes, les quatre statuts, le passage à l’heure d’été ou d’hiver à Paris, la pagination et les preuves. Les observations sont aussi couvertes par le parcours I4.
+- I5-09 et I5-12. Sauvegarder avec `npm run db:backup`, relancer deux initialisations sur données existantes et restaurer base et clé dans un autre répertoire. Démarrer la copie sur le port 3100. Le bilan, le détail et la reprise fonctionnent. Dans `tests/sqlite/restore.test.js`, vérifier les homonymes, le solde, le rang, les essais, les réglages et le bilan. Contrôle d’intégrité réussi, aucune violation de clé étrangère.
+- I5-10. `node --test` donne 97 réussites, zéro échec et zéro test ignoré. Les suites API couvrent succès et refus des sept familles. Les tests SQLite travaillent sur des copies temporaires.
+- I5-11. Bloquer les requêtes hors boucle locale dans Chromium. Parcourir au clavier et au toucher émulé à 390 × 844 et sur ordinateur à 1 280 × 820. À 200 % avec 640 pixels CSS disponibles, le guide de lecture demeure visible après pause. Avec voix simulée, écouter « Vérifier » sans soumettre. Sans voix, la dictée propose une autre activité sans décompter d’essai.
+- Sur les nouveaux écrans contrôlés, minimum observé de 20 px, interligne 1,6, consigne sonorisable et aucun défilement horizontal. Le bouton du compagnon était trop étroit sur mobile. Après correction, le nom tient à 390 px. Les tests contrôlent le contraste des textes sur les fonds pastel. Le défi conserve une seule question, un indice et un nouvel essai sans retrait de gain.
+
+### Matrice I5-11 et I5-13
+
+Le verdict par cas combine les suites automatisées et les parcours consignés ci-dessus pour les cinq itérations. Une même épreuve peut couvrir plusieurs cas. Les contrôles Chromium des itérations précédentes sont repris comme preuves de recette, sans prétendre à 99 manipulations indépendantes sur appareil réel. La dernière colonne reprend le résultat attendu dans les [spécifications fonctionnelles](../../specs/02-functional-spec.md).
+
+| Cas | Banc | Contrôle | Critère |
+| --- | --- | --- | --- |
+| T01-a | OK | I2-15 · Chromium et voix simulée ou absente | Le nom est prononcé sans validation ni changement de rang. |
+| T01-b | OK | I2-15 · Chromium et voix simulée ou absente | La progression et l’écran validé sont conservés sans pénalité. |
+| T01-c | OK | I2-15 · Chromium et voix simulée ou absente | Prévenir l’adulte, proposer une activité disponible et ne compter aucune erreur. Aucun envoi distant. |
+| T01-d | OK | I2-15 · Chromium et voix simulée ou absente | La ligne reste identifiable, les commandes accessibles et les minima typographiques respectés. |
+| T02-a | OK | I2-15 · Tentatives et parcours enfant | Inviter à écrire un nombre sans avancer ni compter d’essai. |
+| T02-b | OK | I2-15 · Tentatives et parcours enfant | Afficher une réussite aidée, une seule question terminée et deux essais. |
+| T02-c | OK | I2-15 · Tentatives et parcours enfant | Montrer une démarche simple, enregistrer une seule activité à revoir et ne retirer aucune récompense. |
+| T02-d | OK | I2-15 · Tentatives et parcours enfant | Un seul résultat, un seul avancement et aucun gain supplémentaire. |
+| T03-a | OK | I2-01 · Contrats et journal | L’item reste indisponible et le motif est communiqué au relecteur. |
+| T03-b | OK | I2-01 · Contrats et journal | Il retrouve l’énoncé et les critères de la version jouée. |
+| M01-a | OK | I3-01 · Générateurs et correction | 3 centaines, 3 dizaines, 4 unités et 334 sont reconnus. |
+| M01-b | OK | I3-01 · Générateurs et correction | Valider la borne et exclure toute collection supérieure. |
+| M02-a | OK | I3-02 · Générateurs et correction | Valider et expliquer le zéro des dizaines. |
+| M02-b | OK | I3-02 · Générateurs et correction | Reconnaître la forme correcte ainsi que « deux-cent-quatre-vingts ». |
+| M03-a | OK | I3-03 · Générateurs et correction | Les signes attendus sont respectivement <, = et >. |
+| M03-b | OK | I3-03 · Générateurs et correction | 310, 301, 130 est validé. En ordre croissant, attendre 130, 301, 310. |
+| M04-a | OK | I3-04 · Générateurs et correction | Accepter la troisième graduation après 200 et expliquer le pas de 10. |
+| M05-a | OK | I3-05 · Générateurs et correction | Le centième est sélectionné et la différence entre rang et quantité est expliquée. |
+| M06-a | OK | I3-06 · Générateurs et correction | Valider et expliquer le rôle de 3 et de 4. |
+| M06-b | OK | I3-06 · Générateurs et correction | Valider l’unité. Un dessin en parts inégales ne peut pas servir de partage correct. |
+| M07-a | OK | I3-07 · Générateurs et correction | Valider en comparant le nombre de cinquièmes. |
+| M07-b | OK | I3-07 · Générateurs et correction | Montrer que partager davantage réduit chaque part. Exclure 2/3 contre 3/5. |
+| M08-a | OK | I3-08 · Générateurs et correction | Accepter 5/8 et conserver huit parts. |
+| M08-b | OK | I3-08 · Générateurs et correction | Valider 1/5. Refuser à la génération 4/5 + 2/5 et 1/3 − 1/2. |
+| M09-a | OK | I3-09 · Générateurs et correction | Valider le calcul direct et la recherche du terme. |
+| M09-b | OK | I3-09 · Générateurs et correction | Valider les deux sens. Ne jamais présenter 0 × □ = 0 à réponse unique. |
+| M10-a | OK | I3-10 · Générateurs et correction | Les deux résultats sont validés séparément. |
+| M10-b | OK | I3-10 · Générateurs et correction | Afficher 25 + 25 + 25 et le lien avec 3 × 25. |
+| M11-a | OK | I3-11 · Générateurs et correction | Attendre 314, 264, 564 et 264. |
+| M11-b | OK | I3-11 · Générateurs et correction | 720 est validé et les 72 dizaines sont représentées. |
+| M12-a | OK | I3-12 · Générateurs et correction | Obtenir 55, 65, 75 et 37. Pour +19, l’indice montre 46 + 20 − 1. |
+| M13-a | OK | I3-13 · Générateurs et correction | Valider l’alignement et 315. Un résultat juste seul ne valide pas la pose. |
+| M13-b | OK | I3-13 · Générateurs et correction | Valider la différence et proposer la vérification par addition. |
+| M14-a | OK | I3-14 · Générateurs et correction | Montrer 3 × 4 = 4 × 3 = 12 sans confondre nombre de rangées et taille d’une rangée. |
+| M15-a | OK | I3-15 · Générateurs et correction | Valider 11 perles bleues et vérifier 7 + 11 = 18. |
+| M15-b | OK | I3-15 · Générateurs et correction | Attendre 15 cartes à la fin et un seul résultat de problème. |
+| M16-a | OK | I3-16 · Générateurs et correction | Accepter 6 billes par sachet. Avec 6 billes par sachet, attendre 4 sachets. |
+| M16-b | OK | I3-16 · Générateurs et correction | Montrer 3 groupes et 2 unités, valider la solution aidée et conserver le détail 18 + 2. |
+| M17-a | OK | I3-17 · Générateurs et correction | Valider 125 cm puis 1 000 m. |
+| M17-b | OK | I3-17 · Générateurs et correction | Confirmer 1 kg avec l’équivalence en grammes. |
+| M18-a | OK | I3-18 · Générateurs et correction | Accepter 205 centimes équivalents quand le format est libre. Distinguer 2,50 €. |
+| M18-b | OK | I3-18 · Générateurs et correction | Accepter toute composition disponible totalisant 1,30 €. |
+| M19-a | OK | I3-19 · Générateurs et correction | Valider. Le même cadran le matin vaut 2 h 15. |
+| M19-b | OK | I3-19 · Générateurs et correction | Valider 1 h 45 et montrer les passages par 10 h et 11 h. |
+| M20-a | OK | I3-20 · Générateurs et correction | Accepter carré et triangle rectangle, indépendamment de la rotation. |
+| M20-b | OK | I3-20 · Générateurs et correction | Attendre boule, cube et pavé droit. Ne pas classer la balle comme cercle. |
+| M21-a | OK | I3-21 · Générateurs et correction | Le robot termine en C2. Une sortie de grille est signalée sans déplacement impossible. |
+| M22-a | OK | I3-22 · Générateurs et correction | Valider 7 chats dans la classe de CE1. |
+| M22-b | OK | I3-22 · Générateurs et correction | Valider 8 votes et expliquer l’échelle. |
+| F01-a | OK | I4-02 · Banque et correction | Le groupe « eau » est validé ensemble et prononcé dans le mot. |
+| F01-b | OK | I4-02 · Banque et correction | Valider « ent » et faire écouter « jouent » sans prononcer la terminaison séparément. |
+| F02-a | OK | I4-03 · Banque et correction | Valider Lina et permettre de montrer son nom. |
+| F02-b | OK | I4-03 · Banque et correction | Accepter la pluie et relier la réponse au parapluie mouillé, en précisant que le texte le suggère. |
+| F02-c | OK | I4-03 · Banque et correction | Valider « la nuit » et montrer la seconde phrase. |
+| F02-d | OK | I4-03 · Banque et correction | Valider « Plie la feuille ». |
+| F03-a | OK | I4-04 · Banque et correction | La réussite peut rester autonome. |
+| F03-b | OK | I4-04 · Banque et correction | Inscrire compréhension avec audio. Ne valider ni décodage autonome ni fluence orale. |
+| F03-c | OK | I4-04 · Banque et correction | Conserver l’observation datée sans enregistrer la voix. Le repère de 70 mots par minute ne suffit pas à valider la compréhension. |
+| F04-a | OK | I4-05 · Banque et correction | Signaler l’accent à vérifier, permettre un second essai puis montrer « école ». |
+| F04-b | OK | I4-05 · Banque et correction | Valider sans pénaliser les réécoutes. |
+| F05-a | OK | I4-06 · Banque et correction | Distinguer le c de car de celui de citron, rapprocher ç du c de citron et distinguer les deux sons de g. |
+| F05-b | OK | I4-06 · Banque et correction | Valider les deux associations et attirer l’attention sur ss et s entre voyelles. |
+| F06-a | OK | I4-07 · Banque et correction | Valider emmener, jambe et lampe. Ne jamais corriger « bonbon » en « bombon ». |
+| F06-b | OK | I4-07 · Banque et correction | Montrer la consonne entendue dans « petite » et muette à la fin de « petit ». |
+| F07-a | OK | I4-08 · Banque et correction | Valider « Le petit chat », « regarde » et « la lune » dans leurs rôles respectifs. |
+| F08-a | OK | I4-09 · Banque et correction | Valider respectivement déclaratif, interrogatif et impératif. |
+| F08-b | OK | I4-09 · Banque et correction | Accepter impératif, négative et exclamative. Le point d’exclamation ne crée pas un quatrième type. |
+| F09-a | OK | I4-10 · Banque et correction | Attendre nom propre, verbe, déterminant, adjectif, nom commun et pronom personnel sujet. |
+| F10-a | OK | I4-11 · Banque et correction | Valider « les petites voisines » et identifier les marques correspondantes. |
+| F10-b | OK | I4-11 · Banque et correction | Attendre « Les chattes jouent. ». Une réponse « Les chattes joue » conserve la réussite du groupe nominal et cible l’accord verbal à reprendre. |
+| F11-a | OK | I4-12 · Banque et correction | Accepter « suis, étais, serai, ai été » et « ai, avais, aurai, ai eu » avec les élisions adaptées dans les phrases. |
+| F11-b | OK | I4-12 · Banque et correction | Accepter « jouons, jouions, jouerons, avons joué ». Refuser le participe seul au passé composé. |
+| F11-c | OK | I4-12 · Banque et correction | Pour chaque famille et chacun des quatre temps, les six personnes sont représentées ou la lacune est signalée avant diffusion. |
+| F12-a | OK | I4-13 · Banque et correction | Valider « farine » et comparer le sens des deux préfixes. |
+| F12-b | OK | I4-13 · Banque et correction | Montrer le sens de petite maison apporté par le suffixe. |
+| F13-a | OK | I4-14 · Banque et correction | Accepter « véloce » et « lent » dans ce contexte. |
+| F13-b | OK | I4-14 · Banque et correction | Valider animal, chien, caniche et expliquer le lien d’inclusion. |
+| G01-a | OK | I5-02 · Profils et restauration | Seul le profil sélectionné retrouve mes choix, même après redémarrage du serveur local. |
+| G02-a | OK | I5-01 · Catalogue et sessions | Le premier défi est ouvert et son objectif annoncé. Le premier défi de Maths reste accessible. |
+| G02-b | OK | I5-01 · Catalogue et sessions | L’étape suivante est disponible, une révision est proposée et les étapes ouvertes restent accessibles. |
+| G03-a | OK | I2-11 · Adaptation et bilan | Proposer le palier 2 en comparaison uniquement. Mon niveau en dictée ne change pas. |
+| G03-b | OK | I2-11 · Adaptation et bilan | Proposer une variante guidée du palier 1, conserver les résultats et les badges. |
+| G03-c | OK | I2-11 · Adaptation et bilan | Ne retenir qu’une preuve et signaler au tableau adulte le manque de variantes. |
+| G04-a | OK | I2-12 · Transactions et récompenses | Cinq étoiles et cinq pièces sont comptabilisées une seule fois. |
+| G04-b | OK | I2-12 · Transactions et récompenses | Une seule étoile, sans retrait de pièce. |
+| G05-a | OK | I5-03 · Badges et révision | Aucun doublon. Le badge initial et sa date restent visibles. |
+| G06-a | OK | I5-05 · Achats et boutique | Un chapeau disponible, 2 pièces restantes et possibilité de l’équiper sans payer à nouveau. |
+| G06-b | OK | I5-05 · Achats et boutique | Solde et collection inchangés. Expliquer simplement combien de pièces manquent. |
+| G07-a | OK | I5-08 · Authentification et supervision | Aucune donnée adulte ni commande de réglage n’est accessible. |
+| G07-b | OK | I5-08 · Authentification et supervision | Seul le profil associé est accessible. Après retour au jeu, revenir à l’écran précédent exige de nouveau le code. |
+| G08-a | OK | I5-06 · Bilan et adaptation | Afficher « Non évalué » et proposer un premier exercice, sans afficher 0 % d’échec. |
+| G08-b | OK | I5-06 · Bilan et adaptation | Afficher « Acquis dans l’application » et les preuves datées. Un filtre limité à hier ne recalcule pas le statut courant. |
+| G08-c | OK | I5-06 · Bilan et adaptation | Afficher « À retravailler » et proposer une reprise ciblée, sans pénalité liée au délai. |
+| G08-d | OK | I5-06 · Bilan et adaptation | afficher « En cours de consolidation », sans délivrer de badge avant une confirmation sur une autre séance. |
+| G09-a | OK | I5-07 · Journal et observations | Retrouver sa version, ses essais et le motif du résultat sans modifier le suivi. |
+| G09-b | OK | I5-07 · Journal et observations | Une seule observation datée est ajoutée. Le bilan est actualisé si elle est éligible. |
+| G10-a | OK | I5-08 · Sessions et réglages | Zen seul est disponible. La vitesse n’influence ni progression ni récompense. |
+| G10-b | OK | I5-08 · Sessions et réglages | Le défi reste en Zen. |
+| G10-c | OK | I5-08 · Sessions et réglages | Arrêter la mesure, masquer le chronomètre et conserver les réponses. Le relevé partiel reste identifié comme tel. |
