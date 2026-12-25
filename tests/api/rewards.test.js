@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { server } from '../helpers/server.js'
 import { returning, finish } from '../helpers/fixtures.js'
-test('I2-13 G05 • acquisition sur deux séances, badge daté et non dupliqué', async (t) => {
+test('I2-13 G05-a • acquisition sur deux séances, badge daté et non dupliqué', async (t) => {
   const s = await server(t),
     c = await returning(s)
   const balance = async () => (await s.call('rewards?profileId=' + c.id)).data

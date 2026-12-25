@@ -1,0 +1,9 @@
+{
+  "name": "school-ce1-e2e",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@sparticuz/chromium": "158.0.1",
+    "playwright-core": "1.66.1"
+  }
+}

@@ -20,7 +20,7 @@ import { totals, stock } from '../../server/storage/repositories/rewards.js'
 import { summary } from '../../server/storage/repositories/sessions.js'
 test('I5-10 • chemin de production refusé', () =>
   assert.throws(() => assertTestFile(dbFile), /interdite/))
-test('G01 G09 I5-09 • WAL, profils homonymes, copie isolée et reprise', async (t) => {
+test('G01-a G09 I5-09 • WAL, profils homonymes, copie isolée et reprise', async (t) => {
   const s = await server(t),
     c = await learner(s)
   await finish(s, c, 'numbers.compare', 7)

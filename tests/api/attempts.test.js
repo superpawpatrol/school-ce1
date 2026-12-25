@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { server } from '../helpers/server.js'
 import { returning, solution } from '../helpers/fixtures.js'
-test('I2-09 T02 • erreur, nouvel essai aidé et rejeu après coupure', async (t) => {
+test('I2-09 T02-a/d • erreur, nouvel essai aidé et rejeu après coupure', async (t) => {
   const s = await server(t),
     c = await returning(s),
     row = (await c.start()).data
@@ -25,7 +25,7 @@ test('I2-09 T02 • erreur, nouvel essai aidé et rejeu après coupure', async (
     1,
   )
 })
-test('I2-10 T02-c • deux erreurs, correction retrouvée et rang inchangé', async (t) => {
+test('I2-10 T02-c G04-b • deux erreurs, correction retrouvée et rang inchangé', async (t) => {
   const s = await server(t),
     c = await returning(s),
     row = (await c.start()).data
@@ -37,6 +37,9 @@ test('I2-10 T02-c • deux erreurs, correction retrouvée et rang inchangé', as
   const q = (await s.call('exercises/' + row.itemId)).data
   assert.ok(q.explanation)
   assert.equal(q.result, 'review')
+  const wallet = (await s.call('rewards?profileId=' + c.id)).data
+  assert.equal(wallet.stars, 1)
+  assert.equal(wallet.coins, 0)
   assert.equal((await s.call('sessions/' + row.id)).data.position, 1)
 })
 test('I2-09 T02-b • 8 + 5, réponse 12, passage par 10 et réussite aidée', async (t) => {

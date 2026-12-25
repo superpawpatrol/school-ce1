@@ -6,3 +6,5 @@
 *.log
 *.sqlite*
 /backups/
+/tests/e2e/node_modules/
+/tests/reports/

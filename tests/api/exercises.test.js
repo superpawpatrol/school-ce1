@@ -41,7 +41,7 @@ test('I3-23 • terminer les 22 défis via HTTP et vérifier les gains', async (
   assert.equal(wallet.stars, 110)
   assert.equal(wallet.coins, 110)
 })
-test('G02-a/b • chaque monde ouvre sa première mission et une correction suffit pour avancer', async (t) => {
+test('G02-a/b G04-a • chaque monde ouvre sa première mission et une correction suffit pour avancer', async (t) => {
   const s = await server(t),
     c = await learner(s)
   const map = async (domain) =>
@@ -66,6 +66,9 @@ test('G02-a/b • chaque monde ouvre sa première mission et une correction suff
   }
   assert.equal(row.stars, 5)
   assert.equal(row.coinsGranted, 5)
+  const closed = (await s.call('sessions/' + row.id)).data
+  assert.equal(closed.stars, 5)
+  assert.equal(closed.coinsGranted, 5)
   assert.equal((await map('fr')).filter((x) => x.unlocked).length, 1)
   const items = await map('math')
   assert.ok(
@@ -114,4 +117,29 @@ test('T01-c G02 • reporter F04 sans gain ni saut des autres missions', async (
   assert.equal(wallet.stars, 5)
   assert.ok((await map())[7].unlocked)
   assert.equal((await c.start('spelling.dictation')).status, 201)
+})
+
+test('G03-a • trois variantes de comparaison font avancer cet objectif seul', async (t) => {
+  const s = await server(t),
+    c = await learner(s)
+  const { solution } = await import('../helpers/fixtures.js')
+  let row = (await c.start('numbers.compare')).data
+  for (let i = 0; i < 3; i++) {
+    const result = await c.answer(row, solution(s.db, row.itemId))
+    assert.equal(result.data.result, 'independent')
+    row.revision = result.data.revision
+    row = (await c.step(row, 'next')).data
+  }
+  for (const [domain, skillId, expected] of [
+    ['math', 'numbers.compare', 2],
+    ['fr', 'spelling.dictation', 1],
+  ]) {
+    const map = await s.call(
+      'exercises?profileId=' + c.id + '&domain=' + domain,
+    )
+    assert.equal(
+      map.data.items.find((x) => x.skillId === skillId).level,
+      expected,
+    )
+  }
 })

@@ -23,10 +23,14 @@ export function login() {
 }
 export async function home() {
   if (!state.role) return login()
+  const current = document.querySelector('#panel .stack')
+  const obsolete = () => current !== document.querySelector('#panel .stack')
   const { items } = await api('profiles')
+  if (obsolete()) return
   if (state.role === 'child') {
     state.child = items[0]
     const data = await api('settings?profileId=' + state.child.id)
+    if (obsolete()) return
     applySettings(data)
     const area = screen(
       'Bonjour ' + state.child.firstName + ' !',

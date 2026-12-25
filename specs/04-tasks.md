@@ -298,4 +298,14 @@ Le suffixe reprend la lettre de la ligne Given/When/Then du document 02. G08-d f
 
 ## Décision de livraison
 
-La recette finale distingue les tests automatisés de la vérification humaine des textes, aides vocales, contrastes et interactions tactiles. Pour chaque anomalie, indiquer l’ID concerné, l’écart et le résultat du nouveau contrôle. Une suite automatisée verte seule ne clôt pas la recette manuelle. La recette sur banc est terminée. La validation sur appareil conserve la réserve C02.3.
+La recette finale distingue les tests automatisés de la vérification humaine des textes, aides vocales, contrastes et interactions tactiles. Pour chaque anomalie, indiquer l’ID concerné, l’écart et le résultat du nouveau contrôle. Une suite automatisée verte seule ne clôt pas la recette manuelle. Le relevé initial a été révisé après audit. La validation sur appareil conserve la réserve C02.3.
+
+
+## Lot C · Preuves de régression après audit
+
+- [x] AUD-D01 · Exécuter les parcours navigateur avec contrôle des erreurs JavaScript, console, HTTP et réseau. Un incident inattendu fait échouer la suite.
+- [x] AUD-D02 · Tester voix indisponible, arrivée tardive, réécoute et reprise, passage de F04 à F05 puis F06, ainsi que l’isolation des paliers.
+- [x] AUD-S01 · Remplacer les verdicts inconditionnels par le périmètre des preuves. Garder la réserve de qualification physique AUD-A07.
+- [x] AUD-S02 · Rapprocher les 99 identifiants de 02, des tâches et des critères de recette, puis associer les tests exécutés et leur révision ou empreinte.
+
+[Protocole reproductible du lot C](../tests/e2e/README.md). La validation de la constitution reste du ressort du porteur. Le lot C ne prononce pas la recette finale.

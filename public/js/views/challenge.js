@@ -24,6 +24,7 @@ import { summary } from './summary.js'
 export async function playMenu(area, home, settings) {
   const profile = 'profileId=' + state.child.id
   const open = await api('sessions?' + profile + '&state=open')
+  if (!area.isConnected) return
   const active = open.items[0]
   const resume = () => challenge(active, home)
   if (active) area.append(action('Retrouver mon défi', resume, true))
@@ -38,6 +39,7 @@ export async function playMenu(area, home, settings) {
         domain +
         (noLocalVoice ? '&noLocalVoice=true' : ''),
     )
+    if (!area.isConnected) return
     worlds.append(
       world(
         domain,
@@ -57,6 +59,7 @@ export async function playMenu(area, home, settings) {
     )
   }
   const wallet = await api('rewards?' + profile)
+  if (!area.isConnected) return
   const menu = document.createElement('div')
   menu.className = 'row'
   const buddy = action('Mon renard · ' + wallet.coins + ' pièces', () =>

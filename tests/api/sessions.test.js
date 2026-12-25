@@ -31,7 +31,7 @@ test('I2-03/04 • bornes, conflit, pause, reprise et abandon', async (t) => {
   assert.equal(end.coinsGranted, 0)
   assert.equal((await c.step(end, 'resume')).status, 409)
 })
-test('I2-14 G10 • accord, choix volontaire, pause, temps partiel et retrait adulte', async (t) => {
+test('I2-14 G10-b/c • accord, choix volontaire, pause, temps partiel et retrait adulte', async (t) => {
   const s = await server(t),
     c = await returning(s, true)
   const zen = (await c.start()).data

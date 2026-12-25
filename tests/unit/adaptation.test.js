@@ -10,7 +10,7 @@ function next(
 ) {
   return decide(last, { id, result, session, variant: String(id) }, eligible)
 }
-test('I2-11 G03/G08 • quatre statuts, reprise, répétitions et bornes', () => {
+test('I2-11 G03-a/b G08 • quatre statuts, reprise, répétitions et bornes', () => {
   let d = next(null, 0, 'review', 'a', false)
   assert.equal(d.status, 'unassessed')
   d = next(d, 1)
@@ -20,6 +20,8 @@ test('I2-11 G03/G08 • quatre statuts, reprise, répétitions et bornes', () =>
   d = next(next(d, 2), 3)
   assert.equal(d.level, 2)
   assert.equal(d.window.length, 0)
+  d = next(d, 30, 'assisted')
+  assert.equal(d.level, 2)
   d = next(next(d, 4, 'review'), 5, 'review')
   assert.equal(d.level, 1)
   assert.equal(d.status, 'review')
