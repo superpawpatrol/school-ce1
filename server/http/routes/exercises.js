@@ -22,5 +22,8 @@ export function exercises({ db, actor, url, path }) {
     domain = url.searchParams.get('domain')
   if (!profile || !['math', 'fr'].includes(domain)) invalid()
   child(db, actor, profile)
-  return [200, { items: catalog(db, profile, domain) }]
+  if (![null, 'true', 'false'].includes(url.searchParams.get('noLocalVoice')))
+    invalid()
+  const noLocalVoice = url.searchParams.get('noLocalVoice') === 'true'
+  return [200, { items: catalog(db, profile, domain, noLocalVoice) }]
 }

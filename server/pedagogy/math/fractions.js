@@ -12,10 +12,11 @@ export function fraction(n, d, parts = Array(d).fill(1)) {
     throw Error('Partage invalide')
   return { numerator: n, denominator: d }
 }
-const level = (draw, l) => pick(draw, denominators.slice(0, [0, 3, 5, 7][l]))
-export function share(draw, l, p) {
-  const d = level(draw, l),
-    a = l === 1 && p % 3 ? 1 : 1 + draw(d),
+const repertoire = (l) => denominators.slice(0, [0, 3, 5, 7][l])
+const level = (draw, l) => pick(draw, repertoire(l))
+export function share(draw, l, p, legacy = false) {
+  const d = level(draw, !legacy && l === 1 && p > 6 ? 2 : l),
+    a = l === 1 && (!legacy || p % 3) ? 1 : 1 + draw(d),
     paint = p % 2 === 0
   return task(
     'fraction',
@@ -32,7 +33,11 @@ export function share(draw, l, p) {
       '. ' +
       (a === d
         ? 'La bande est entière.'
-        : 'On colorie ' + a + ' parts sur ' + d + '.'),
+        : 'On colorie ' +
+          a +
+          (a === 1 && !legacy ? ' part sur ' : ' parts sur ') +
+          d +
+          '.'),
     [],
     paint ? a + ' sur ' + d : 'Observe les parts marquées de la bande.',
   )
@@ -68,9 +73,9 @@ export function compareParts(a, d, b, e) {
     'Compare ' + a + ' sur ' + d + ' et ' + b + ' sur ' + e,
   )
 }
-export function compareFractions(draw, l, p) {
+export function compareFractions(draw, l, p, legacy = false) {
   const d = level(draw, l)
-  return p % 2
+  return (legacy || l > 1) && p % 2
     ? compareParts(1 + draw(d), d, 1 + draw(d), d)
     : compareParts(
         1,
@@ -78,7 +83,9 @@ export function compareFractions(draw, l, p) {
         1,
         pick(
           draw,
-          denominators.filter((x) => x !== d),
+          (legacy ? denominators : repertoire(Math.max(2, l))).filter(
+            (x) => x !== d,
+          ),
         ),
       )
 }

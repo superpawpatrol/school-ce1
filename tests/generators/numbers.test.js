@@ -115,3 +115,12 @@ test('M03-a/b M04-a M05-a • repères et orientations', () => {
   assert.equal(ordinal(83), 'quatre-vingt-troisième')
   assert.equal(ordinal(5), 'cinquième')
 })
+
+test('M01-a/b • centaines en découverte puis 1 000 et échanges', async () => {
+  const { count } = await import('../../server/pedagogy/math/numbers.js')
+  const last = (n) => n - 1
+  assert.equal(answer(count(last, 1, 1)), 200)
+  assert.equal(answer(count(last, 2, 1)), 1000)
+  assert.equal(count(last, 2, 1).stimulus.data.d, 10)
+  assert.equal(count(() => 999, 3, 1).stimulus.data.u, 19)
+})

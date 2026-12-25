@@ -43,7 +43,7 @@ export async function route(ctx) {
     ],
     '/api/attempts': ['sessionId'],
     '/api/settings': ['profileId'],
-    '/api/exercises': ['profileId', 'domain'],
+    '/api/exercises': ['profileId', 'domain', 'noLocalVoice'],
     '/api/sessions': ['profileId', 'state'],
     '/api/rewards': ['profileId'],
   }

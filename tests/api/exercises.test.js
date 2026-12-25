@@ -76,3 +76,42 @@ test('G02-a/b • chaque monde ouvre sa première mission et une correction suff
   )
   assert.equal((await c.start(items[1].skillId)).status, 201)
 })
+
+test('T01-c G02 • reporter F04 sans gain ni saut des autres missions', async (t) => {
+  const s = await server(t),
+    c = await learner(s)
+  const map = async () =>
+    (
+      await s.call(
+        'exercises?profileId=' + c.id + '&domain=fr&noLocalVoice=true',
+      )
+    ).data.items
+  const start = (skillId) =>
+    s.call('sessions', 'POST', { skillId, size: 5, noLocalVoice: true })
+  assert.equal((await start('spelling.sounds')).status, 409)
+  s.db
+    .prepare(
+      `INSERT INTO sessions(id,profile_id,skill_id,state,size,started_at,ended_at)
+    VALUES('prior',?,'reading.oral','completed',5,'2026-01-01','2026-01-01')`,
+    )
+    .run(c.id)
+  assert.equal((await c.start('spelling.sounds')).status, 409)
+  const items = await map()
+  assert.ok(items[5].unlocked && !items[5].completed && items[6].unlocked)
+  assert.equal((await start('spelling.nasal')).status, 409)
+  await finish(s, { ...c, start }, 'spelling.sounds', 5)
+  assert.equal(
+    s.db
+      .prepare(
+        "SELECT count(*) FROM sessions WHERE skill_id='spelling.dictation'",
+      )
+      .pluck()
+      .get(),
+    0,
+  )
+  const wallet = (await s.call('rewards?profileId=' + c.id)).data
+  assert.equal(wallet.coins, 5)
+  assert.equal(wallet.stars, 5)
+  assert.ok((await map())[7].unlocked)
+  assert.equal((await c.start('spelling.dictation')).status, 201)
+})

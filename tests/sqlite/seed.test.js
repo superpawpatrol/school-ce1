@@ -63,11 +63,11 @@ test('I3-23 • conserver les pilotes v1 et publier une seule v2 par palier', as
   const read = () =>
     db
       .prepare(
-        "SELECT id,spec_json FROM exercises WHERE version=1 AND skill_id IN ('calculation.tables','numbers.compare') ORDER BY id",
+        "SELECT id,spec_json FROM exercises WHERE version=1 AND skill_id IN ('calculation.tables','numbers.compare','numbers.count','fraction.share','fraction.compare') ORDER BY id",
       )
       .all()
   const before = read()
-  assert.equal(before.length, 6)
+  assert.equal(before.length, 15)
   seed(db)
   seed(db)
   assert.deepEqual(read(), before)
@@ -76,7 +76,7 @@ test('I3-23 • conserver les pilotes v1 et publier une seule v2 par palier', as
       .prepare('SELECT count(*) FROM exercises WHERE published=0')
       .pluck()
       .get(),
-    6,
+    15,
   )
   assert.equal(
     db

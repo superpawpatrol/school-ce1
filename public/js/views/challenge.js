@@ -18,7 +18,7 @@ import { feedback, praise } from '../components/feedback.js'
 import { choice } from '../renderers/choice.js'
 import { sorting } from '../renderers/sorting.js'
 import { input } from '../renderers/input.js'
-import { speak, localVoice } from '../accessibility/speech.js'
+import { speak, localVoice, watchLocalVoice } from '../accessibility/speech.js'
 import { summary } from './summary.js'
 
 export async function playMenu(area, home, settings) {
@@ -30,7 +30,14 @@ export async function playMenu(area, home, settings) {
   const worlds = document.createElement('div')
   worlds.className = 'pair'
   for (const domain of ['math', 'fr']) {
-    const { items } = await api('exercises?' + profile + '&domain=' + domain)
+    const noLocalVoice = domain === 'fr' && !localVoice()
+    const { items } = await api(
+      'exercises?' +
+        profile +
+        '&domain=' +
+        domain +
+        (noLocalVoice ? '&noLocalVoice=true' : ''),
+    )
     worlds.append(
       world(
         domain,
@@ -42,7 +49,7 @@ export async function playMenu(area, home, settings) {
             )
             return
           }
-          configure(skill, home, settings)
+          configure(skill, home, settings, items, noLocalVoice)
         },
         home,
         resume,
@@ -69,15 +76,32 @@ export async function playMenu(area, home, settings) {
   )
   area.append(worlds, menu)
 }
-function configure(skill, home, settings) {
+function configure(skill, home, settings, items, noLocalVoice) {
+  const dictating = skill.story === 'F04'
+  const missing = dictating && !localVoice()
+  const reload = () => configure(skill, home, settings, items, noLocalVoice)
   const area = screen(
     skill.label,
-    'Choisis la longueur de ton défi. Tu peux faire une pause à tout moment.',
+    missing
+      ? 'La voix française locale manque. Demande à un adulte de l’installer.'
+      : 'Choisis la longueur de ton défi. Tu peux faire une pause à tout moment.',
   )
-  if (skill.story === 'F04' && !localVoice()) {
-    message(
-      'La voix française locale manque. Demande à un adulte de l’installer.',
+  if (dictating) {
+    onLeave(
+      watchLocalVoice((ready) => {
+        if (ready === missing) reload()
+      }),
     )
+  }
+  if (missing) {
+    const next = items.slice(items.indexOf(skill) + 1).find((x) => x.available)
+    if (next)
+      area.append(
+        action('Continuer avec ' + next.label, () =>
+          configure(next, home, settings, items, true),
+        ),
+      )
+    area.append(action('Vérifier la voix', reload))
     area.append(action('Choisir un autre défi', home, true))
     return
   }
@@ -91,8 +115,10 @@ function configure(skill, home, settings) {
     form.append(label)
   }
   submit(form, async ({ size, timed }) => {
+    if (dictating && !localVoice()) return reload()
     const created = await api('sessions', 'POST', {
       skillId: skill.skillId,
+      ...(noLocalVoice && !dictating ? { noLocalVoice: true } : {}),
       size: Number(size),
       mode: timed ? 'fluency' : 'zen',
     })

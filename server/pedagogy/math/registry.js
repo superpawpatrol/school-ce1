@@ -16,6 +16,9 @@ import { units, money, clock } from './measures.js'
 import { shapes, robot } from './geometry.js'
 import { data } from './data.js'
 const pilots = new Map([
+  ['numbers.count', (...args) => count(...args, true)],
+  ['fraction.share', (...args) => share(...args, true)],
+  ['fraction.compare', (...args) => compareFractions(...args, true)],
   ['numbers.compare', numbers],
   ['calculation.tables', calculation],
 ])

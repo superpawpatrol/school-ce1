@@ -6,7 +6,18 @@ export function world(domain, items, choose, home, resume) {
   const title = domain === 'math' ? 'Mathématiques' : 'Français'
   const playing = items.findIndex((i) => i.inProgress)
   const current =
-    playing >= 0 ? playing : items.findIndex((i) => i.unlocked && !i.completed)
+    playing >= 0
+      ? playing
+      : items.findIndex(
+          (i) =>
+            i.unlocked &&
+            !i.completed &&
+            // Une dictée reportée reste accessible sans ramener la carte en arrière.
+            !(
+              i.story === 'F04' &&
+              items.some((x) => x.story === 'F05' && x.completed)
+            ),
+        )
   function show(first) {
     const area = screen(
       title,

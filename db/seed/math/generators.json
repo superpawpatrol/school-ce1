@@ -1,15 +1,15 @@
 [
   {
-    "id": "numbers.count-1-v1",
+    "id": "numbers.count-1-v2",
     "skillId": "numbers.count",
     "variant": "palier-1",
-    "version": 1,
+    "version": 2,
     "level": 1,
     "source": "generator",
     "spec": {
       "schemaVersion": 1,
       "generator": "numbers.count",
-      "generatorVersion": 1,
+      "generatorVersion": 2,
       "provenance": {
         "annex": 4,
         "page": 10,
@@ -18,16 +18,16 @@
     }
   },
   {
-    "id": "numbers.count-2-v1",
+    "id": "numbers.count-2-v2",
     "skillId": "numbers.count",
     "variant": "palier-2",
-    "version": 1,
+    "version": 2,
     "level": 2,
     "source": "generator",
     "spec": {
       "schemaVersion": 1,
       "generator": "numbers.count",
-      "generatorVersion": 1,
+      "generatorVersion": 2,
       "provenance": {
         "annex": 4,
         "page": 10,
@@ -36,16 +36,16 @@
     }
   },
   {
-    "id": "numbers.count-3-v1",
+    "id": "numbers.count-3-v2",
     "skillId": "numbers.count",
     "variant": "palier-3",
-    "version": 1,
+    "version": 2,
     "level": 3,
     "source": "generator",
     "spec": {
       "schemaVersion": 1,
       "generator": "numbers.count",
-      "generatorVersion": 1,
+      "generatorVersion": 2,
       "provenance": {
         "annex": 4,
         "page": 10,
@@ -270,16 +270,16 @@
     }
   },
   {
-    "id": "fraction.share-1-v1",
+    "id": "fraction.share-1-v2",
     "skillId": "fraction.share",
     "variant": "palier-1",
-    "version": 1,
+    "version": 2,
     "level": 1,
     "source": "generator",
     "spec": {
       "schemaVersion": 1,
       "generator": "fraction.share",
-      "generatorVersion": 1,
+      "generatorVersion": 2,
       "provenance": {
         "annex": 4,
         "page": 12,
@@ -288,16 +288,16 @@
     }
   },
   {
-    "id": "fraction.share-2-v1",
+    "id": "fraction.share-2-v2",
     "skillId": "fraction.share",
     "variant": "palier-2",
-    "version": 1,
+    "version": 2,
     "level": 2,
     "source": "generator",
     "spec": {
       "schemaVersion": 1,
       "generator": "fraction.share",
-      "generatorVersion": 1,
+      "generatorVersion": 2,
       "provenance": {
         "annex": 4,
         "page": 12,
@@ -306,16 +306,16 @@
     }
   },
   {
-    "id": "fraction.share-3-v1",
+    "id": "fraction.share-3-v2",
     "skillId": "fraction.share",
     "variant": "palier-3",
-    "version": 1,
+    "version": 2,
     "level": 3,
     "source": "generator",
     "spec": {
       "schemaVersion": 1,
       "generator": "fraction.share",
-      "generatorVersion": 1,
+      "generatorVersion": 2,
       "provenance": {
         "annex": 4,
         "page": 12,
@@ -324,16 +324,16 @@
     }
   },
   {
-    "id": "fraction.compare-1-v1",
+    "id": "fraction.compare-1-v2",
     "skillId": "fraction.compare",
     "variant": "palier-1",
-    "version": 1,
+    "version": 2,
     "level": 1,
     "source": "generator",
     "spec": {
       "schemaVersion": 1,
       "generator": "fraction.compare",
-      "generatorVersion": 1,
+      "generatorVersion": 2,
       "provenance": {
         "annex": 4,
         "page": 12,
@@ -342,16 +342,16 @@
     }
   },
   {
-    "id": "fraction.compare-2-v1",
+    "id": "fraction.compare-2-v2",
     "skillId": "fraction.compare",
     "variant": "palier-2",
-    "version": 1,
+    "version": 2,
     "level": 2,
     "source": "generator",
     "spec": {
       "schemaVersion": 1,
       "generator": "fraction.compare",
-      "generatorVersion": 1,
+      "generatorVersion": 2,
       "provenance": {
         "annex": 4,
         "page": 12,
@@ -360,16 +360,16 @@
     }
   },
   {
-    "id": "fraction.compare-3-v1",
+    "id": "fraction.compare-3-v2",
     "skillId": "fraction.compare",
     "variant": "palier-3",
-    "version": 1,
+    "version": 2,
     "level": 3,
     "source": "generator",
     "spec": {
       "schemaVersion": 1,
       "generator": "fraction.compare",
-      "generatorVersion": 1,
+      "generatorVersion": 2,
       "provenance": {
         "annex": 4,
         "page": 12,

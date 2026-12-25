@@ -589,3 +589,17 @@ Appliquer la première ligne vraie, après chaque preuve admissible. Au changeme
 - **Portée scolaire.** Les problèmes à deux étapes sont additifs ou mixtes. Le travail de la graphie m devant m, b ou p consolide un apprentissage du CP. Les repères de vitesse figurant dans les annexes ne sont pas des conditions de déblocage. Les exemples n’attestent pas la couverture d’une banque d’exercices encore à produire.
 - **Arbitrages produit.** Valider le choix du code adulte, les trois paliers, le barème de récompense, les seuils de maîtrise et le déblocage par achèvement. Préciser ultérieurement la durée de conservation, la suppression des historiques et la récupération du code adulte.
 - **Recette.** Exécuter les scénarios avec des profils fictifs, documenter la version, les résultats observés et les écarts. Cette livraison décrit la recette, sans conclure que les fonctionnalités sont réalisées.
+
+### Précisions du lot A · T01-c, F04, G02, M01, M06 et M07
+
+Si F04 est ouverte sans voix locale fr-FR, proposer directement la mission suivante disponible du même monde. Ne créer aucune séance de dictée, preuve ou récompense pour ce report. Garder F04 accessible. Si les voix arrivent pendant le choix, rétablir automatiquement le démarrage de la dictée. Permettre aussi une vérification manuelle. Une séance déjà commencée conserve les règles ordinaires de pause et de clôture.
+
+Les périodes sont des repères pédagogiques. Le passage de palier suit G03 et ne dépend ni de la date civile ni de la vitesse.
+
+| Objectif | Repère | Palier 1 | Palier 2 | Palier 3 |
+| --- | --- | --- | --- | --- |
+| M01 | Centaine en période 1, jusqu’à 1 000 en période 2 | 0 à 200, centaines visibles | Jusqu’à 1 000, échanges de centaines en dizaines | Jusqu’à 1 000, échanges en dizaines et unités |
+| M06 | Fractions unitaires dès la période 2 | Une seule part, dans les deux sens | Introduire plusieurs parts, jusqu’au tout | Étendre aux huitièmes et dixièmes |
+| M07 | Comparaisons à partir de la période 4 | Deux fractions unitaires | Ajouter les fractions de même dénominateur | Consolider les deux familles sur tous les dénominateurs admis |
+
+Les missions restent distinctes. Terminer une découverte ouvre la suivante sans exiger la maîtrise préalable de tous ses paliers.

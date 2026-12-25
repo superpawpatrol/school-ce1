@@ -98,8 +98,8 @@ export function collection(c, d, u) {
     c + ' centaines, ' + d + ' dizaines et ' + u + ' unités.',
   )
 }
-export function count(draw, l, p) {
-  const n = draw([0, 201, 601, 1001][l]),
+export function count(draw, l, p, legacy = false) {
+  const n = draw([0, 201, legacy ? 601 : 1001, 1001][l]),
     exchange = l > 1 && n >= 100 && p % 2 === 1,
     units = l === 3 && n % 100 >= 10
   return collection(

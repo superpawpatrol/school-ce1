@@ -5,7 +5,7 @@ import { snapshot } from '../pedagogy/contracts.js'
 import { available } from '../storage/repositories/catalog.js'
 import { current } from './progress.js'
 import { fail } from '../http/errors.js'
-export function catalog(db, profile, domain) {
+export function catalog(db, profile, domain, noLocalVoice = false) {
   const history = db
     .prepare(
       `SELECT k.id,k.position, max(s.state='completed') AS done,max(s.ended_at IS NULL) AS playing
@@ -16,7 +16,7 @@ export function catalog(db, profile, domain) {
     0,
     ...history.filter((x) => x.done).map((x) => x.position),
   )
-  return db
+  const items = db
     .prepare('SELECT * FROM skills WHERE domain_id=? ORDER BY position')
     .all(domain)
     .map((skill) => {
@@ -34,6 +34,15 @@ export function catalog(db, profile, domain) {
         fluencyCapable: Boolean(skill.fluency_capable),
       }
     })
+  // Une indisponibilité technique ne vaut jamais réussite ni preuve de maîtrise.
+  if (noLocalVoice && domain === 'fr') {
+    const index = items.findIndex((x) => x.story === 'F04' && x.unlocked)
+    if (index >= 0) {
+      const next = items.slice(index + 1).find((x) => x.available)
+      if (next) next.unlocked = true
+    }
+  }
+  return items
 }
 export function createItem(db, s, position) {
   const level = current(db, s.profile_id, s.skill_id)?.level ?? 1

@@ -20,6 +20,11 @@ export function localVoice() {
         v.localService && v.lang.replace('_', '-').toLowerCase() === 'fr-fr',
     )
 }
+export function watchLocalVoice(refresh) {
+  const update = () => refresh(Boolean(localVoice()))
+  engine?.addEventListener?.('voiceschanged', update)
+  return () => engine?.removeEventListener?.('voiceschanged', update)
+}
 export function speak(text) {
   silence()
   const voice = localVoice()

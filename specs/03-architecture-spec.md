@@ -575,3 +575,9 @@ Utiliser node:test et node:assert/strict. Les unités métier sont testées sans
 - [Exécuteur de tests de Node.js 24](https://nodejs.org/docs/latest-v24.x/api/test.html)
 - [Pilote better-sqlite3](https://github.com/WiseLibs/better-sqlite3) et [diagnostic de compilation](https://github.com/WiseLibs/better-sqlite3/blob/master/docs/troubleshooting.md)
 - [Clés étrangères SQLite](https://www.sqlite.org/foreignkeys.html) et [sauvegarde en ligne](https://www.sqlite.org/backup.html)
+
+### Lot A · Report vocal T01-c, F04 et G02
+
+`GET /api/exercises` accepte le paramètre facultatif `noLocalVoice=true` ou `false`. `POST /api/sessions` accepte le champ JSON booléen du même nom. Par défaut, la valeur est fausse. Le navigateur constate l’absence de voix locale et signale cette capacité pour la requête en cours. Aucun réglage permanent du profil ne change.
+
+Le serveur recalcule les droits à chaque démarrage. Si F04 est ouverte en français, le signal autorise également la première mission disponible après F04. Il ne valide aucun résultat et ne permet pas de choisir arbitrairement une étape verrouillée. La séance ouverte reste unique. Les présentations déjà créées restent figées lors du passage des générateurs M01, M06 et M07 en version 2.

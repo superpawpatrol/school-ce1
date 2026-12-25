@@ -12,9 +12,10 @@ import { pay } from './rewards.js'
 
 export function start(ctx) {
   const { db, actor, body } = ctx
-  fields(body, ['skillId', 'mode', 'size'])
-  const { skillId, size, mode = 'zen' } = body
+  fields(body, ['skillId', 'mode', 'size', 'noLocalVoice'])
+  const { skillId, size, mode = 'zen', noLocalVoice = false } = body
   if (
+    typeof noLocalVoice !== 'boolean' ||
     typeof skillId !== 'string' ||
     !Number.isInteger(size) ||
     size < 5 ||
@@ -45,8 +46,9 @@ export function start(ctx) {
     .get(skillId)
   if (!skill) invalid()
   if (
-    !catalog(db, actor.id, skill.domain_id).find((x) => x.skillId === skillId)
-      ?.unlocked
+    !catalog(db, actor.id, skill.domain_id, noLocalVoice).find(
+      (x) => x.skillId === skillId,
+    )?.unlocked
   )
     fail(409, 'LOCKED', 'Termine la mission précédente pour ouvrir celle-ci.')
   const id = randomUUID()

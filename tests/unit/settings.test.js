@@ -19,6 +19,7 @@ test('I1-09 C02 • bornes et champs autorisés', () => {
 
 test('I1-13 T01-a/c • voix fr-FR locale, arrêt et absence de voix', async (t) => {
   const elements = new Map()
+  const events = new EventTarget()
   const voices = [
     { lang: 'fr-FR', localService: false },
     { lang: 'fr-FR', localService: true },
@@ -37,6 +38,8 @@ test('I1-13 T01-a/c • voix fr-FR locale, arrêt et absence de voix', async (t)
       }
     },
     speechSynthesis: {
+      addEventListener: events.addEventListener.bind(events),
+      removeEventListener: events.removeEventListener.bind(events),
       getVoices: () => voices,
       speak: (u) => calls.push(u),
       cancel: () => calls.push('stop'),
@@ -46,7 +49,7 @@ test('I1-13 T01-a/c • voix fr-FR locale, arrêt et absence de voix', async (t)
     delete globalThis.window
     delete globalThis.document
   })
-  const { speak, silence } =
+  const { speak, silence, watchLocalVoice } =
     await import('../../public/js/accessibility/speech.js')
   speak('Bonjour')
   speak('Mes réglages')
@@ -61,4 +64,16 @@ test('I1-13 T01-a/c • voix fr-FR locale, arrêt et absence de voix', async (t)
   speak('Bonjour')
   assert.equal(calls.length, 6)
   assert.match(elements.get('#voice').textContent, /voix française locale/)
+  // F04 • chargement tardif, retrait et nettoyage à la sortie de l’écran.
+  const states = []
+  const leave = watchLocalVoice((value) => states.push(value))
+  const notify = () => events.dispatchEvent(new Event('voiceschanged'))
+  notify()
+  voices.push({ lang: 'fr-FR', localService: true })
+  notify()
+  voices.pop()
+  notify()
+  leave()
+  notify()
+  assert.deepEqual(states, [false, true, false])
 })

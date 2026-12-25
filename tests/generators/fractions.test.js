@@ -43,3 +43,18 @@ test('M06-a/b M07-a/b M08-a/b • parts de même aire et opérations autorisées
   ])
     assert.throws(fn)
 })
+
+test('M06-a/b M07-a/b • découverte unitaire puis extension progressive', async () => {
+  const { compareFractions } =
+    await import('../../server/pedagogy/math/fractions.js')
+  const last = (n) => n - 1
+  for (let p = 1; p <= 8; p++) {
+    assert.equal(answer(share(last, 1, p)).numerator, 1)
+    const { a, b, d, e } = compareFractions(last, 1, p).stimulus.data
+    assert.deepEqual([a, b], [1, 1])
+    assert.notEqual(d, e)
+  }
+  assert.deepEqual(answer(share(last, 2, 1)), valid(6, 6))
+  assert.deepEqual(answer(share(last, 3, 1)), valid(10, 10))
+  assert.equal(compareFractions(last, 2, 1).stimulus.data.a, 6)
+})
