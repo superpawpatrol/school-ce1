@@ -126,3 +126,190 @@ body.wide:has(progress) main {
     padding-inline: 0.7em;
   }
 }
+.axis,
+.band,
+.parts,
+.file > div {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+.axis {
+  margin: 1em 0;
+  justify-content: space-between;
+  border-top: 4px solid var(--ink);
+  position: relative;
+}
+.axis:after {
+  content: '›';
+  position: absolute;
+  right: -0.45em;
+  top: -0.9em;
+}
+.axis span {
+  width: 0;
+  display: grid;
+  justify-content: center;
+  transform: translateY(-0.55em);
+}
+.axis span:before {
+  content: '';
+  margin: auto;
+  height: 1em;
+  border-left: 3px solid;
+}
+.axis {
+  margin-inline: 1.75em;
+}
+.band > * {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 1px solid var(--green);
+  min-height: 48px;
+  border-radius: 4px;
+}
+.filled,
+.bar {
+  background: var(--green);
+  color: var(--paper);
+}
+.parts {
+  flex-wrap: wrap;
+}
+.parts span {
+  flex: auto;
+  border: 2px solid var(--ink);
+  padding: 0.25em;
+  background: var(--mint);
+}
+.parts span:first-child {
+  flex-basis: 100%;
+  background: #ffedbb;
+}
+.figure,
+.tray,
+output,
+.chart {
+  text-align: center;
+}
+.file span {
+  flex: 0 1 1.65em;
+}
+.file > div:nth-child(even),
+.chart th {
+  background: var(--mint);
+}
+.chart {
+  width: 100%;
+  border-collapse: collapse;
+}
+.chart :is(th, td) {
+  border: 1px solid var(--rule);
+  padding: 0.1em;
+}
+.board td {
+  height: 2em;
+  width: 14%;
+}
+.goal {
+  background: #ffedbb;
+}
+.pose input {
+  text-align: center;
+  padding: 0.3em;
+}
+.pose tr:last-child {
+  border-top: 4px solid;
+}
+.bar {
+  display: block;
+  width: 60%;
+  margin: auto;
+}
+.dial {
+  width: min(100%, 13em);
+  aspect-ratio: 1;
+  margin: auto;
+  position: relative;
+  border: 4px solid var(--green);
+  border-radius: 50%;
+  background: #fff1cf;
+}
+.dial span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.dial i {
+  position: absolute;
+  bottom: 50%;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 21%;
+  border-radius: 6px;
+  transform-origin: bottom;
+  background: var(--ink);
+}
+.dial i:last-child {
+  height: 31%;
+  width: 4px;
+  left: calc(50% - 2px);
+  background: var(--focus);
+}
+form.first-step > button:last-child {
+  display: none;
+}
+@media (max-width: 500px) {
+  .chart {
+    table-layout: fixed;
+  }
+  .chart:not(.board, .pose) {
+    font-size: 18px;
+  }
+  .chart:not(.board, .pose) tr > :first-child {
+    width: 32%;
+  }
+  .chart.board td {
+    font-size: 1.2em;
+  }
+  .chart .bar {
+    line-height: 1.5;
+  }
+  .tray {
+    letter-spacing: 0.03em;
+  }
+  .axis {
+    font-size: 18px;
+  }
+  .band button {
+    font-size: 18px;
+  }
+}
+.overlay .band:last-child {
+  margin-top: -1.35em;
+}
+.overlay .band:last-child .filled {
+  background: var(--ink);
+}
+.chart.bars td {
+  padding: 0;
+}
+.chart.bars th:not([scope='col']) {
+  vertical-align: top;
+}
+.chart.bars .bar {
+  color: var(--paper);
+  line-height: 1.75;
+}
+@media (max-width: 500px) {
+  .chart.bars th:first-child {
+    width: 23%;
+  }
+  .chart.bars th {
+    padding: 0;
+    letter-spacing: 0.025em;
+  }
+  .chart.table th:first-child {
+    width: 36%;
+  }
+}

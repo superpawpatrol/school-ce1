@@ -8,5 +8,70 @@
     "badge",
     "Les égalités mystères",
     "calculation.tables"
-  ]
+  ],
+  ["badge-numbers.count", "badge", "Les échanges", "numbers.count"],
+  [
+    "badge-numbers.writing",
+    "badge",
+    "Les nombres en lettres",
+    "numbers.writing"
+  ],
+  ["badge-numbers.line", "badge", "La droite graduée", "numbers.line"],
+  ["badge-numbers.rank", "badge", "La file des enfants", "numbers.rank"],
+  ["badge-fraction.share", "badge", "Les parts égales", "fraction.share"],
+  [
+    "badge-fraction.compare",
+    "badge",
+    "Les bandes à comparer",
+    "fraction.compare"
+  ],
+  [
+    "badge-fraction.operations",
+    "badge",
+    "Le calcul des parts",
+    "fraction.operations"
+  ],
+  [
+    "badge-calculation.facts",
+    "badge",
+    "Doubles et moitiés",
+    "calculation.facts"
+  ],
+  [
+    "badge-calculation.shifts",
+    "badge",
+    "Les sauts de dizaines",
+    "calculation.shifts"
+  ],
+  [
+    "badge-calculation.compensate",
+    "badge",
+    "Les astuces du neuf",
+    "calculation.compensate"
+  ],
+  [
+    "badge-calculation.columns",
+    "badge",
+    "Les calculs posés",
+    "calculation.columns"
+  ],
+  [
+    "badge-calculation.rows",
+    "badge",
+    "Les rangées de jetons",
+    "calculation.rows"
+  ],
+  [
+    "badge-problems.additive",
+    "badge",
+    "Les cartes et les perles",
+    "problems.additive"
+  ],
+  ["badge-problems.groups", "badge", "Les paquets", "problems.groups"],
+  ["badge-measures.units", "badge", "Les bonnes unités", "measures.units"],
+  ["badge-measures.money", "badge", "La petite caisse", "measures.money"],
+  ["badge-measures.clock", "badge", "Les aiguilles", "measures.clock"],
+  ["badge-geometry.shapes", "badge", "Figures et solides", "geometry.shapes"],
+  ["badge-geometry.robot", "badge", "Le robot", "geometry.robot"],
+  ["badge-data.read", "badge", "Tables et diagrammes", "data.read"]
 ]

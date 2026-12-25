@@ -59,6 +59,31 @@ export function solution(db, id) {
       .get(id),
   )
   switch (item.type) {
+    case 'money':
+      return { cents: expected }
+    case 'time':
+      return { minutes: expected }
+    case 'steps':
+    case 'columns':
+    case 'fraction':
+      return expected
+    case 'grid': {
+      const { size, start, target, direction } = item.stimulus.data
+      const moves = []
+      let dir = direction
+      function walk(n, d) {
+        while (dir !== d) {
+          moves.push('right')
+          dir = (dir + 1) % 4
+        }
+        for (let i = 0; i < Math.abs(n); i++) moves.push('forward')
+      }
+      const x = (target % size) - (start % size),
+        y = Math.floor(target / size) - Math.floor(start / size)
+      walk(x, x < 0 ? 3 : 1)
+      walk(y, y < 0 ? 0 : 2)
+      return { moves }
+    }
     case 'choice':
       return { choice: expected }
     case 'multiChoice':

@@ -49,6 +49,7 @@ export function createItem(db, s, position) {
             item.type,
             item.prompt,
             item.stimulus.text,
+            item.stimulus.data,
             item.interaction.options?.map((o) => o.label).sort(),
           ]),
         )

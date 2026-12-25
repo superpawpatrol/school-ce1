@@ -29,3 +29,34 @@ test('I2-07 • accents, NFC et différences entre saisie invalide et erreur', (
   assert.throws(() => grade(q, { text: ' ' }))
   assert.throws(() => grade(item('integer', 2), { value: 2, correct: true }))
 })
+test('M13-a/b M15-b • distinguer placement, calcul et unité', () => {
+  const q = item('columns', {
+    columns: [
+      [2, 6, 8],
+      [0, 4, 7],
+    ],
+    result: 315,
+  })
+  assert.ok(grade(q, q.evaluation.expected))
+  assert.equal(
+    grade(q, {
+      columns: [
+        [2, 6, 8],
+        [4, 7, 0],
+      ],
+      result: 315,
+    }),
+    false,
+  )
+  assert.throws(() => grade(q, { result: 315 }))
+  const story = item('steps', { steps: [20, 15], unit: 'cartes' })
+  assert.equal(grade(story, { steps: [19, 15], unit: 'cartes' }), false)
+  assert.equal(grade(story, { steps: [20, 15], unit: 'perles' }), false)
+})
+test('M18-b • toute composition de la même valeur et centimes entiers', () => {
+  const q = item('money', 130)
+  for (const cents of [100 + 20 + 10, 50 + 50 + 10 + 10 + 10, 130])
+    assert.ok(grade(q, { cents }))
+  assert.throws(() => grade(q, { cents: 1.3 }))
+  assert.throws(() => grade(q, { cents: 130, coins: 100 }))
+})

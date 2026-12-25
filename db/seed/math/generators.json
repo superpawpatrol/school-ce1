@@ -1,86 +1,500 @@
 [
   {
-    "id": "numbers.compare-1-v1",
-    "skillId": "numbers.compare",
+    "id": "numbers.count-1-v1",
+    "skillId": "numbers.count",
     "variant": "palier-1",
     "version": 1,
     "level": 1,
     "source": "generator",
     "spec": {
       "schemaVersion": 1,
-      "generator": "numbers.compare",
+      "generator": "numbers.count",
       "generatorVersion": 1,
       "provenance": {
         "annex": 4,
-        "page": 11,
+        "page": 10,
         "scope": "CE1"
       }
     }
   },
   {
-    "id": "numbers.compare-2-v1",
-    "skillId": "numbers.compare",
+    "id": "numbers.count-2-v1",
+    "skillId": "numbers.count",
     "variant": "palier-2",
     "version": 1,
     "level": 2,
     "source": "generator",
     "spec": {
       "schemaVersion": 1,
-      "generator": "numbers.compare",
+      "generator": "numbers.count",
       "generatorVersion": 1,
       "provenance": {
         "annex": 4,
-        "page": 11,
+        "page": 10,
         "scope": "CE1"
       }
     }
   },
   {
-    "id": "numbers.compare-3-v1",
-    "skillId": "numbers.compare",
+    "id": "numbers.count-3-v1",
+    "skillId": "numbers.count",
     "variant": "palier-3",
     "version": 1,
     "level": 3,
     "source": "generator",
     "spec": {
       "schemaVersion": 1,
-      "generator": "numbers.compare",
+      "generator": "numbers.count",
       "generatorVersion": 1,
       "provenance": {
         "annex": 4,
-        "page": 11,
+        "page": 10,
         "scope": "CE1"
       }
     }
   },
   {
-    "id": "calculation.tables-1-v1",
-    "skillId": "calculation.tables",
+    "id": "numbers.writing-1-v1",
+    "skillId": "numbers.writing",
     "variant": "palier-1",
     "version": 1,
     "level": 1,
     "source": "generator",
     "spec": {
       "schemaVersion": 1,
-      "generator": "calculation.tables",
+      "generator": "numbers.writing",
       "generatorVersion": 1,
       "provenance": {
         "annex": 4,
-        "page": 14,
+        "page": 11,
         "scope": "CE1"
       }
     }
   },
   {
-    "id": "calculation.tables-2-v1",
-    "skillId": "calculation.tables",
+    "id": "numbers.writing-2-v1",
+    "skillId": "numbers.writing",
     "variant": "palier-2",
     "version": 1,
     "level": 2,
     "source": "generator",
     "spec": {
       "schemaVersion": 1,
+      "generator": "numbers.writing",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 11,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "numbers.writing-3-v1",
+    "skillId": "numbers.writing",
+    "variant": "palier-3",
+    "version": 1,
+    "level": 3,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "numbers.writing",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 11,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "numbers.compare-1-v2",
+    "skillId": "numbers.compare",
+    "variant": "palier-1",
+    "version": 2,
+    "level": 1,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "numbers.compare",
+      "generatorVersion": 2,
+      "provenance": {
+        "annex": 4,
+        "page": 11,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "numbers.compare-2-v2",
+    "skillId": "numbers.compare",
+    "variant": "palier-2",
+    "version": 2,
+    "level": 2,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "numbers.compare",
+      "generatorVersion": 2,
+      "provenance": {
+        "annex": 4,
+        "page": 11,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "numbers.compare-3-v2",
+    "skillId": "numbers.compare",
+    "variant": "palier-3",
+    "version": 2,
+    "level": 3,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "numbers.compare",
+      "generatorVersion": 2,
+      "provenance": {
+        "annex": 4,
+        "page": 11,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "numbers.line-1-v1",
+    "skillId": "numbers.line",
+    "variant": "palier-1",
+    "version": 1,
+    "level": 1,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "numbers.line",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 11,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "numbers.line-2-v1",
+    "skillId": "numbers.line",
+    "variant": "palier-2",
+    "version": 1,
+    "level": 2,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "numbers.line",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 11,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "numbers.line-3-v1",
+    "skillId": "numbers.line",
+    "variant": "palier-3",
+    "version": 1,
+    "level": 3,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "numbers.line",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 11,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "numbers.rank-1-v1",
+    "skillId": "numbers.rank",
+    "variant": "palier-1",
+    "version": 1,
+    "level": 1,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "numbers.rank",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 11,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "numbers.rank-2-v1",
+    "skillId": "numbers.rank",
+    "variant": "palier-2",
+    "version": 1,
+    "level": 2,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "numbers.rank",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 11,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "numbers.rank-3-v1",
+    "skillId": "numbers.rank",
+    "variant": "palier-3",
+    "version": 1,
+    "level": 3,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "numbers.rank",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 11,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "fraction.share-1-v1",
+    "skillId": "fraction.share",
+    "variant": "palier-1",
+    "version": 1,
+    "level": 1,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "fraction.share",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 12,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "fraction.share-2-v1",
+    "skillId": "fraction.share",
+    "variant": "palier-2",
+    "version": 1,
+    "level": 2,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "fraction.share",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 12,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "fraction.share-3-v1",
+    "skillId": "fraction.share",
+    "variant": "palier-3",
+    "version": 1,
+    "level": 3,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "fraction.share",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 12,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "fraction.compare-1-v1",
+    "skillId": "fraction.compare",
+    "variant": "palier-1",
+    "version": 1,
+    "level": 1,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "fraction.compare",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 12,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "fraction.compare-2-v1",
+    "skillId": "fraction.compare",
+    "variant": "palier-2",
+    "version": 1,
+    "level": 2,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "fraction.compare",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 12,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "fraction.compare-3-v1",
+    "skillId": "fraction.compare",
+    "variant": "palier-3",
+    "version": 1,
+    "level": 3,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "fraction.compare",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 12,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "fraction.operations-1-v1",
+    "skillId": "fraction.operations",
+    "variant": "palier-1",
+    "version": 1,
+    "level": 1,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "fraction.operations",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 13,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "fraction.operations-2-v1",
+    "skillId": "fraction.operations",
+    "variant": "palier-2",
+    "version": 1,
+    "level": 2,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "fraction.operations",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 13,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "fraction.operations-3-v1",
+    "skillId": "fraction.operations",
+    "variant": "palier-3",
+    "version": 1,
+    "level": 3,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "fraction.operations",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 13,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "calculation.tables-1-v2",
+    "skillId": "calculation.tables",
+    "variant": "palier-1",
+    "version": 2,
+    "level": 1,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
       "generator": "calculation.tables",
+      "generatorVersion": 2,
+      "provenance": {
+        "annex": 4,
+        "page": 14,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "calculation.tables-2-v2",
+    "skillId": "calculation.tables",
+    "variant": "palier-2",
+    "version": 2,
+    "level": 2,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "calculation.tables",
+      "generatorVersion": 2,
+      "provenance": {
+        "annex": 4,
+        "page": 14,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "calculation.tables-3-v2",
+    "skillId": "calculation.tables",
+    "variant": "palier-3",
+    "version": 2,
+    "level": 3,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "calculation.tables",
+      "generatorVersion": 2,
+      "provenance": {
+        "annex": 4,
+        "page": 14,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "calculation.facts-1-v1",
+    "skillId": "calculation.facts",
+    "variant": "palier-1",
+    "version": 1,
+    "level": 1,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "calculation.facts",
       "generatorVersion": 1,
       "provenance": {
         "annex": 4,
@@ -90,19 +504,685 @@
     }
   },
   {
-    "id": "calculation.tables-3-v1",
-    "skillId": "calculation.tables",
+    "id": "calculation.facts-2-v1",
+    "skillId": "calculation.facts",
+    "variant": "palier-2",
+    "version": 1,
+    "level": 2,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "calculation.facts",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 14,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "calculation.facts-3-v1",
+    "skillId": "calculation.facts",
     "variant": "palier-3",
     "version": 1,
     "level": 3,
     "source": "generator",
     "spec": {
       "schemaVersion": 1,
-      "generator": "calculation.tables",
+      "generator": "calculation.facts",
       "generatorVersion": 1,
       "provenance": {
         "annex": 4,
         "page": 14,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "calculation.shifts-1-v1",
+    "skillId": "calculation.shifts",
+    "variant": "palier-1",
+    "version": 1,
+    "level": 1,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "calculation.shifts",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 14,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "calculation.shifts-2-v1",
+    "skillId": "calculation.shifts",
+    "variant": "palier-2",
+    "version": 1,
+    "level": 2,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "calculation.shifts",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 14,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "calculation.shifts-3-v1",
+    "skillId": "calculation.shifts",
+    "variant": "palier-3",
+    "version": 1,
+    "level": 3,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "calculation.shifts",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 14,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "calculation.compensate-1-v1",
+    "skillId": "calculation.compensate",
+    "variant": "palier-1",
+    "version": 1,
+    "level": 1,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "calculation.compensate",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 15,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "calculation.compensate-2-v1",
+    "skillId": "calculation.compensate",
+    "variant": "palier-2",
+    "version": 1,
+    "level": 2,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "calculation.compensate",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 15,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "calculation.compensate-3-v1",
+    "skillId": "calculation.compensate",
+    "variant": "palier-3",
+    "version": 1,
+    "level": 3,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "calculation.compensate",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 15,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "calculation.columns-1-v1",
+    "skillId": "calculation.columns",
+    "variant": "palier-1",
+    "version": 1,
+    "level": 1,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "calculation.columns",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 13,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "calculation.columns-2-v1",
+    "skillId": "calculation.columns",
+    "variant": "palier-2",
+    "version": 1,
+    "level": 2,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "calculation.columns",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 13,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "calculation.columns-3-v1",
+    "skillId": "calculation.columns",
+    "variant": "palier-3",
+    "version": 1,
+    "level": 3,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "calculation.columns",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 13,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "calculation.rows-1-v1",
+    "skillId": "calculation.rows",
+    "variant": "palier-1",
+    "version": 1,
+    "level": 1,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "calculation.rows",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 13,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "calculation.rows-2-v1",
+    "skillId": "calculation.rows",
+    "variant": "palier-2",
+    "version": 1,
+    "level": 2,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "calculation.rows",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 13,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "calculation.rows-3-v1",
+    "skillId": "calculation.rows",
+    "variant": "palier-3",
+    "version": 1,
+    "level": 3,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "calculation.rows",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 13,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "problems.additive-1-v1",
+    "skillId": "problems.additive",
+    "variant": "palier-1",
+    "version": 1,
+    "level": 1,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "problems.additive",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 16,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "problems.additive-2-v1",
+    "skillId": "problems.additive",
+    "variant": "palier-2",
+    "version": 1,
+    "level": 2,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "problems.additive",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 16,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "problems.additive-3-v1",
+    "skillId": "problems.additive",
+    "variant": "palier-3",
+    "version": 1,
+    "level": 3,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "problems.additive",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 16,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "problems.groups-1-v1",
+    "skillId": "problems.groups",
+    "variant": "palier-1",
+    "version": 1,
+    "level": 1,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "problems.groups",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 18,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "problems.groups-2-v1",
+    "skillId": "problems.groups",
+    "variant": "palier-2",
+    "version": 1,
+    "level": 2,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "problems.groups",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 18,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "problems.groups-3-v1",
+    "skillId": "problems.groups",
+    "variant": "palier-3",
+    "version": 1,
+    "level": 3,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "problems.groups",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 18,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "measures.units-1-v1",
+    "skillId": "measures.units",
+    "variant": "palier-1",
+    "version": 1,
+    "level": 1,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "measures.units",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 27,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "measures.units-2-v1",
+    "skillId": "measures.units",
+    "variant": "palier-2",
+    "version": 1,
+    "level": 2,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "measures.units",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 27,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "measures.units-3-v1",
+    "skillId": "measures.units",
+    "variant": "palier-3",
+    "version": 1,
+    "level": 3,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "measures.units",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 27,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "measures.money-1-v1",
+    "skillId": "measures.money",
+    "variant": "palier-1",
+    "version": 1,
+    "level": 1,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "measures.money",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 27,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "measures.money-2-v1",
+    "skillId": "measures.money",
+    "variant": "palier-2",
+    "version": 1,
+    "level": 2,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "measures.money",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 27,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "measures.money-3-v1",
+    "skillId": "measures.money",
+    "variant": "palier-3",
+    "version": 1,
+    "level": 3,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "measures.money",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 27,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "measures.clock-1-v1",
+    "skillId": "measures.clock",
+    "variant": "palier-1",
+    "version": 1,
+    "level": 1,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "measures.clock",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 28,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "measures.clock-2-v1",
+    "skillId": "measures.clock",
+    "variant": "palier-2",
+    "version": 1,
+    "level": 2,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "measures.clock",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 28,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "measures.clock-3-v1",
+    "skillId": "measures.clock",
+    "variant": "palier-3",
+    "version": 1,
+    "level": 3,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "measures.clock",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 28,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "geometry.shapes-1-v1",
+    "skillId": "geometry.shapes",
+    "variant": "palier-1",
+    "version": 1,
+    "level": 1,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "geometry.shapes",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 33,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "geometry.shapes-2-v1",
+    "skillId": "geometry.shapes",
+    "variant": "palier-2",
+    "version": 1,
+    "level": 2,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "geometry.shapes",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 33,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "geometry.shapes-3-v1",
+    "skillId": "geometry.shapes",
+    "variant": "palier-3",
+    "version": 1,
+    "level": 3,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "geometry.shapes",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 33,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "geometry.robot-1-v1",
+    "skillId": "geometry.robot",
+    "variant": "palier-1",
+    "version": 1,
+    "level": 1,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "geometry.robot",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 34,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "geometry.robot-2-v1",
+    "skillId": "geometry.robot",
+    "variant": "palier-2",
+    "version": 1,
+    "level": 2,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "geometry.robot",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 34,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "geometry.robot-3-v1",
+    "skillId": "geometry.robot",
+    "variant": "palier-3",
+    "version": 1,
+    "level": 3,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "geometry.robot",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 34,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "data.read-1-v1",
+    "skillId": "data.read",
+    "variant": "palier-1",
+    "version": 1,
+    "level": 1,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "data.read",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 38,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "data.read-2-v1",
+    "skillId": "data.read",
+    "variant": "palier-2",
+    "version": 1,
+    "level": 2,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "data.read",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 38,
+        "scope": "CE1"
+      }
+    }
+  },
+  {
+    "id": "data.read-3-v1",
+    "skillId": "data.read",
+    "variant": "palier-3",
+    "version": 1,
+    "level": 3,
+    "source": "generator",
+    "spec": {
+      "schemaVersion": 1,
+      "generator": "data.read",
+      "generatorVersion": 1,
+      "provenance": {
+        "annex": 4,
+        "page": 38,
         "scope": "CE1"
       }
     }

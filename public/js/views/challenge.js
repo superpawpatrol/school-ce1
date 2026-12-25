@@ -1,3 +1,8 @@
+import { diagram, fraction } from '../renderers/diagram.js'
+import { grid } from '../renderers/grid.js'
+import { time } from '../renderers/clock.js'
+import { money } from '../renderers/sorting.js'
+import { columns, steps } from '../renderers/input.js'
 import { api } from '../api.js'
 import { screen, onLeave } from '../navigation.js'
 import { state, message } from '../state.js'
@@ -20,6 +25,43 @@ export async function playMenu(area, home, settings) {
   } else {
     for (const domain of ['math', 'fr']) {
       const { items } = await api('exercises?' + profile + '&domain=' + domain)
+      if (domain === 'math') {
+        const themes = [
+          ['Nombres', 1, 5],
+          ['Fractions', 6, 8],
+          ['Calcul', 9, 14],
+          ['Problèmes', 15, 16],
+          ['Mesures', 17, 19],
+          ['Espace et données', 20, 22],
+        ]
+        function topics() {
+          const pane = screen('Mathématiques', 'Choisis un thème.')
+          for (const [name, min, max] of themes)
+            pane.append(
+              action(name, () => {
+                const list = screen(name, 'Choisis ton défi.')
+                for (const skill of items
+                  .filter((x) => x.available)
+                  .sort((a, b) => a.story.localeCompare(b.story))) {
+                  const n = Number(skill.story.slice(1))
+                  if (n >= min && n <= max)
+                    list.append(
+                      action(
+                        skill.label,
+                        () => configure(skill, home, settings),
+                        true,
+                      ),
+                    )
+                }
+                list.append(action('Retour', topics))
+              }),
+            )
+          pane.append(action('Mon carnet', home))
+        }
+        if (items.some((x) => x.available))
+          area.append(action('Mathématiques', topics, true))
+        continue
+      }
       for (const skill of items.filter((x) => x.available)) {
         area.append(
           action(skill.label, () => configure(skill, home, settings), true),
@@ -120,7 +162,9 @@ export async function challenge(s, home) {
   const title = 'Question ' + s.position + ' sur ' + s.size
   const area = screen(
     terminal ? praise(item.result) : title,
-    terminal ? item.explanation : item.prompt,
+    terminal
+      ? [s.guidance, item.explanation].filter(Boolean).join(' ')
+      : item.prompt,
     true,
   )
   progress(area, s)
@@ -143,7 +187,9 @@ export async function challenge(s, home) {
     const { stimulus } = item
     if (stimulus.text) {
       const text = document.createElement('p')
-      text.className = stimulus.kind === 'passage' ? 'passage' : 'equation'
+      text.className = ['passage', 'story', 'writing'].includes(stimulus.kind)
+        ? 'passage'
+        : 'equation'
       text.textContent = stimulus.text
       area.append(text)
     }
@@ -165,10 +211,18 @@ export async function challenge(s, home) {
         ),
       )
     } else if (stimulus.spoken)
-      area.append(action('Écouter les nombres', () => speak(stimulus.spoken)))
-    if (item.hint) feedback(area, 'Essaie avec cet indice. ' + item.hint)
+      area.append(action('Écouter la question', () => speak(stimulus.spoken)))
+    if (item.hint)
+      feedback(area, 'Essaie avec cet indice. ' + (s.guidance || item.hint))
+    diagram(area, item)
     const form = document.createElement('form')
     const render = {
+      fraction,
+      grid,
+      time,
+      money,
+      columns,
+      steps,
       choice,
       multiChoice: choice,
       order: sorting,

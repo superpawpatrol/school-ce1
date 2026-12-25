@@ -5,7 +5,7 @@ import {
   saveSession,
 } from '../storage/repositories/sessions.js'
 import { record } from '../storage/repositories/attempts.js'
-import { grade } from '../pedagogy/grading.js'
+import { grade, diagnose, advice } from '../pedagogy/grading.js'
 import { feedback } from '../pedagogy/feedback.js'
 import { decision } from './progress.js'
 import { award } from './rewards.js'
@@ -16,7 +16,10 @@ export function assess(ctx, s) {
   checkRevision(body.revision, s.revision)
   const item = latest(db, s.id)
   if (s.state !== 'active' || item.id !== body.itemId || item.result) conflict()
-  const correct = grade(JSON.parse(item.snapshot_json), body.answer)
+  const snapshot = JSON.parse(item.snapshot_json)
+  const correct = grade(snapshot, body.answer)
+  const criteria = diagnose(snapshot, body.answer)
+  const guidance = !correct && advice(snapshot, body.answer, criteria)
   // Garder l’ordre des preuves même si l’horloge système recule.
   const previous = db
     .prepare(
@@ -36,6 +39,7 @@ export function assess(ctx, s) {
         ? 'assisted'
         : 'independent'
     const d = decision(db, s, item, result)
+    if (criteria) d.criteria = criteria
     db.prepare(
       "UPDATE session_items SET screen='feedback',result=?,evaluated_at=?,decision_json=? WHERE id=?",
     ).run(result, instant, JSON.stringify(d), item.id)
@@ -51,6 +55,7 @@ export function assess(ctx, s) {
       ...attempt,
       screen: updated.screen,
       ...feedback(updated),
+      ...(guidance ? { guidance } : {}),
       starsEarned: attempt.terminal ? 1 : 0,
       revision: s.revision,
     },

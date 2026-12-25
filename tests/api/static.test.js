@@ -63,6 +63,7 @@ test('I1-11 • contrastes des textes sur les fonds réellement déclarés', asy
       '#fffcf6',
       '#ffdd91',
       '#ffedbb',
+      '#fff1cf',
       '#c2e6d5',
     ]) {
       assert.ok(

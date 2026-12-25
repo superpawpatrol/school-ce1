@@ -40,3 +40,17 @@ Référence de départ bbab919. Debian 13, Node.js 24.24.0, better-sqlite3 13.2.
 | I2-15 | Parcours complets du train des nombres (5), des égalités mystères (8) et de la piste des indices (5). Les 37 tests Node cumulés réussissent, zéro échec et zéro test ignoré. |
 
 **Accessibilité.** Les contrôles de taille et d’interligne ont été rejoués dans les vues de questions, de correction et de bilan. Minimum mesuré de 18 px et interligne d’au moins 1,5. Les nouveaux écrans réemploient les couleurs pastel contrôlées par la suite de contraste. Un seul énoncé actif et une commande de lecture de la consigne à chaque écran. La lecture du texte cible reste distincte. L’écoute du bouton « Vérifier » ne valide pas la réponse. Le test a utilisé une voix simulée. La prononciation d’une voix locale fr-FR et le toucher physique sur l’appareil cible restent à qualifier. Les contrôles navigateur sont des manipulations de recette distinctes de la suite Node.
+
+## Itération 3 · Mathématiques · 25 décembre 2026
+
+### Vérifications effectuées
+
+- I3-01 à I3-22. Ouvrir un carnet enfant, choisir Mathématiques, un thème puis un jeu. Dans Chromium avec toucher émulé à 375 × 812, les 22 premières questions s’ouvrent depuis le catalogue local. Chaque consigne a son bouton audio. Sans voix locale, le message en français apparaît et la question reste accessible. Saisir une mauvaise quantité dans Les échanges conserve le rang et propose un indice.
+- C02 et C03. Rendre les huit positions de chaque activité au palier 3 avec une réponse d’API simulée issue de la projection publique, en alternant présence et absence d’indice. À 375 × 820 puis 1 280 × 820, les 176 présentations par largeur ont chacune un bouton de consigne, une barre de progression et une seule question. Aucun débordement horizontal de la page. Minimum relevé de 18 px sur mobile et de 20 px sur ordinateur, interligne 1,6 et espacement positif. La voix simulée reçoit 352 demandes en fr-FR. Les contrastes sont contrôlés par le test des couleurs de texte et des fonds pastel, cadran inclus.
+- I3-19. Les angles à demi-degré étaient écartés par la projection publique. Le contrôle utilise désormais les données publiques avec la position continue de la petite aiguille. Les quatre quarts passent le test de lecture.
+- I3-22. Après observation d’un en-tête coupé à 375 px, la première colonne du tableau a été élargie. Les valeurs et en-têtes restent textuels. Les barres ont aussi des marques par intervalle.
+- I3-23. Exécuter `node --test`. Les 73 tests cumulés passent, sans échec ni test ignoré. Les 39 scénarios M sont regroupés par domaine. Pour chaque générateur et chacun des trois paliers, 1 000 graines rejouées sont évaluées à partir des données publiques. Les 22 défis de cinq questions se terminent aussi par HTTP sur SQLite temporaire, avec 110 étoiles et 110 pièces. La mise à niveau simulée conserve les six versions antérieures des pilotes et publie 66 entrées mathématiques.
+
+### À vérifier sur le poste de l’enfant
+
+Avec une voix française locale installée, écouter les fractions, les signes et les consignes puis interrompre la lecture. Vérifier la prononciation, le confort de manipulation des dix parts et des colonnes sur écran tactile physique, le zoom et la durée avec l’enfant. L’émulation ne permet pas de conclure sur ces points.

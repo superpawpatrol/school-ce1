@@ -1,8 +1,8 @@
 # 04 · Plan de développement et de recette de school-ce1
 
-**Version 0.3 • 25 décembre 2026 • Itérations 1 et 2 livrées • Itérations 3 à 5 non lancées**
+**Version 0.3 • 25 décembre 2026 • Itérations 1 à 3 livrées • Itérations 4 et 5 non lancées**
 
-Ce plan remplace le découpage provisoire 0.2. Il s’appuie sur les copies 0.3 de [la constitution](01-constitution.md), des [spécifications fonctionnelles](02-functional-spec.md) et de [l’architecture](03-architecture-spec.md). Ces trois fichiers ont été relus sur main à la révision b75a6af. Ne pas traiter une proposition de seuil ou de barème comme une exigence scolaire.
+Ce plan remplace le découpage provisoire 0.2. Il s’appuie sur les copies 0.3 de [la constitution](01-constitution.md), des [spécifications fonctionnelles](02-functional-spec.md) et de [l’architecture](03-architecture-spec.md). Ces trois fichiers ont été relus sur main à la révision 411815f. Ne pas traiter une proposition de seuil ou de barème comme une exigence scolaire.
 
 ## Livraisons
 
@@ -16,7 +16,7 @@ Ce plan remplace le découpage provisoire 0.2. Il s’appuie sur les copies 0.3 
 
 ## Lecture du plan
 
-- Sur **80 tâches**, 29 sont réalisées et 51 restent à faire. Les itérations 1 et 2 ont été autorisées. C06 impose de disposer de la référence fonctionnelle avant de coder. Vérifier la concordance des trois documents 0.3 sur la branche de travail. En cas de manque, rétablir la documentation concernée avant le développement.
+- Sur **80 tâches**, 52 sont réalisées et 28 restent à faire. Les itérations 1 à 3 ont été autorisées. C06 impose de disposer de la référence fonctionnelle avant de coder. Vérifier la concordance des trois documents 0.3 sur la branche de travail. En cas de manque, rétablir la documentation concernée avant le développement.
 - Les chemins partent de la racine. **+** indique les fichiers à créer, **Δ** ceux à modifier. Chaque symbole vaut jusqu’au suivant. Les accolades développent un chemin par nom. Le premier intervenant crée le fichier partagé, les suivants le complètent. La base et ses fichiers temporaires sont produits à l’exécution et restent hors Git.
 - Les dépendances sont cumulatives. Un numéro court reprend l’itération de la ligne, par exemple 03 dans I2-04 signifie I2-03. Les références entre itérations sont écrites en entier. Pour les fichiers partagés, intégrer les changements dans l’ordre du tableau. La clôture de chaque itération conditionne l’ouverture de la suivante.
 - Une référence fonctionnelle dans une ligne lie le travail à la story 0.3. Les références C01 à C06 restent applicables à toutes les tâches. Le tableau final affecte les 99 scénarios à leurs tâches de recette de référence. Une tâche intermédiaire ne clôt pas à elle seule une story transversale.
@@ -110,6 +110,32 @@ Prévoir des activités pilotes M03, M09 et F02 pour exercer le parcours avant l
 | I2-15 | **Recetter le défi de bout en bout** · T01 T02 T03 G03 G04 G05 G10 | **Δ** `tests/manual/accessibility.md` `tests/api/{sessions,attempts,rewards}.test.js` | 10 13 14 | Jouer les 3 interactions, reprendre après coupure et terminer des défis de 5 et 8 questions. Vérifier en base l’unicité des résultats et des gains. Tous les tests cumulés passent. |
 
 ## Itération 3 · Mini-jeux de mathématiques CE1
+
+- [x] I3-01 · Dénombrer par échanges
+- [x] I3-02 · Lire et écrire les entiers
+- [x] I3-03 · Comparer et ranger
+- [x] I3-04 · Graduer une demi-droite
+- [x] I3-05 · Identifier les rangs
+- [x] I3-06 · Associer fraction et dessin
+- [x] I3-07 · Comparer les fractions
+- [x] I3-08 · Calculer sur les parts
+- [x] I3-09 · Compléter les tables
+- [x] I3-10 · Automatiser doubles et moitiés
+- [x] I3-11 · Déplacer dizaines et centaines
+- [x] I3-12 · Calculer par compensation
+- [x] I3-13 · Poser en colonnes
+- [x] I3-14 · Construire des groupes égaux
+- [x] I3-15 · Résoudre les problèmes additifs
+- [x] I3-16 · Modéliser lots et problèmes mixtes
+- [x] I3-17 · Comparer longueurs et masses
+- [x] I3-18 · Composer et rendre la monnaie
+- [x] I3-19 · Lire l’heure et mesurer une durée
+- [x] I3-20 · Reconnaître figures et solides
+- [x] I3-21 · Programmer le trajet du robot
+- [x] I3-22 · Lire tableaux et diagrammes
+- [x] I3-23 · Recetter les 22 jeux de mathématiques
+
+La [recette I3](../tests/manual/accessibility.md) distingue les contrôles automatisés et les vérifications sur appareil. Les deux pilotes M03 et M09 passent en version 2. Relancer `npm run db:init` après sauvegarde, serveur arrêté, pour charger le catalogue sans effacer les séances.
 
 Pour chaque tâche M, enregistrer le générateur et les objectifs, brancher le rendu et tester les bornes, la correction et les indices. Les variantes utilisent une graine côté serveur. Les pilotes de l’itération 2 sont étendus. Les fichiers de tests portent les identifiants des scénarios.
 
@@ -238,4 +264,4 @@ Le suffixe reprend la lettre de la ligne Given/When/Then du document 02. G08-d f
 
 ## Décision de livraison
 
-La recette finale distingue les tests automatisés de la vérification humaine des textes, aides vocales, contrastes et interactions tactiles. Pour chaque anomalie, indiquer l’ID concerné, l’écart et le résultat du nouveau contrôle. Une suite automatisée verte seule ne clôt pas la recette manuelle. L’itération 3 reste en attente du feu vert du porteur.
+La recette finale distingue les tests automatisés de la vérification humaine des textes, aides vocales, contrastes et interactions tactiles. Pour chaque anomalie, indiquer l’ID concerné, l’écart et le résultat du nouveau contrôle. Une suite automatisée verte seule ne clôt pas la recette manuelle. L’itération 4 reste en attente du feu vert du porteur.

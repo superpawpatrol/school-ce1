@@ -64,3 +64,52 @@ export function sorting(area, item) {
     return { order: placed.map((o) => o.id) }
   }
 }
+export function money(area, { stimulus: { kind } }) {
+  if (kind === 'price') {
+    const label = document.createElement('label'),
+      field = document.createElement('input')
+    label.textContent = 'Prix en euros'
+    field.inputMode = 'decimal'
+    field.maxLength = 6
+    label.append(field)
+    area.append(label)
+    return () => {
+      const parts = /^(\d{1,3}),(\d{2})$/.exec(field.value.trim())
+      if (!parts) throw Error('Écris les euros, une virgule et deux chiffres.')
+      return { cents: Number(parts[1]) * 100 + Number(parts[2]) }
+    }
+  }
+  const amounts = [],
+    total = document.createElement('output'),
+    tray = document.createElement('div')
+  tray.className = 'row train'
+  const sum = () => amounts.reduce((a, b) => a + b, 0)
+  function paint() {
+    total.textContent =
+      'Ta somme : ' +
+      Math.floor(sum() / 100) +
+      ',' +
+      String(sum() % 100).padStart(2, '0') +
+      ' €'
+  }
+  for (const n of [1000, 500, 200, 100, 50, 20, 10, 5, 2, 1])
+    tray.append(
+      action(n >= 100 ? n / 100 + ' €' : n + ' c', () => {
+        amounts.push(n)
+        paint()
+      }),
+    )
+  area.append(
+    total,
+    tray,
+    action('Retirer le dernier ajout', () => {
+      amounts.pop()
+      paint()
+    }),
+  )
+  paint()
+  return () => {
+    if (!amounts.length) throw Error('Choisis une pièce ou un billet.')
+    return { cents: sum() }
+  }
+}

@@ -38,7 +38,7 @@ export function promptAudio() {
         document.querySelector('#instruction').textContent +
         ' ' +
         Array.from(
-          document.querySelectorAll('#panel label'),
+          document.querySelectorAll('#panel label:not([hidden])'),
           (label) => label.firstChild.textContent || label.textContent,
         ).join('. '),
     ),

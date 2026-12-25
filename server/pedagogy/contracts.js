@@ -1,3 +1,21 @@
+import { fraction } from './math/fractions.js'
+const publicKeys = new Set(
+  'a b c d e u op total groups start step index size reverse unit bars count paid angle end scale target direction values'.split(
+    ' ',
+  ),
+)
+function display(data) {
+  if (!data) return
+  const scalar = (x) =>
+    typeof x === 'string' || typeof x === 'boolean' || Number.isFinite(x)
+  return Object.fromEntries(
+    Object.entries(data).filter(
+      ([k, v]) =>
+        publicKeys.has(k) &&
+        (scalar(v) || (Array.isArray(v) && v.every(scalar))),
+    ),
+  )
+}
 import { generate } from './math/registry.js'
 const text = (v) => typeof v === 'string' && v.trim().length > 0
 export function validateItem(item) {
@@ -49,6 +67,27 @@ export function validateItem(item) {
       )
         reject()
       break
+    case 'fraction':
+      fraction(e.expected.numerator, e.expected.denominator)
+      break
+    case 'steps':
+      if (
+        !text(e.expected.unit) ||
+        e.expected.steps.length !== stimulus.data.count ||
+        !e.expected.steps.every(Number.isSafeInteger)
+      )
+        reject()
+      break
+    case 'columns':
+      if (
+        !Number.isSafeInteger(e.expected.result) ||
+        e.expected.columns.length !== 2
+      )
+        reject()
+      break
+    case 'grid':
+    case 'time':
+    case 'money':
     case 'integer':
       if (!Number.isSafeInteger(e.expected)) reject()
       break
@@ -109,7 +148,7 @@ export function snapshot(row, item, id, sessionId) {
       level: row.level,
       type: item.type,
       prompt: item.prompt,
-      stimulus: { kind, text, spoken },
+      stimulus: { kind, text, spoken, data: display(item.stimulus.data) },
       interaction: { options },
     },
     evaluation: item.evaluation,
