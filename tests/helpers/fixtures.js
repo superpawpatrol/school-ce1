@@ -90,9 +90,11 @@ export function solution(db, id) {
       return { choices: expected }
     case 'integer':
       return { value: expected }
+    case 'dictation':
     case 'text':
       return { text: expected }
     case 'order': {
+      if (item.domain === 'fr') return { order: expected }
       const options = item.interaction.options.slice()
       return {
         order: expected.map(

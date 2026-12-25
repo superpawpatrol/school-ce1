@@ -34,7 +34,9 @@ export function choice(area, item) {
         '●'.repeat(a) + '  ' + o.label + '  ' + '●'.repeat(count)
       b.textContent = ''
     } else symbol.textContent = ['●', '▲', '◆'][i % 3]
-    b.prepend(symbol)
+    if (item.domain !== 'fr') b.prepend(symbol)
+    if (item.story === 'F01')
+      b.setAttribute('aria-label', 'Lettres ' + [...o.label].join(', '))
     group.append(b)
     return b
   })

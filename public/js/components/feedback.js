@@ -11,7 +11,14 @@ export function feedback(area, text) {
   )
   area.append(box)
 }
-export function praise(result) {
+export function praise(result, aid, story) {
+  if (result === 'audio_only') return 'Tu as travaillé avec la voix !'
+  if (
+    story === 'F02' &&
+    ['target_audio', 'both'].includes(aid) &&
+    result === 'assisted'
+  )
+    return 'Bien joué en compréhension avec audio !'
   return result === 'review'
     ? 'Tu as essayé, bravo !'
     : result === 'assisted'

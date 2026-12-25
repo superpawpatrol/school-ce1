@@ -1,3 +1,6 @@
+import { reading, frenchMenu, proof } from '../renderers/reading.js'
+import { dictation } from '../renderers/dictation.js'
+import { accents } from '../renderers/input.js'
 import { diagram, fraction } from '../renderers/diagram.js'
 import { grid } from '../renderers/grid.js'
 import { time } from '../renderers/clock.js'
@@ -12,7 +15,7 @@ import { feedback, praise } from '../components/feedback.js'
 import { choice } from '../renderers/choice.js'
 import { sorting } from '../renderers/sorting.js'
 import { input } from '../renderers/input.js'
-import { speak, localVoice } from '../accessibility/speech.js'
+import { speak } from '../accessibility/speech.js'
 import { summary } from './summary.js'
 
 export async function playMenu(area, home, settings) {
@@ -62,11 +65,17 @@ export async function playMenu(area, home, settings) {
           area.append(action('Mathématiques', topics, true))
         continue
       }
-      for (const skill of items.filter((x) => x.available)) {
+      const available = items.filter((x) => x.available)
+      if (available.length)
         area.append(
-          action(skill.label, () => configure(skill, home, settings), true),
+          action(
+            'Français',
+            frenchMenu(available, home, (skill) =>
+              configure(skill, home, settings),
+            ),
+            true,
+          ),
         )
-      }
     }
   }
   const wallet = await api('rewards?' + profile)
@@ -119,7 +128,7 @@ export async function challenge(s, home) {
     if (busy || closed) return
     busy = true
     try {
-      await callback()
+      return await callback()
     } catch (err) {
       if (err.status === 409 && !closed) {
         const fresh = await api(path)
@@ -158,19 +167,27 @@ export async function challenge(s, home) {
     return
   }
   const item = await api('exercises/' + s.itemId)
-  const terminal = s.screen === 'feedback'
+  const pending = s.screen === 'pending'
+  const terminal = pending || s.screen === 'feedback'
   const title = 'Question ' + s.position + ' sur ' + s.size
   const area = screen(
-    terminal ? praise(item.result) : title,
-    terminal
-      ? [s.guidance, item.explanation].filter(Boolean).join(' ')
-      : item.prompt,
+    pending
+      ? 'Merci pour ta lecture !'
+      : terminal
+        ? praise(item.result, item.aid, item.story)
+        : title,
+    pending
+      ? 'Un adulte pourra noter ta lecture après le défi.'
+      : terminal
+        ? [s.guidance, item.explanation].filter(Boolean).join(' ')
+        : item.prompt,
     true,
   )
   progress(area, s)
   const tools = document.createElement('div')
   tools.className = 'row'
   if (terminal) {
+    if (item.story === 'F02') proof(area, item)
     const score = document.createElement('p')
     score.className = 'score'
     score.textContent = title + ' · ★ +1 étoile'
@@ -185,7 +202,15 @@ export async function challenge(s, home) {
     )
   } else {
     const { stimulus } = item
-    if (stimulus.text) {
+    if (item.domain === 'fr') {
+      if (item.type !== 'dictation')
+        reading(area, item, () =>
+          interact(async () => {
+            Object.assign(s, await update('target_audio'))
+            return !closed
+          }),
+        )
+    } else if (stimulus.text) {
       const text = document.createElement('p')
       text.className = ['passage', 'story', 'writing'].includes(stimulus.kind)
         ? 'passage'
@@ -193,56 +218,57 @@ export async function challenge(s, home) {
       text.textContent = stimulus.text
       area.append(text)
     }
-    if (item.domain === 'fr') {
-      area.append(
-        action('Écouter le texte', () =>
-          interact(async () => {
-            if (!localVoice()) {
-              speak(stimulus.text)
-              return
-            }
-            if (!['target_audio', 'both'].includes(item.aid)) {
-              const updated = await update('target_audio')
-              Object.assign(s, updated)
-              item.aid = item.aid === 'hint' ? 'both' : 'target_audio'
-            }
-            if (!closed) speak(stimulus.text)
-          }),
-        ),
-      )
-    } else if (stimulus.spoken)
+    if (item.domain !== 'fr' && stimulus.spoken)
       area.append(action('Écouter la question', () => speak(stimulus.spoken)))
     if (item.hint)
       feedback(area, 'Essaie avec cet indice. ' + (s.guidance || item.hint))
     diagram(area, item)
-    const form = document.createElement('form')
-    const render = {
-      fraction,
-      grid,
-      time,
-      money,
-      columns,
-      steps,
-      choice,
-      multiChoice: choice,
-      order: sorting,
-      integer: input,
-      text: input,
-    }[item.type]
-    const read = render(form, item)
-    submit(form, () =>
-      interact(async () => {
-        const answer = read()
-        const result = await api('attempts', 'POST', {
-          sessionId: s.id,
-          itemId: s.itemId,
-          revision: s.revision,
-          answer,
+    if (item.type === 'observation') {
+      area.append(
+        action(
+          'J’ai lu avec un adulte',
+          () => step('submit_observation'),
+          true,
+        ),
+      )
+    } else {
+      const form = document.createElement('form')
+      const render = {
+        dictation,
+        fraction,
+        grid,
+        time,
+        money,
+        columns,
+        steps,
+        choice,
+        multiChoice: choice,
+        order: sorting,
+        integer: input,
+        text: input,
+      }[item.type]
+      const read = render(form, item)
+      if (item.domain === 'fr' && item.type === 'text') {
+        const more = action('Lettres accentuées', () => {
+          more.remove()
+          accents(form)
         })
-        if (!closed) await challenge({ ...s, ...result }, home)
-      }),
-    ).textContent = 'Vérifier'
-    area.append(form)
+        form.append(more)
+      }
+      submit(form, () =>
+        interact(async () => {
+          const answer = read()
+          const result = await api('attempts', 'POST', {
+            sessionId: s.id,
+            itemId: s.itemId,
+            revision: s.revision,
+            answer,
+          })
+          if (!closed) await challenge({ ...s, ...result }, home)
+        }),
+      ).textContent = 'Vérifier'
+      area.append(form)
+    }
     if (!item.hint) tools.append(action('Un indice', () => step('hint')))
   }
   tools.append(action('Pause', () => step('pause')))

@@ -1,3 +1,4 @@
+import { normalize, agreement, accentOnly } from './french/normalization.js'
 import { denominators } from './math/fractions.js'
 import { words } from './math/numbers.js'
 const natural = (v) => Number.isSafeInteger(v) && v >= 0
@@ -6,6 +7,16 @@ const names = new Set(
 )
 export function diagnose(snapshot, answer) {
   const e = snapshot.evaluation.expected
+  if (snapshot.public.stimulus?.kind === 'agreement') {
+    fields(answer, ['text'])
+    if (
+      typeof answer.text !== 'string' ||
+      !answer.text.trim() ||
+      answer.text.length > 100
+    )
+      invalid('Écris ta phrase.')
+    return agreement(answer.text, e)
+  }
   switch (snapshot.public.type) {
     case 'columns':
       fields(answer, ['columns', 'result'])
@@ -44,6 +55,21 @@ export function diagnose(snapshot, answer) {
   }
 }
 export function advice(snapshot, answer, criteria) {
+  if (criteria?.nominal === false)
+    return 'Vérifie le déterminant et le nom au pluriel.'
+  if (criteria?.verb === false)
+    return 'Le groupe du nom est juste ! Regarde la fin du verbe au pluriel.'
+  if (
+    snapshot.public.type === 'dictation' &&
+    accentOnly(answer.text, snapshot.evaluation.expected)
+  )
+    return 'Tu as trouvé les lettres. Vérifie les accents.'
+  if (
+    snapshot.public.stimulus?.kind === 'verb' &&
+    snapshot.evaluation.tense === 'passé composé' &&
+    !answer.text.trim().includes(' ')
+  )
+    return 'Ajoute l’auxiliaire avant le participe passé.'
   if (criteria?.alignment === false)
     return 'Vérifie la pose. Place les unités sous les unités, à droite.'
   if (criteria?.intermediate === false)
@@ -72,7 +98,6 @@ function route({ start, direction, size }, moves) {
   return y * size + x
 }
 import { invalid, fields } from '../http/errors.js'
-const normalize = (s) => s.trim().normalize('NFC').toLocaleLowerCase('fr-FR')
 export function grade(snapshot, answer) {
   if (!answer || typeof answer !== 'object' || Array.isArray(answer)) invalid()
   const { type, interaction } = snapshot.public
@@ -102,6 +127,7 @@ export function grade(snapshot, answer) {
     time: 'minutes',
     integer: 'value',
     text: 'text',
+    dictation: 'text',
     order: 'order',
     choice: 'choice',
     multiChoice: 'choices',
@@ -113,7 +139,7 @@ export function grade(snapshot, answer) {
       invalid('Écris un nombre en chiffres.')
     return value === expected
   }
-  if (type === 'text') {
+  if (type === 'text' || type === 'dictation') {
     if (typeof value !== 'string' || !value.trim() || value.length > 100)
       invalid('Écris ta réponse avant de vérifier.')
     return [expected, ...(snapshot.evaluation.alternatives ?? [])].some(
@@ -133,6 +159,10 @@ export function grade(snapshot, answer) {
   )
     invalid()
   if (type === 'order') {
+    if (snapshot.public.stimulus?.kind === 'sequence') {
+      if (value.length !== options.size) invalid('Place tous les mots.')
+      return value.every((id, i) => id === expected[i])
+    }
     if (value.length !== options.size) invalid('Place tous les nombres.')
     return value.every((id, i) => Number(options.get(id)) === expected[i])
   }

@@ -36,6 +36,12 @@ export function summary(db, s) {
     position: item.position,
     screen: item.screen,
     itemId: item.id,
+    pending: db
+      .prepare(
+        "SELECT count(*) FROM session_items WHERE session_id=? AND screen='pending'",
+      )
+      .pluck()
+      .get(s.id),
     stars,
     coinsGranted: coins,
     badgeDetails,

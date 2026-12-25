@@ -24,7 +24,11 @@ export function sorting(area, item) {
         placed[i] = selected
         selected = null
       } else {
-        message('Choisis d’abord un nombre.')
+        message(
+          item.domain === 'fr'
+            ? 'Choisis d’abord un mot.'
+            : 'Choisis d’abord un nombre.',
+        )
         return
       }
       refresh()
@@ -59,7 +63,11 @@ export function sorting(area, item) {
   return () => {
     if (placed.includes(null)) {
       slots[placed.indexOf(null)].focus()
-      throw Error('Place tous les nombres avant de vérifier.')
+      throw Error(
+        item.domain === 'fr'
+          ? 'Place tous les mots avant de vérifier.'
+          : 'Place tous les nombres avant de vérifier.',
+      )
     }
     return { order: placed.map((o) => o.id) }
   }

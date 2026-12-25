@@ -1,3 +1,4 @@
+import { pending } from '../../pedagogy/french/observation.js'
 import { child } from '../../storage/repositories/profiles.js'
 import { replay } from '../../storage/repositories/receipts.js'
 import {
@@ -18,6 +19,8 @@ export function sessions(ctx) {
   }
   if (id) return [200, summary(db, session(db, actor, id))]
   const profile = url.searchParams.get('profileId')
+  if (profile && url.searchParams.get('state') === 'pending')
+    return pending(db, actor, profile)
   if (!profile || url.searchParams.get('state') !== 'open') invalid()
   child(db, actor, profile)
   const items = db

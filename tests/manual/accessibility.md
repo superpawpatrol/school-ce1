@@ -54,3 +54,20 @@ Référence de départ bbab919. Debian 13, Node.js 24.24.0, better-sqlite3 13.2.
 ### À vérifier sur le poste de l’enfant
 
 Avec une voix française locale installée, écouter les fractions, les signes et les consignes puis interrompre la lecture. Vérifier la prononciation, le confort de manipulation des dix parts et des colonnes sur écran tactile physique, le zoom et la durée avec l’enfant. L’émulation ne permet pas de conclure sur ces points.
+
+## Itération 4 · Français · 25 décembre 2026
+
+### Banque et correction
+
+Les exercices originaux suivent les références de F01 à F13 dans la spécification fonctionnelle. Chaque entrée est liée à une compétence, une variante, une version, une page de l’annexe 3 et un palier. F06 distingue la révision du CP (page 17) des finales muettes du CE1 (page 18). Relecture des textes, des formes fléchies, des indices et des distracteurs lors de la préparation de la banque. Cette relecture par l’assistant reste distincte d’une validation pédagogique par un enseignant.
+
+- I4-01 à I4-15. `node --test` donne 86 tests réussis, zéro échec et zéro test ignoré. Les 28 scénarios fonctionnels F sont regroupés dans les tests des contrats, de la correction et de l’API. Les 29 objectifs ont chacun huit entrées par palier. La banque vérifie la présence des 72 combinaisons famille, temps et personne. Les 28 objectifs corrigés automatiquement ont chacun été joués sur huit questions via HTTP. La grille de lecture orale fait l’objet d’une séance distincte.
+- I4-02 à I4-04. Écouter la cible de décodage exclut la preuve autonome. En compréhension, une réponse juste après écoute du passage est aidée. Le texte et l’aide restent identiques après pause. Depuis le carnet adulte, sélectionner une lecture en attente après clôture, renseigner exactitude, ponctuation et expression. Vérifier la date, le rejet hors supervision, le rejeu de la même requête et le refus d’une deuxième grille. Aucun enregistrement vocal. Une observation tardive hors palier ne modifie pas la progression. Aucun deuxième gain.
+- I4-05. Dans Chromium, sans voix locale, le mot reste masqué, l’interface indique comment demander de l’aide et la validation est bloquée sans essai. Avec voix locale simulée, réécouter « école » deux fois, saisir « ecole », lire l’indice puis utiliser la touche « é » et compléter le mot. Le texte nécessaire à la synthèse est inspectable sur l’appareil conformément à la section 5.3 de l’architecture.
+- I4-06 à I4-14. Contrôler les régularités et les exceptions, puis les groupes de mots, les accords, les familles, les temps et les relations de sens. En navigateur, choisir les six classes au clavier et au toucher émulé en gardant la phrase visible. « Les chattes joue » préserve le critère nominal. Le participe seul est refusé.
+
+### Affichage et voix
+
+Chromium a rendu les 696 projections publiques avec réponses HTTP simulées à 375 × 820 en Lexend puis à 1 280 × 820 en Atkinson avec guidage. Sur les 1 392 affichages, une question, une barre de progression, une commande de consigne et un appel fr-FR simulé par écran. Minimum mesuré sur les textes du panneau de 20 px, interligne 1,6 et espacement positif. Aucun débordement horizontal de la page. Les couleurs de texte et fonds pastel sont contrôlés au seuil de 4,5 pour 1 par les tests existants. Le repère de phrase ajoute un soulignement au fond coloré.
+
+Les parcours dictée, pause et reprise, observation adulte et classement ont aussi été joués à 390 × 844 avec le serveur local et une base SQLite temporaire. Restent à qualifier sur le poste cible la prononciation par une voix fr-FR réelle, le toucher physique et le confort de lecture avec l’enfant.

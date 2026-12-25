@@ -118,3 +118,23 @@ export function steps(
     }
   }
 }
+export function accents(area) {
+  const field = area.querySelector('input')
+  field.autocapitalize = 'none'
+  field.setAttribute('autocorrect', 'off')
+  const tray = node('div', '', 'row accents')
+  for (const ch of 'éèêëàâîïôùûçœ')
+    tray.append(
+      action(ch, () => {
+        if (field.value.length < field.maxLength)
+          field.setRangeText(
+            ch,
+            field.selectionStart,
+            field.selectionEnd,
+            'end',
+          )
+        field.focus()
+      }),
+    )
+  area.append(tray)
+}

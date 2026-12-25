@@ -65,9 +65,67 @@ export async function home() {
         state.role = 'child'
         await home()
       }),
+      action('Lectures de ' + name, () => observations(child)),
       action('Réglages de ' + name, () => settings(child, home)),
     )
     area.append(row)
   }
   area.append(form)
+}
+async function observations(profile) {
+  const { items } = await api('sessions?state=pending&profileId=' + profile.id)
+  const area = screen(
+    'Lectures de ' + profile.firstName,
+    items.length
+      ? 'Sélectionnez une lecture observée.'
+      : 'Aucune lecture en attente après un défi terminé.',
+  )
+  for (const item of items)
+    area.append(
+      action(
+        new Date(item.endedAt).toLocaleDateString('fr-FR') +
+          ' · ' +
+          item.passage,
+        () => rubric(profile, item),
+      ),
+    )
+  area.append(action('Retour', home))
+}
+function rubric(profile, item) {
+  const area = screen('Lecture à voix haute', item.passage)
+  const form = document.createElement('form')
+  for (const [name, title] of [
+    ['accuracy', 'Mots lus avec exactitude'],
+    ['punctuation', 'Ponctuation respectée'],
+    ['expression', 'Lecture expressive'],
+  ]) {
+    const label = document.createElement('label')
+    label.textContent = title
+    const select = document.createElement('select')
+    select.name = name
+    select.required = true
+    select.append(
+      new Option('Choisir', ''),
+      new Option('Oui', 'yes'),
+      new Option('À retravailler', 'no'),
+    )
+    label.append(select)
+    form.append(label)
+  }
+  submit(form, async (values) => {
+    const rubric = Object.fromEntries(
+      Object.entries(values).map(([k, v]) => [k, v === 'yes']),
+    )
+    await api('attempts/observations', 'POST', {
+      revision: item.revision,
+      itemId: item.itemId,
+      rubric,
+    })
+    await observations(profile)
+    message('Observation enregistrée.')
+  }).textContent = 'Enregistrer la grille'
+  area.append(
+    form,
+    action('Retour', () => observations(profile)),
+  )
 }

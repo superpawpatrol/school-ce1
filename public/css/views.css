@@ -313,3 +313,12 @@ form.first-step > button:last-child {
     width: 36%;
   }
 }
+.reading-focus {
+  background: var(--guide);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.row.accents button {
+  flex: 1 0 2.45em;
+  padding: 0.2em;
+}

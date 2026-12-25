@@ -17,6 +17,11 @@ export function summary(s, home) {
     ' pièce' +
     (s.coinsGranted > 1 ? 's' : '')
   area.append(score)
+  if (s.pending) {
+    const note = document.createElement('p')
+    note.textContent = 'Lectures en attente de ton adulte : ' + s.pending
+    area.append(note)
+  }
   for (const badge of s.badgeDetails) {
     const p = document.createElement('p')
     p.textContent =

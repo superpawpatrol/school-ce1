@@ -16,11 +16,11 @@ test('I1-03/05 • catalogue idempotent et premier adulte conservé', async (t) 
   assert.deepEqual(db.prepare('SELECT * FROM profiles').all(), [row])
   assert.deepEqual(
     db.prepare('SELECT domain_id FROM skills ORDER BY domain_id').pluck().all(),
-    ['fr', ...Array(22).fill('math')],
+    [...Array(29).fill('fr'), ...Array(22).fill('math')],
   )
   assert.deepEqual(
     db.prepare('SELECT kind FROM rewards ORDER BY kind').pluck().all(),
-    [...Array(23).fill('badge'), 'coin', 'star'],
+    [...Array(51).fill('badge'), 'coin', 'star'],
   )
 })
 
@@ -33,14 +33,14 @@ test('I2-02 • mise à niveau du catalogue I1 sans perdre les préférences', (
  INSERT INTO accessibility_settings(profile_id,font_px) VALUES('p',24);`)
   seed(db)
   seed(db)
-  assert.equal(db.prepare('SELECT count(*) FROM exercises').pluck().get(), 90)
+  assert.equal(db.prepare('SELECT count(*) FROM exercises').pluck().get(), 762)
   assert.equal(
     db.prepare('SELECT font_px FROM accessibility_settings').pluck().get(),
     24,
   )
   assert.equal(
     db.prepare("SELECT count(*) FROM rewards WHERE kind='badge'").pluck().get(),
-    23,
+    51,
   )
 })
 test('I3-23 • conserver les pilotes v1 et publier une seule v2 par palier', async (t) => {

@@ -20,3 +20,26 @@ test('I2-01 • la projection avant réponse ne livre ni graine ni correction', 
     await c.step(row, 'abandon')
   }
 })
+test('I4-15 • aucune correction dans les 696 projections françaises', async (t) => {
+  const s = await server(t)
+  const { snapshot } = await import('../../server/pedagogy/contracts.js')
+  const rows = s.db
+    .prepare(
+      "SELECT e.*,s.domain_id,s.story FROM exercises e JOIN skills s ON s.id=e.skill_id WHERE source='bank' AND published=1",
+    )
+    .all()
+  assert.equal(rows.length, 696)
+  for (const row of rows) {
+    const spec = JSON.parse(row.spec_json)
+    const item = snapshot(row, spec, 'i', 's').public
+    assert.doesNotMatch(
+      JSON.stringify(item),
+      /"(evaluation|expected|alternatives|rubric|explanation|hint|correct|answer|solution|provenance)":/,
+    )
+    if (item.type === 'dictation') {
+      assert.ok(item.stimulus.spoken.includes(spec.evaluation.expected))
+      assert.equal(item.stimulus.text, undefined)
+      assert.equal(item.interaction.options, undefined)
+    }
+  }
+})

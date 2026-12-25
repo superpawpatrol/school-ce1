@@ -1,3 +1,4 @@
+import { checkCoverage } from '../pedagogy/french/bank.js'
 import { readFileSync } from 'node:fs'
 import { atomic } from './transaction.js'
 import { publish } from './repositories/catalog.js'
@@ -20,7 +21,11 @@ export function seed(db) {
       db.prepare(
         'INSERT INTO rewards(id,kind,label,skill_id) VALUES(?,?,?,?) ON CONFLICT(id) DO NOTHING',
       ).run(...row)
-    for (const file of ['math/generators', 'french/reading'])
-      for (const entry of entries(file)) publish(db, entry)
+    const bank = ['reading', 'spelling', 'grammar', 'vocabulary'].flatMap(
+      (file) => entries('french/' + file),
+    )
+    checkCoverage(bank)
+    for (const entry of [...entries('math/generators'), ...bank])
+      publish(db, entry)
   })
 }

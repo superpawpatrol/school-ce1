@@ -12,6 +12,7 @@ export function silence() {
   status.textContent = ''
 }
 export function localVoice() {
+  if (!window.SpeechSynthesisUtterance) return undefined
   return engine
     ?.getVoices()
     .find(

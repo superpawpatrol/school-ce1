@@ -11,7 +11,7 @@ const routes = [
   [/^\/api\/exercises(?:\/[\w-]+)?$/, ['GET'], exercises],
   [/^\/api\/sessions$/, ['GET', 'POST'], sessions],
   [/^\/api\/sessions\/[\w-]+$/, ['GET', 'PATCH'], sessions],
-  [/^\/api\/attempts$/, ['POST'], attempts],
+  [/^\/api\/attempts(?:\/observations)?$/, ['POST'], attempts],
   [/^\/api\/rewards$/, ['GET'], rewards],
   [/^\/api\/profiles$/, ['GET', 'POST'], profiles],
   [/^\/api\/profiles\/(login|logout)$/, ['POST'], profiles],

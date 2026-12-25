@@ -33,8 +33,17 @@ export function createItem(db, s, position) {
       .pluck()
       .all(s.id),
   )
-  const row =
-    rows[0].source === 'bank' ? selectReading(rows, seen, position) : rows[0]
+  let row = rows[0]
+  if (row.source === 'bank') {
+    // Un enfant qui choisit toujours cinq questions doit aussi rencontrer les variantes 6 à 8.
+    const offset = db
+      .prepare(
+        'SELECT count(*) FROM session_items i JOIN sessions s ON s.id=i.session_id WHERE s.profile_id=? AND i.skill_id=? AND s.id<>? AND s.ended_at IS NOT NULL',
+      )
+      .pluck()
+      .get(s.profile_id, s.skill_id, s.id)
+    row = selectReading(rows, seen, position, offset)
+  }
   const spec = JSON.parse(row.spec_json)
   let item = spec,
     variant = row.variant,

@@ -60,3 +60,14 @@ test('M18-b • toute composition de la même valeur et centimes entiers', () =>
   assert.throws(() => grade(q, { cents: 1.3 }))
   assert.throws(() => grade(q, { cents: 130, coins: 100 }))
 })
+test('F10-b • accord du groupe nominal distinct du verbe', async () => {
+  const { diagnose } = await import('../../server/pedagogy/grading.js')
+  const q = item('text', 'Les chattes jouent')
+  q.public.stimulus = { kind: 'agreement' }
+  assert.deepEqual(diagnose(q, { text: 'Les chattes joue' }), {
+    nominal: true,
+    verb: false,
+  })
+  assert.ok(grade(q, { text: 'Les chattes jouent.' }))
+  assert.equal(grade(q, { text: 'Les chatte jouent.' }), false)
+})

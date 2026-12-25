@@ -1,3 +1,4 @@
+import { validateFrench } from './french/bank.js'
 import { fraction } from './math/fractions.js'
 const publicKeys = new Set(
   'a b c d e u op total groups start step index size reverse unit bars count paid angle end scale target direction values'.split(
@@ -54,7 +55,25 @@ export function validateItem(item) {
       )
         reject()
       break
+    case 'observation':
+      if (
+        !text(stimulus.text) ||
+        JSON.stringify(e.rubric) !==
+          JSON.stringify(['accuracy', 'punctuation', 'expression']) ||
+        e.expected !== undefined
+      )
+        reject()
+      break
     case 'order':
+      if (stimulus.kind === 'sequence') {
+        if (
+          ids.length < 2 ||
+          !Array.isArray(e.expected) ||
+          ids.slice().sort().join() !== e.expected.slice().sort().join()
+        )
+          reject()
+        break
+      }
       if (
         ids.length < 2 ||
         !Array.isArray(e.expected) ||
@@ -91,6 +110,7 @@ export function validateItem(item) {
     case 'integer':
       if (!Number.isSafeInteger(e.expected)) reject()
       break
+    case 'dictation':
     case 'text':
       if (!text(e.expected)) reject()
       break
@@ -109,7 +129,7 @@ export function validateExercise(entry, skill) {
     ![1, 2, 3].includes(level) ||
     spec?.schemaVersion !== 1 ||
     spec.provenance?.page !== skill.source_page ||
-    spec.provenance?.scope !== 'CE1'
+    spec.provenance?.scope !== (skill.id === 'spelling.nasal' ? 'CP' : 'CE1')
   )
     throw Error('Métadonnées invalides')
   if (skill.domain_id === 'math') {
@@ -124,6 +144,7 @@ export function validateExercise(entry, skill) {
     if (source !== 'bank' || spec.provenance.annex !== 3)
       throw Error('Source de lecture invalide')
     validateItem(spec)
+    validateFrench(entry, skill)
   }
 }
 // Liste blanche à chaque niveau, y compris les options.

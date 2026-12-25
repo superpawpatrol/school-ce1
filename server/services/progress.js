@@ -20,5 +20,21 @@ export function decision(db, s, item, result) {
     variant: item.variant_key,
     result,
   }
-  return decide(last, proof, !duplicate && result !== 'audio_only')
+  const late =
+    item.screen === 'pending' &&
+    JSON.parse(item.snapshot_json).public.level !== (last?.level ?? 1)
+  const d = decide(last, proof, !late && !duplicate && result !== 'audio_only')
+  if (late) d.reason = 'late_level'
+  return d
+}
+export function evaluationTime(ctx, s) {
+  const previous = ctx.db
+    .prepare(
+      'SELECT max(i.evaluated_at) FROM session_items i JOIN sessions s ON s.id=i.session_id WHERE s.profile_id=? AND i.skill_id=?',
+    )
+    .pluck()
+    .get(s.profile_id, s.skill_id)
+  return new Date(
+    Math.max(ctx.now(), previous ? Date.parse(previous) + 1 : 0),
+  ).toISOString()
 }

@@ -1,3 +1,4 @@
+import { submit } from '../pedagogy/french/observation.js'
 import { randomUUID } from 'node:crypto'
 import { invalid, denied, checkRevision, fields } from '../http/errors.js'
 import {
@@ -95,6 +96,7 @@ export function change(ctx, s) {
       'complete',
       'hint',
       'target_audio',
+      'submit_observation',
       'zen',
     ].includes(action)
   )
@@ -104,7 +106,7 @@ export function change(ctx, s) {
   if (action === 'resume' && s.state !== 'paused') conflict()
   if (action === 'next' || action === 'complete') {
     if (
-      item.screen !== 'feedback' ||
+      !['feedback', 'pending'].includes(item.screen) ||
       (action === 'next') !== item.position < s.size
     )
       conflict()
@@ -114,10 +116,20 @@ export function change(ctx, s) {
     JSON.parse(item.snapshot_json).public.domain !== 'fr'
   )
     invalid()
-  if (['target_audio', 'hint'].includes(action)) markAid(db, item, action)
+  if (action === 'submit_observation') submit(db, s, item)
+  if (
+    action === 'target_audio' &&
+    JSON.parse(item.snapshot_json).public.type === 'dictation'
+  ) {
+    if (!['question', 'hint'].includes(item.screen)) conflict()
+  } else if (['target_audio', 'hint'].includes(action))
+    markAid(db, item, action)
   if (action === 'next') {
     createItem(db, s, item.position + 1)
-    db.prepare("UPDATE session_items SET screen='done' WHERE id=?").run(item.id)
+    if (item.screen !== 'pending')
+      db.prepare("UPDATE session_items SET screen='done' WHERE id=?").run(
+        item.id,
+      )
   }
   tick(ctx, s)
   if (action === 'zen' && s.mode === 'fluency') {

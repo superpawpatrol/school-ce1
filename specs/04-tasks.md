@@ -1,8 +1,8 @@
 # 04 · Plan de développement et de recette de school-ce1
 
-**Version 0.3 • 25 décembre 2026 • Itérations 1 à 3 livrées • Itérations 4 et 5 non lancées**
+**Version 0.3 • 25 décembre 2026 • Itérations 1 à 4 livrées • Itération 5 non lancée**
 
-Ce plan remplace le découpage provisoire 0.2. Il s’appuie sur les copies 0.3 de [la constitution](01-constitution.md), des [spécifications fonctionnelles](02-functional-spec.md) et de [l’architecture](03-architecture-spec.md). Ces trois fichiers ont été relus sur main à la révision 411815f. Ne pas traiter une proposition de seuil ou de barème comme une exigence scolaire.
+Ce plan remplace le découpage provisoire 0.2. Il s’appuie sur les copies 0.3 de [la constitution](01-constitution.md), des [spécifications fonctionnelles](02-functional-spec.md) et de [l’architecture](03-architecture-spec.md). Ces trois fichiers ont été relus sur main à la révision 8988c4c. Ne pas traiter une proposition de seuil ou de barème comme une exigence scolaire.
 
 ## Livraisons
 
@@ -16,7 +16,7 @@ Ce plan remplace le découpage provisoire 0.2. Il s’appuie sur les copies 0.3 
 
 ## Lecture du plan
 
-- Sur **80 tâches**, 52 sont réalisées et 28 restent à faire. Les itérations 1 à 3 ont été autorisées. C06 impose de disposer de la référence fonctionnelle avant de coder. Vérifier la concordance des trois documents 0.3 sur la branche de travail. En cas de manque, rétablir la documentation concernée avant le développement.
+- Sur **80 tâches**, 67 sont réalisées et 13 restent à faire. Les itérations 1 à 4 ont été autorisées. C06 impose de disposer de la référence fonctionnelle avant de coder. Vérifier la concordance des trois documents 0.3 sur la branche de travail. En cas de manque, rétablir la documentation concernée avant le développement.
 - Les chemins partent de la racine. **+** indique les fichiers à créer, **Δ** ceux à modifier. Chaque symbole vaut jusqu’au suivant. Les accolades développent un chemin par nom. Le premier intervenant crée le fichier partagé, les suivants le complètent. La base et ses fichiers temporaires sont produits à l’exécution et restent hors Git.
 - Les dépendances sont cumulatives. Un numéro court reprend l’itération de la ligne, par exemple 03 dans I2-04 signifie I2-03. Les références entre itérations sont écrites en entier. Pour les fichiers partagés, intégrer les changements dans l’ordre du tableau. La clôture de chaque itération conditionne l’ouverture de la suivante.
 - Une référence fonctionnelle dans une ligne lie le travail à la story 0.3. Les références C01 à C06 restent applicables à toutes les tâches. Le tableau final affecte les 99 scénarios à leurs tâches de recette de référence. Une tâche intermédiaire ne clôt pas à elle seule une story transversale.
@@ -167,6 +167,24 @@ Pour chaque tâche M, enregistrer le générateur et les objectifs, brancher le 
 
 ## Itération 4 · Mini-jeux de français CE1
 
+- [x] I4-01 · Valider la banque et les observations
+- [x] I4-02 · Décoder et repérer le silence
+- [x] I4-03 · Comprendre et justifier
+- [x] I4-04 · Guider et observer la lecture
+- [x] I4-05 · Dicter des mots fréquents
+- [x] I4-06 · Distinguer c, g, s
+- [x] I4-07 · Réinvestir les graphies nasales et finales
+- [x] I4-08 · Identifier les groupes de la phrase
+- [x] I4-09 · Distinguer types et formes
+- [x] I4-10 · Classer les mots
+- [x] I4-11 · Accorder les mots liés
+- [x] I4-12 · Conjuguer aux quatre temps
+- [x] I4-13 · Reconnaître familles et affixes
+- [x] I4-14 · Classer les relations de sens
+- [x] I4-15 · Recetter les 13 jeux de français
+
+La [recette I4](../tests/manual/accessibility.md) couvre F01 à F13, dont les 28 scénarios, les 29 objectifs et la validation adulte de la lecture. Le catalogue français comprend 696 entrées actives, les 24 entrées du pilote incluses. Après sauvegarde, serveur arrêté, exécuter `npm run db:init` pour charger la banque.
+
 Pour chaque tâche F, alimenter la banque SQLite via le seed versionné, renseigner la source, l’indice, les réponses admises ou la grille et vérifier le rendu. L’oral observé peut être validé depuis l’espace adulte du profil avant la livraison du tableau de bord.
 
 | ID | Travail et références | Fichiers créés ou modifiés | Dépendances | Critère de validation |
@@ -264,4 +282,4 @@ Le suffixe reprend la lettre de la ligne Given/When/Then du document 02. G08-d f
 
 ## Décision de livraison
 
-La recette finale distingue les tests automatisés de la vérification humaine des textes, aides vocales, contrastes et interactions tactiles. Pour chaque anomalie, indiquer l’ID concerné, l’écart et le résultat du nouveau contrôle. Une suite automatisée verte seule ne clôt pas la recette manuelle. L’itération 4 reste en attente du feu vert du porteur.
+La recette finale distingue les tests automatisés de la vérification humaine des textes, aides vocales, contrastes et interactions tactiles. Pour chaque anomalie, indiquer l’ID concerné, l’écart et le résultat du nouveau contrôle. Une suite automatisée verte seule ne clôt pas la recette manuelle. L’itération 5 reste en attente du feu vert du porteur.

@@ -1,1013 +1,122 @@
 [
-  {
-    "id": "f02-1-v1",
-    "skillId": "reading.pronoun",
-    "variant": "lecture-1",
-    "level": 1,
-    "version": 1,
-    "source": "bank",
-    "spec": {
-      "schemaVersion": 1,
-      "provenance": {
-        "annex": 3,
-        "page": 7,
-        "scope": "CE1"
-      },
-      "type": "choice",
-      "prompt": "Qui entre dans la grotte ?",
-      "stimulus": {
-        "kind": "passage",
-        "text": "Lina prend sa lampe. Elle entre dans la grotte."
-      },
-      "interaction": {
-        "options": [
-          {
-            "label": "la grotte",
-            "id": "o0"
-          },
-          {
-            "label": "Lina",
-            "id": "o1"
-          },
-          {
-            "label": "la lampe",
-            "id": "o2"
-          }
-        ]
-      },
-      "evaluation": {
-        "method": "choice",
-        "expected": "o1",
-        "hint": "Relis la première phrase. Cherche de qui on parle ensuite.",
-        "explanation": "La réponse est « Lina ». Relis la deuxième phrase en remplaçant le pronom par ce nom."
-      }
-    }
-  },
-  {
-    "id": "f02-2-v1",
-    "skillId": "reading.pronoun",
-    "variant": "lecture-2",
-    "level": 1,
-    "version": 1,
-    "source": "bank",
-    "spec": {
-      "schemaVersion": 1,
-      "provenance": {
-        "annex": 3,
-        "page": 7,
-        "scope": "CE1"
-      },
-      "type": "choice",
-      "prompt": "Qui tient la laisse ?",
-      "stimulus": {
-        "kind": "passage",
-        "text": "Avec son chien, Malo suit un sentier. Il tient la laisse."
-      },
-      "interaction": {
-        "options": [
-          {
-            "label": "Malo",
-            "id": "o0"
-          },
-          {
-            "label": "le chien",
-            "id": "o1"
-          },
-          {
-            "label": "un oiseau",
-            "id": "o2"
-          }
-        ]
-      },
-      "evaluation": {
-        "method": "choice",
-        "expected": "o0",
-        "hint": "Relis la première phrase. Cherche de qui on parle ensuite.",
-        "explanation": "La réponse est « Malo ». Relis la deuxième phrase en remplaçant le pronom par ce nom."
-      }
-    }
-  },
-  {
-    "id": "f02-3-v1",
-    "skillId": "reading.pronoun",
-    "variant": "lecture-3",
-    "level": 1,
-    "version": 1,
-    "source": "bank",
-    "spec": {
-      "schemaVersion": 1,
-      "provenance": {
-        "annex": 3,
-        "page": 7,
-        "scope": "CE1"
-      },
-      "type": "text",
-      "prompt": "Qui ouvre le livre ? Écris le nom comme dans le texte.",
-      "stimulus": {
-        "kind": "passage",
-        "text": "Noé pose un livre sur la table. Il ouvre la première page."
-      },
-      "interaction": {},
-      "evaluation": {
-        "method": "text",
-        "expected": "Noé",
-        "hint": "Relis la première phrase. Cherche de qui on parle ensuite.",
-        "explanation": "La réponse est « Noé ». Relis la deuxième phrase en remplaçant le pronom par ce nom."
-      }
-    }
-  },
-  {
-    "id": "f02-4-v1",
-    "skillId": "reading.pronoun",
-    "variant": "lecture-4",
-    "level": 1,
-    "version": 1,
-    "source": "bank",
-    "spec": {
-      "schemaVersion": 1,
-      "provenance": {
-        "annex": 3,
-        "page": 7,
-        "scope": "CE1"
-      },
-      "type": "choice",
-      "prompt": "Qui miaule ?",
-      "stimulus": {
-        "kind": "passage",
-        "text": "La chatte trouve une pelote. Elle miaule de joie."
-      },
-      "interaction": {
-        "options": [
-          {
-            "label": "la souris",
-            "id": "o0"
-          },
-          {
-            "label": "la chatte",
-            "id": "o1"
-          },
-          {
-            "label": "une pelote",
-            "id": "o2"
-          }
-        ]
-      },
-      "evaluation": {
-        "method": "choice",
-        "expected": "o1",
-        "hint": "Relis la première phrase. Cherche de qui on parle ensuite.",
-        "explanation": "La réponse est « la chatte ». Relis la deuxième phrase en remplaçant le pronom par ce nom."
-      }
-    }
-  },
-  {
-    "id": "f02-5-v1",
-    "skillId": "reading.pronoun",
-    "variant": "lecture-5",
-    "level": 1,
-    "version": 1,
-    "source": "bank",
-    "spec": {
-      "schemaVersion": 1,
-      "provenance": {
-        "annex": 3,
-        "page": 7,
-        "scope": "CE1"
-      },
-      "type": "choice",
-      "prompt": "Qui remue les oreilles ?",
-      "stimulus": {
-        "kind": "passage",
-        "text": "Un lapin croque une carotte. Il remue les oreilles."
-      },
-      "interaction": {
-        "options": [
-          {
-            "label": "le lapin",
-            "id": "o0"
-          },
-          {
-            "label": "un chat",
-            "id": "o1"
-          },
-          {
-            "label": "la carotte",
-            "id": "o2"
-          }
-        ]
-      },
-      "evaluation": {
-        "method": "choice",
-        "expected": "o0",
-        "hint": "Relis la première phrase. Cherche de qui on parle ensuite.",
-        "explanation": "La réponse est « le lapin ». Relis la deuxième phrase en remplaçant le pronom par ce nom."
-      }
-    }
-  },
-  {
-    "id": "f02-6-v1",
-    "skillId": "reading.pronoun",
-    "variant": "lecture-6",
-    "level": 1,
-    "version": 1,
-    "source": "bank",
-    "spec": {
-      "schemaVersion": 1,
-      "provenance": {
-        "annex": 3,
-        "page": 7,
-        "scope": "CE1"
-      },
-      "type": "choice",
-      "prompt": "Qui saute ?",
-      "stimulus": {
-        "kind": "passage",
-        "text": "Rose met sa cape. Elle saute dans une flaque."
-      },
-      "interaction": {
-        "options": [
-          {
-            "label": "la cape",
-            "id": "o0"
-          },
-          {
-            "label": "une grenouille",
-            "id": "o1"
-          },
-          {
-            "label": "Rose",
-            "id": "o2"
-          }
-        ]
-      },
-      "evaluation": {
-        "method": "choice",
-        "expected": "o2",
-        "hint": "Relis la première phrase. Cherche de qui on parle ensuite.",
-        "explanation": "La réponse est « Rose ». Relis la deuxième phrase en remplaçant le pronom par ce nom."
-      }
-    }
-  },
-  {
-    "id": "f02-7-v1",
-    "skillId": "reading.pronoun",
-    "variant": "lecture-7",
-    "level": 1,
-    "version": 1,
-    "source": "bank",
-    "spec": {
-      "schemaVersion": 1,
-      "provenance": {
-        "annex": 3,
-        "page": 7,
-        "scope": "CE1"
-      },
-      "type": "multiChoice",
-      "prompt": "Qui roule sur le chemin ? Choisis deux réponses.",
-      "stimulus": {
-        "kind": "passage",
-        "text": "Léo et Sam ont des vélos. Ils roulent sur le chemin."
-      },
-      "interaction": {
-        "options": [
-          {
-            "label": "Nina",
-            "id": "o0"
-          },
-          {
-            "label": "Léo",
-            "id": "o1"
-          },
-          {
-            "label": "Sam",
-            "id": "o2"
-          }
-        ]
-      },
-      "evaluation": {
-        "method": "multiChoice",
-        "expected": ["o1", "o2"],
-        "hint": "Relis la première phrase. Cherche de qui on parle ensuite.",
-        "explanation": "La réponse est « Léo et Sam ». Relis la deuxième phrase en remplaçant le pronom par ces deux noms."
-      }
-    }
-  },
-  {
-    "id": "f02-8-v1",
-    "skillId": "reading.pronoun",
-    "variant": "lecture-8",
-    "level": 1,
-    "version": 1,
-    "source": "bank",
-    "spec": {
-      "schemaVersion": 1,
-      "provenance": {
-        "annex": 3,
-        "page": 7,
-        "scope": "CE1"
-      },
-      "type": "multiChoice",
-      "prompt": "Qui dessine ? Choisis deux réponses.",
-      "stimulus": {
-        "kind": "passage",
-        "text": "Inès et Zoé ont des craies. Elles dessinent un soleil."
-      },
-      "interaction": {
-        "options": [
-          {
-            "label": "Inès",
-            "id": "o0"
-          },
-          {
-            "label": "Zoé",
-            "id": "o1"
-          },
-          {
-            "label": "un chat",
-            "id": "o2"
-          }
-        ]
-      },
-      "evaluation": {
-        "method": "multiChoice",
-        "expected": ["o0", "o1"],
-        "hint": "Relis la première phrase. Cherche de qui on parle ensuite.",
-        "explanation": "La réponse est « Inès et Zoé ». Relis la deuxième phrase en remplaçant le pronom par ces deux noms."
-      }
-    }
-  },
-  {
-    "id": "f02-9-v1",
-    "skillId": "reading.pronoun",
-    "variant": "lecture-9",
-    "level": 2,
-    "version": 1,
-    "source": "bank",
-    "spec": {
-      "schemaVersion": 1,
-      "provenance": {
-        "annex": 3,
-        "page": 7,
-        "scope": "CE1"
-      },
-      "type": "choice",
-      "prompt": "Qui sort du nid ?",
-      "stimulus": {
-        "kind": "passage",
-        "text": "Le hibou attend la nuit. Quand le jour tombe, il sort de son nid."
-      },
-      "interaction": {
-        "options": [
-          {
-            "label": "le jour",
-            "id": "o0"
-          },
-          {
-            "label": "la nuit",
-            "id": "o1"
-          },
-          {
-            "label": "le hibou",
-            "id": "o2"
-          }
-        ]
-      },
-      "evaluation": {
-        "method": "choice",
-        "expected": "o2",
-        "hint": "Relis la première phrase. Cherche de qui on parle ensuite.",
-        "explanation": "La réponse est « le hibou ». Relis la deuxième phrase en remplaçant le pronom par ce nom."
-      }
-    }
-  },
-  {
-    "id": "f02-10-v1",
-    "skillId": "reading.pronoun",
-    "variant": "lecture-10",
-    "level": 2,
-    "version": 1,
-    "source": "bank",
-    "spec": {
-      "schemaVersion": 1,
-      "provenance": {
-        "annex": 3,
-        "page": 7,
-        "scope": "CE1"
-      },
-      "type": "choice",
-      "prompt": "Qui rattrape le ballon ?",
-      "stimulus": {
-        "kind": "passage",
-        "text": "Nora lance un ballon à Paul. Il le rattrape avec ses deux mains."
-      },
-      "interaction": {
-        "options": [
-          {
-            "label": "un arbitre",
-            "id": "o0"
-          },
-          {
-            "label": "Paul",
-            "id": "o1"
-          },
-          {
-            "label": "Nora",
-            "id": "o2"
-          }
-        ]
-      },
-      "evaluation": {
-        "method": "choice",
-        "expected": "o1",
-        "hint": "Relis la première phrase. Cherche de qui on parle ensuite.",
-        "explanation": "La réponse est « Paul ». Relis la deuxième phrase en remplaçant le pronom par ce nom."
-      }
-    }
-  },
-  {
-    "id": "f02-11-v1",
-    "skillId": "reading.pronoun",
-    "variant": "lecture-11",
-    "level": 2,
-    "version": 1,
-    "source": "bank",
-    "spec": {
-      "schemaVersion": 1,
-      "provenance": {
-        "annex": 3,
-        "page": 7,
-        "scope": "CE1"
-      },
-      "type": "text",
-      "prompt": "Qui offre un radis ? Écris le nom comme dans le texte.",
-      "stimulus": {
-        "kind": "passage",
-        "text": "Alex rejoint sa tante au potager. Elle lui offre un radis."
-      },
-      "interaction": {},
-      "evaluation": {
-        "method": "text",
-        "expected": "sa tante",
-        "hint": "Relis la première phrase. Cherche de qui on parle ensuite.",
-        "explanation": "La réponse est « sa tante ». Relis la deuxième phrase en remplaçant le pronom par ce nom."
-      }
-    }
-  },
-  {
-    "id": "f02-12-v1",
-    "skillId": "reading.pronoun",
-    "variant": "lecture-12",
-    "level": 2,
-    "version": 1,
-    "source": "bank",
-    "spec": {
-      "schemaVersion": 1,
-      "provenance": {
-        "annex": 3,
-        "page": 7,
-        "scope": "CE1"
-      },
-      "type": "choice",
-      "prompt": "Qui glisse sur les vagues ?",
-      "stimulus": {
-        "kind": "passage",
-        "text": "Le bateau quitte la plage. Il glisse sur les vagues."
-      },
-      "interaction": {
-        "options": [
-          {
-            "label": "la plage",
-            "id": "o0"
-          },
-          {
-            "label": "les vagues",
-            "id": "o1"
-          },
-          {
-            "label": "le bateau",
-            "id": "o2"
-          }
-        ]
-      },
-      "evaluation": {
-        "method": "choice",
-        "expected": "o2",
-        "hint": "Relis la première phrase. Cherche de qui on parle ensuite.",
-        "explanation": "La réponse est « le bateau ». Relis la deuxième phrase en remplaçant le pronom par ce nom."
-      }
-    }
-  },
-  {
-    "id": "f02-13-v1",
-    "skillId": "reading.pronoun",
-    "variant": "lecture-13",
-    "level": 2,
-    "version": 1,
-    "source": "bank",
-    "spec": {
-      "schemaVersion": 1,
-      "provenance": {
-        "annex": 3,
-        "page": 7,
-        "scope": "CE1"
-      },
-      "type": "choice",
-      "prompt": "Qui ouvre le coffre ?",
-      "stimulus": {
-        "kind": "passage",
-        "text": "La reine donne une clé au roi. Il ouvre le coffre."
-      },
-      "interaction": {
-        "options": [
-          {
-            "label": "la clé",
-            "id": "o0"
-          },
-          {
-            "label": "le roi",
-            "id": "o1"
-          },
-          {
-            "label": "la reine",
-            "id": "o2"
-          }
-        ]
-      },
-      "evaluation": {
-        "method": "choice",
-        "expected": "o1",
-        "hint": "Relis la première phrase. Cherche de qui on parle ensuite.",
-        "explanation": "La réponse est « le roi ». Relis la deuxième phrase en remplaçant le pronom par ce nom."
-      }
-    }
-  },
-  {
-    "id": "f02-14-v1",
-    "skillId": "reading.pronoun",
-    "variant": "lecture-14",
-    "level": 2,
-    "version": 1,
-    "source": "bank",
-    "spec": {
-      "schemaVersion": 1,
-      "provenance": {
-        "annex": 3,
-        "page": 7,
-        "scope": "CE1"
-      },
-      "type": "choice",
-      "prompt": "Qui montre le chemin ?",
-      "stimulus": {
-        "kind": "passage",
-        "text": "Lola pose la carte devant Tom. Elle lui montre le chemin."
-      },
-      "interaction": {
-        "options": [
-          {
-            "label": "Lola",
-            "id": "o0"
-          },
-          {
-            "label": "Tom",
-            "id": "o1"
-          },
-          {
-            "label": "le guide",
-            "id": "o2"
-          }
-        ]
-      },
-      "evaluation": {
-        "method": "choice",
-        "expected": "o0",
-        "hint": "Relis la première phrase. Cherche de qui on parle ensuite.",
-        "explanation": "La réponse est « Lola ». Relis la deuxième phrase en remplaçant le pronom par ce nom."
-      }
-    }
-  },
-  {
-    "id": "f02-15-v1",
-    "skillId": "reading.pronoun",
-    "variant": "lecture-15",
-    "level": 2,
-    "version": 1,
-    "source": "bank",
-    "spec": {
-      "schemaVersion": 1,
-      "provenance": {
-        "annex": 3,
-        "page": 7,
-        "scope": "CE1"
-      },
-      "type": "multiChoice",
-      "prompt": "Qui participe à la course ? Choisis deux réponses.",
-      "stimulus": {
-        "kind": "passage",
-        "text": "Idris rejoint Lou au parc. Ils font une course."
-      },
-      "interaction": {
-        "options": [
-          {
-            "label": "Lou",
-            "id": "o0"
-          },
-          {
-            "label": "le gardien",
-            "id": "o1"
-          },
-          {
-            "label": "Idris",
-            "id": "o2"
-          }
-        ]
-      },
-      "evaluation": {
-        "method": "multiChoice",
-        "expected": ["o2", "o0"],
-        "hint": "Relis la première phrase. Cherche de qui on parle ensuite.",
-        "explanation": "La réponse est « Idris et Lou ». Relis la deuxième phrase en remplaçant le pronom par ces deux noms."
-      }
-    }
-  },
-  {
-    "id": "f02-16-v1",
-    "skillId": "reading.pronoun",
-    "variant": "lecture-16",
-    "level": 2,
-    "version": 1,
-    "source": "bank",
-    "spec": {
-      "schemaVersion": 1,
-      "provenance": {
-        "annex": 3,
-        "page": 7,
-        "scope": "CE1"
-      },
-      "type": "multiChoice",
-      "prompt": "Qui part à la piscine ? Choisis deux réponses.",
-      "stimulus": {
-        "kind": "passage",
-        "text": "Sara appelle son amie Léa. Elles partent à la piscine."
-      },
-      "interaction": {
-        "options": [
-          {
-            "label": "Lisa",
-            "id": "o0"
-          },
-          {
-            "label": "Sara",
-            "id": "o1"
-          },
-          {
-            "label": "Léa",
-            "id": "o2"
-          }
-        ]
-      },
-      "evaluation": {
-        "method": "multiChoice",
-        "expected": ["o1", "o2"],
-        "hint": "Relis la première phrase. Cherche de qui on parle ensuite.",
-        "explanation": "La réponse est « Sara et Léa ». Relis la deuxième phrase en remplaçant le pronom par ces deux noms."
-      }
-    }
-  },
-  {
-    "id": "f02-17-v1",
-    "skillId": "reading.pronoun",
-    "variant": "lecture-17",
-    "level": 3,
-    "version": 1,
-    "source": "bank",
-    "spec": {
-      "schemaVersion": 1,
-      "provenance": {
-        "annex": 3,
-        "page": 7,
-        "scope": "CE1"
-      },
-      "type": "choice",
-      "prompt": "Qui cherche des insectes ?",
-      "stimulus": {
-        "kind": "passage",
-        "text": "Le hérisson dort sous un tas de feuilles. Dès la tombée de la nuit, il part chercher des insectes."
-      },
-      "interaction": {
-        "options": [
-          {
-            "label": "le hérisson",
-            "id": "o0"
-          },
-          {
-            "label": "le tas",
-            "id": "o1"
-          },
-          {
-            "label": "les feuilles",
-            "id": "o2"
-          }
-        ]
-      },
-      "evaluation": {
-        "method": "choice",
-        "expected": "o0",
-        "hint": "Relis la première phrase. Cherche de qui on parle ensuite.",
-        "explanation": "La réponse est « le hérisson ». Relis la deuxième phrase en remplaçant le pronom par ce nom."
-      }
-    }
-  },
-  {
-    "id": "f02-18-v1",
-    "skillId": "reading.pronoun",
-    "variant": "lecture-18",
-    "level": 3,
-    "version": 1,
-    "source": "bank",
-    "spec": {
-      "schemaVersion": 1,
-      "provenance": {
-        "annex": 3,
-        "page": 7,
-        "scope": "CE1"
-      },
-      "type": "choice",
-      "prompt": "Qui fait une pause ?",
-      "stimulus": {
-        "kind": "passage",
-        "text": "La tortue aperçoit le lièvre. Malgré son avance, il fait une pause."
-      },
-      "interaction": {
-        "options": [
-          {
-            "label": "la tortue",
-            "id": "o0"
-          },
-          {
-            "label": "le renard",
-            "id": "o1"
-          },
-          {
-            "label": "le lièvre",
-            "id": "o2"
-          }
-        ]
-      },
-      "evaluation": {
-        "method": "choice",
-        "expected": "o2",
-        "hint": "Relis la première phrase. Cherche de qui on parle ensuite.",
-        "explanation": "La réponse est « le lièvre ». Relis la deuxième phrase en remplaçant le pronom par ce nom."
-      }
-    }
-  },
-  {
-    "id": "f02-19-v1",
-    "skillId": "reading.pronoun",
-    "variant": "lecture-19",
-    "level": 3,
-    "version": 1,
-    "source": "bank",
-    "spec": {
-      "schemaVersion": 1,
-      "provenance": {
-        "annex": 3,
-        "page": 7,
-        "scope": "CE1"
-      },
-      "type": "text",
-      "prompt": "Qui souffle les bougies ? Écris le nom comme dans le texte.",
-      "stimulus": {
-        "kind": "passage",
-        "text": "Anis prépare un gâteau pour sa sœur. Elle souffle ses bougies puis remercie son frère."
-      },
-      "interaction": {},
-      "evaluation": {
-        "method": "text",
-        "expected": "sa sœur",
-        "hint": "Relis la première phrase. Cherche de qui on parle ensuite.",
-        "explanation": "La réponse est « sa sœur ». Relis la deuxième phrase en remplaçant le pronom par ce nom."
-      }
-    }
-  },
-  {
-    "id": "f02-20-v1",
-    "skillId": "reading.pronoun",
-    "variant": "lecture-20",
-    "level": 3,
-    "version": 1,
-    "source": "bank",
-    "spec": {
-      "schemaVersion": 1,
-      "provenance": {
-        "annex": 3,
-        "page": 7,
-        "scope": "CE1"
-      },
-      "type": "choice",
-      "prompt": "Qui montre le galet ?",
-      "stimulus": {
-        "kind": "passage",
-        "text": "Dans sa poche, une petite fille garde un galet. À la récréation, elle le montre aux autres."
-      },
-      "interaction": {
-        "options": [
-          {
-            "label": "la fille",
-            "id": "o0"
-          },
-          {
-            "label": "la poche",
-            "id": "o1"
-          },
-          {
-            "label": "la maîtresse",
-            "id": "o2"
-          }
-        ]
-      },
-      "evaluation": {
-        "method": "choice",
-        "expected": "o0",
-        "hint": "Relis la première phrase. Cherche de qui on parle ensuite.",
-        "explanation": "La réponse est « la fille ». Relis la deuxième phrase en remplaçant le pronom par ce nom."
-      }
-    }
-  },
-  {
-    "id": "f02-21-v1",
-    "skillId": "reading.pronoun",
-    "variant": "lecture-21",
-    "level": 3,
-    "version": 1,
-    "source": "bank",
-    "spec": {
-      "schemaVersion": 1,
-      "provenance": {
-        "annex": 3,
-        "page": 7,
-        "scope": "CE1"
-      },
-      "type": "choice",
-      "prompt": "Qui fait tourner les ailes ?",
-      "stimulus": {
-        "kind": "passage",
-        "text": "Le vent pousse les nuages au loin. Après la pluie, il fait tourner les ailes du moulin."
-      },
-      "interaction": {
-        "options": [
-          {
-            "label": "la pluie",
-            "id": "o0"
-          },
-          {
-            "label": "le moulin",
-            "id": "o1"
-          },
-          {
-            "label": "le vent",
-            "id": "o2"
-          }
-        ]
-      },
-      "evaluation": {
-        "method": "choice",
-        "expected": "o2",
-        "hint": "Relis la première phrase. Cherche de qui on parle ensuite.",
-        "explanation": "La réponse est « le vent ». Relis la deuxième phrase en remplaçant le pronom par ce nom."
-      }
-    }
-  },
-  {
-    "id": "f02-22-v1",
-    "skillId": "reading.pronoun",
-    "variant": "lecture-22",
-    "level": 3,
-    "version": 1,
-    "source": "bank",
-    "spec": {
-      "schemaVersion": 1,
-      "provenance": {
-        "annex": 3,
-        "page": 7,
-        "scope": "CE1"
-      },
-      "type": "choice",
-      "prompt": "Qui range les cahiers ?",
-      "stimulus": {
-        "kind": "passage",
-        "text": "Le maître félicite la classe. Puis il range les cahiers sur son bureau."
-      },
-      "interaction": {
-        "options": [
-          {
-            "label": "un élève",
-            "id": "o0"
-          },
-          {
-            "label": "le maître",
-            "id": "o1"
-          },
-          {
-            "label": "la classe",
-            "id": "o2"
-          }
-        ]
-      },
-      "evaluation": {
-        "method": "choice",
-        "expected": "o1",
-        "hint": "Relis la première phrase. Cherche de qui on parle ensuite.",
-        "explanation": "La réponse est « le maître ». Relis la deuxième phrase en remplaçant le pronom par ce nom."
-      }
-    }
-  },
-  {
-    "id": "f02-23-v1",
-    "skillId": "reading.pronoun",
-    "variant": "lecture-23",
-    "level": 3,
-    "version": 1,
-    "source": "bank",
-    "spec": {
-      "schemaVersion": 1,
-      "provenance": {
-        "annex": 3,
-        "page": 7,
-        "scope": "CE1"
-      },
-      "type": "multiChoice",
-      "prompt": "Qui applaudit ? Choisis deux réponses.",
-      "stimulus": {
-        "kind": "passage",
-        "text": "Mina et Lila regardent Hugo jongler dans la cour. Elles applaudissent à la fin du spectacle."
-      },
-      "interaction": {
-        "options": [
-          {
-            "label": "Mina",
-            "id": "o0"
-          },
-          {
-            "label": "Lila",
-            "id": "o1"
-          },
-          {
-            "label": "Hugo",
-            "id": "o2"
-          }
-        ]
-      },
-      "evaluation": {
-        "method": "multiChoice",
-        "expected": ["o0", "o1"],
-        "hint": "Relis la première phrase. Cherche de qui on parle ensuite.",
-        "explanation": "La réponse est « Mina et Lila ». Relis la deuxième phrase en remplaçant le pronom par ces deux noms."
-      }
-    }
-  },
-  {
-    "id": "f02-24-v1",
-    "skillId": "reading.pronoun",
-    "variant": "lecture-24",
-    "level": 3,
-    "version": 1,
-    "source": "bank",
-    "spec": {
-      "schemaVersion": 1,
-      "provenance": {
-        "annex": 3,
-        "page": 7,
-        "scope": "CE1"
-      },
-      "type": "multiChoice",
-      "prompt": "Qui se cache ? Choisis deux réponses.",
-      "stimulus": {
-        "kind": "passage",
-        "text": "Un merle et un moineau voient le chat. Ils se cachent dans le feuillage du pommier."
-      },
-      "interaction": {
-        "options": [
-          {
-            "label": "le moineau",
-            "id": "o0"
-          },
-          {
-            "label": "le chat",
-            "id": "o1"
-          },
-          {
-            "label": "le merle",
-            "id": "o2"
-          }
-        ]
-      },
-      "evaluation": {
-        "method": "multiChoice",
-        "expected": ["o2", "o0"],
-        "hint": "Relis la première phrase. Cherche de qui on parle ensuite.",
-        "explanation": "La réponse est « le merle et le moineau ». Relis la deuxième phrase en remplaçant le pronom par ces deux noms."
-      }
-    }
-  }
+  {"id":"f02-1-v1","skillId":"reading.pronoun","variant":"lecture-1","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Qui entre dans la grotte ?","stimulus":{"kind":"passage","text":"Lina prend sa lampe. Elle entre dans la grotte."},"interaction":{"options":[{"label":"la grotte","id":"o0"},{"label":"Lina","id":"o1"},{"label":"la lampe","id":"o2"}]},"evaluation":{"method":"choice","expected":"o1","hint":"Relis la première phrase. Cherche de qui on parle ensuite.","explanation":"La réponse est « Lina ». Relis la deuxième phrase en remplaçant le pronom par ce nom."}}},
+  {"id":"f02-2-v1","skillId":"reading.pronoun","variant":"lecture-2","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Qui tient la laisse ?","stimulus":{"kind":"passage","text":"Avec son chien, Malo suit un sentier. Il tient la laisse."},"interaction":{"options":[{"label":"Malo","id":"o0"},{"label":"le chien","id":"o1"},{"label":"un oiseau","id":"o2"}]},"evaluation":{"method":"choice","expected":"o0","hint":"Relis la première phrase. Cherche de qui on parle ensuite.","explanation":"La réponse est « Malo ». Relis la deuxième phrase en remplaçant le pronom par ce nom."}}},
+  {"id":"f02-3-v1","skillId":"reading.pronoun","variant":"lecture-3","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"text","prompt":"Qui ouvre le livre ? Écris le nom comme dans le texte.","stimulus":{"kind":"passage","text":"Noé pose un livre sur la table. Il ouvre la première page."},"interaction":{},"evaluation":{"method":"text","expected":"Noé","hint":"Relis la première phrase. Cherche de qui on parle ensuite.","explanation":"La réponse est « Noé ». Relis la deuxième phrase en remplaçant le pronom par ce nom."}}},
+  {"id":"f02-4-v1","skillId":"reading.pronoun","variant":"lecture-4","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Qui miaule ?","stimulus":{"kind":"passage","text":"La chatte trouve une pelote. Elle miaule de joie."},"interaction":{"options":[{"label":"la souris","id":"o0"},{"label":"la chatte","id":"o1"},{"label":"une pelote","id":"o2"}]},"evaluation":{"method":"choice","expected":"o1","hint":"Relis la première phrase. Cherche de qui on parle ensuite.","explanation":"La réponse est « la chatte ». Relis la deuxième phrase en remplaçant le pronom par ce nom."}}},
+  {"id":"f02-5-v1","skillId":"reading.pronoun","variant":"lecture-5","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Qui remue les oreilles ?","stimulus":{"kind":"passage","text":"Un lapin croque une carotte. Il remue les oreilles."},"interaction":{"options":[{"label":"le lapin","id":"o0"},{"label":"un chat","id":"o1"},{"label":"la carotte","id":"o2"}]},"evaluation":{"method":"choice","expected":"o0","hint":"Relis la première phrase. Cherche de qui on parle ensuite.","explanation":"La réponse est « le lapin ». Relis la deuxième phrase en remplaçant le pronom par ce nom."}}},
+  {"id":"f02-6-v1","skillId":"reading.pronoun","variant":"lecture-6","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Qui saute ?","stimulus":{"kind":"passage","text":"Rose met sa cape. Elle saute dans une flaque."},"interaction":{"options":[{"label":"la cape","id":"o0"},{"label":"une grenouille","id":"o1"},{"label":"Rose","id":"o2"}]},"evaluation":{"method":"choice","expected":"o2","hint":"Relis la première phrase. Cherche de qui on parle ensuite.","explanation":"La réponse est « Rose ». Relis la deuxième phrase en remplaçant le pronom par ce nom."}}},
+  {"id":"f02-7-v1","skillId":"reading.pronoun","variant":"lecture-7","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"multiChoice","prompt":"Qui roule sur le chemin ? Choisis deux réponses.","stimulus":{"kind":"passage","text":"Léo et Sam ont des vélos. Ils roulent sur le chemin."},"interaction":{"options":[{"label":"Nina","id":"o0"},{"label":"Léo","id":"o1"},{"label":"Sam","id":"o2"}]},"evaluation":{"method":"multiChoice","expected":["o1","o2"],"hint":"Relis la première phrase. Cherche de qui on parle ensuite.","explanation":"La réponse est « Léo et Sam ». Relis la deuxième phrase en remplaçant le pronom par ces deux noms."}}},
+  {"id":"f02-8-v1","skillId":"reading.pronoun","variant":"lecture-8","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"multiChoice","prompt":"Qui dessine ? Choisis deux réponses.","stimulus":{"kind":"passage","text":"Inès et Zoé ont des craies. Elles dessinent un soleil."},"interaction":{"options":[{"label":"Inès","id":"o0"},{"label":"Zoé","id":"o1"},{"label":"un chat","id":"o2"}]},"evaluation":{"method":"multiChoice","expected":["o0","o1"],"hint":"Relis la première phrase. Cherche de qui on parle ensuite.","explanation":"La réponse est « Inès et Zoé ». Relis la deuxième phrase en remplaçant le pronom par ces deux noms."}}},
+  {"id":"f02-9-v1","skillId":"reading.pronoun","variant":"lecture-9","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Qui sort du nid ?","stimulus":{"kind":"passage","text":"Le hibou attend la nuit. Quand le jour tombe, il sort de son nid."},"interaction":{"options":[{"label":"le jour","id":"o0"},{"label":"la nuit","id":"o1"},{"label":"le hibou","id":"o2"}]},"evaluation":{"method":"choice","expected":"o2","hint":"Relis la première phrase. Cherche de qui on parle ensuite.","explanation":"La réponse est « le hibou ». Relis la deuxième phrase en remplaçant le pronom par ce nom."}}},
+  {"id":"f02-10-v1","skillId":"reading.pronoun","variant":"lecture-10","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Qui rattrape le ballon ?","stimulus":{"kind":"passage","text":"Nora lance un ballon à Paul. Il le rattrape avec ses deux mains."},"interaction":{"options":[{"label":"un arbitre","id":"o0"},{"label":"Paul","id":"o1"},{"label":"Nora","id":"o2"}]},"evaluation":{"method":"choice","expected":"o1","hint":"Relis la première phrase. Cherche de qui on parle ensuite.","explanation":"La réponse est « Paul ». Relis la deuxième phrase en remplaçant le pronom par ce nom."}}},
+  {"id":"f02-11-v1","skillId":"reading.pronoun","variant":"lecture-11","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"text","prompt":"Qui offre un radis ? Écris le nom comme dans le texte.","stimulus":{"kind":"passage","text":"Alex rejoint sa tante au potager. Elle lui offre un radis."},"interaction":{},"evaluation":{"method":"text","expected":"sa tante","hint":"Relis la première phrase. Cherche de qui on parle ensuite.","explanation":"La réponse est « sa tante ». Relis la deuxième phrase en remplaçant le pronom par ce nom."}}},
+  {"id":"f02-12-v1","skillId":"reading.pronoun","variant":"lecture-12","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Qui glisse sur les vagues ?","stimulus":{"kind":"passage","text":"Le bateau quitte la plage. Il glisse sur les vagues."},"interaction":{"options":[{"label":"la plage","id":"o0"},{"label":"les vagues","id":"o1"},{"label":"le bateau","id":"o2"}]},"evaluation":{"method":"choice","expected":"o2","hint":"Relis la première phrase. Cherche de qui on parle ensuite.","explanation":"La réponse est « le bateau ». Relis la deuxième phrase en remplaçant le pronom par ce nom."}}},
+  {"id":"f02-13-v1","skillId":"reading.pronoun","variant":"lecture-13","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Qui ouvre le coffre ?","stimulus":{"kind":"passage","text":"La reine donne une clé au roi. Il ouvre le coffre."},"interaction":{"options":[{"label":"la clé","id":"o0"},{"label":"le roi","id":"o1"},{"label":"la reine","id":"o2"}]},"evaluation":{"method":"choice","expected":"o1","hint":"Relis la première phrase. Cherche de qui on parle ensuite.","explanation":"La réponse est « le roi ». Relis la deuxième phrase en remplaçant le pronom par ce nom."}}},
+  {"id":"f02-14-v1","skillId":"reading.pronoun","variant":"lecture-14","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Qui montre le chemin ?","stimulus":{"kind":"passage","text":"Lola pose la carte devant Tom. Elle lui montre le chemin."},"interaction":{"options":[{"label":"Lola","id":"o0"},{"label":"Tom","id":"o1"},{"label":"le guide","id":"o2"}]},"evaluation":{"method":"choice","expected":"o0","hint":"Relis la première phrase. Cherche de qui on parle ensuite.","explanation":"La réponse est « Lola ». Relis la deuxième phrase en remplaçant le pronom par ce nom."}}},
+  {"id":"f02-15-v1","skillId":"reading.pronoun","variant":"lecture-15","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"multiChoice","prompt":"Qui participe à la course ? Choisis deux réponses.","stimulus":{"kind":"passage","text":"Idris rejoint Lou au parc. Ils font une course."},"interaction":{"options":[{"label":"Lou","id":"o0"},{"label":"le gardien","id":"o1"},{"label":"Idris","id":"o2"}]},"evaluation":{"method":"multiChoice","expected":["o2","o0"],"hint":"Relis la première phrase. Cherche de qui on parle ensuite.","explanation":"La réponse est « Idris et Lou ». Relis la deuxième phrase en remplaçant le pronom par ces deux noms."}}},
+  {"id":"f02-16-v1","skillId":"reading.pronoun","variant":"lecture-16","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"multiChoice","prompt":"Qui part à la piscine ? Choisis deux réponses.","stimulus":{"kind":"passage","text":"Sara appelle son amie Léa. Elles partent à la piscine."},"interaction":{"options":[{"label":"Lisa","id":"o0"},{"label":"Sara","id":"o1"},{"label":"Léa","id":"o2"}]},"evaluation":{"method":"multiChoice","expected":["o1","o2"],"hint":"Relis la première phrase. Cherche de qui on parle ensuite.","explanation":"La réponse est « Sara et Léa ». Relis la deuxième phrase en remplaçant le pronom par ces deux noms."}}},
+  {"id":"f02-17-v1","skillId":"reading.pronoun","variant":"lecture-17","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Qui cherche des insectes ?","stimulus":{"kind":"passage","text":"Le hérisson dort sous un tas de feuilles. Dès la tombée de la nuit, il part chercher des insectes."},"interaction":{"options":[{"label":"le hérisson","id":"o0"},{"label":"le tas","id":"o1"},{"label":"les feuilles","id":"o2"}]},"evaluation":{"method":"choice","expected":"o0","hint":"Relis la première phrase. Cherche de qui on parle ensuite.","explanation":"La réponse est « le hérisson ». Relis la deuxième phrase en remplaçant le pronom par ce nom."}}},
+  {"id":"f02-18-v1","skillId":"reading.pronoun","variant":"lecture-18","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Qui fait une pause ?","stimulus":{"kind":"passage","text":"La tortue aperçoit le lièvre. Malgré son avance, il fait une pause."},"interaction":{"options":[{"label":"la tortue","id":"o0"},{"label":"le renard","id":"o1"},{"label":"le lièvre","id":"o2"}]},"evaluation":{"method":"choice","expected":"o2","hint":"Relis la première phrase. Cherche de qui on parle ensuite.","explanation":"La réponse est « le lièvre ». Relis la deuxième phrase en remplaçant le pronom par ce nom."}}},
+  {"id":"f02-19-v1","skillId":"reading.pronoun","variant":"lecture-19","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"text","prompt":"Qui souffle les bougies ? Écris le nom comme dans le texte.","stimulus":{"kind":"passage","text":"Anis prépare un gâteau pour sa sœur. Elle souffle ses bougies puis remercie son frère."},"interaction":{},"evaluation":{"method":"text","expected":"sa sœur","hint":"Relis la première phrase. Cherche de qui on parle ensuite.","explanation":"La réponse est « sa sœur ». Relis la deuxième phrase en remplaçant le pronom par ce nom."}}},
+  {"id":"f02-20-v1","skillId":"reading.pronoun","variant":"lecture-20","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Qui montre le galet ?","stimulus":{"kind":"passage","text":"Dans sa poche, une petite fille garde un galet. À la récréation, elle le montre aux autres."},"interaction":{"options":[{"label":"la fille","id":"o0"},{"label":"la poche","id":"o1"},{"label":"la maîtresse","id":"o2"}]},"evaluation":{"method":"choice","expected":"o0","hint":"Relis la première phrase. Cherche de qui on parle ensuite.","explanation":"La réponse est « la fille ». Relis la deuxième phrase en remplaçant le pronom par ce nom."}}},
+  {"id":"f02-21-v1","skillId":"reading.pronoun","variant":"lecture-21","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Qui fait tourner les ailes ?","stimulus":{"kind":"passage","text":"Le vent pousse les nuages au loin. Après la pluie, il fait tourner les ailes du moulin."},"interaction":{"options":[{"label":"la pluie","id":"o0"},{"label":"le moulin","id":"o1"},{"label":"le vent","id":"o2"}]},"evaluation":{"method":"choice","expected":"o2","hint":"Relis la première phrase. Cherche de qui on parle ensuite.","explanation":"La réponse est « le vent ». Relis la deuxième phrase en remplaçant le pronom par ce nom."}}},
+  {"id":"f02-22-v1","skillId":"reading.pronoun","variant":"lecture-22","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Qui range les cahiers ?","stimulus":{"kind":"passage","text":"Le maître félicite la classe. Puis il range les cahiers sur son bureau."},"interaction":{"options":[{"label":"un élève","id":"o0"},{"label":"le maître","id":"o1"},{"label":"la classe","id":"o2"}]},"evaluation":{"method":"choice","expected":"o1","hint":"Relis la première phrase. Cherche de qui on parle ensuite.","explanation":"La réponse est « le maître ». Relis la deuxième phrase en remplaçant le pronom par ce nom."}}},
+  {"id":"f02-23-v1","skillId":"reading.pronoun","variant":"lecture-23","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"multiChoice","prompt":"Qui applaudit ? Choisis deux réponses.","stimulus":{"kind":"passage","text":"Mina et Lila regardent Hugo jongler dans la cour. Elles applaudissent à la fin du spectacle."},"interaction":{"options":[{"label":"Mina","id":"o0"},{"label":"Lila","id":"o1"},{"label":"Hugo","id":"o2"}]},"evaluation":{"method":"multiChoice","expected":["o0","o1"],"hint":"Relis la première phrase. Cherche de qui on parle ensuite.","explanation":"La réponse est « Mina et Lila ». Relis la deuxième phrase en remplaçant le pronom par ces deux noms."}}},
+  {"id":"f02-24-v1","skillId":"reading.pronoun","variant":"lecture-24","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"multiChoice","prompt":"Qui se cache ? Choisis deux réponses.","stimulus":{"kind":"passage","text":"Un merle et un moineau voient le chat. Ils se cachent dans le feuillage du pommier."},"interaction":{"options":[{"label":"le moineau","id":"o0"},{"label":"le chat","id":"o1"},{"label":"le merle","id":"o2"}]},"evaluation":{"method":"multiChoice","expected":["o2","o0"],"hint":"Relis la première phrase. Cherche de qui on parle ensuite.","explanation":"La réponse est « le merle et le moineau ». Relis la deuxième phrase en remplaçant le pronom par ces deux noms."}}},
+  {"id":"reading.sounds-p1-1-v1","skillId":"reading.sounds","variant":"p1-1","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"choice","prompt":"Quel groupe écrit le son final de « vélo » ?","stimulus":{"kind":"sound","text":"château"},"interaction":{"options":[{"id":"o0","label":"t"},{"id":"o1","label":"eau"},{"id":"o2","label":"ch"},{"id":"o3","label":"â"}]},"evaluation":{"method":"choice","hint":"Cherche les lettres qui font un seul son.","explanation":"Dans « château », le groupe « eau » écrit le son final de « vélo ».","expected":"o1"}}},
+  {"id":"reading.sounds-p1-2-v1","skillId":"reading.sounds","variant":"p1-2","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"choice","prompt":"Quel groupe écrit le son de « roue » ?","stimulus":{"kind":"sound","text":"loup"},"interaction":{"options":[{"id":"o0","label":"l"},{"id":"o1","label":"ou"},{"id":"o2","label":"p"}]},"evaluation":{"method":"choice","hint":"Cherche les lettres qui font un seul son.","explanation":"Dans « loup », le groupe « ou » écrit le son de « roue ».","expected":"o1"}}},
+  {"id":"reading.sounds-p1-3-v1","skillId":"reading.sounds","variant":"p1-3","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"choice","prompt":"Quel groupe écrit le son final de « roi » ?","stimulus":{"kind":"sound","text":"toile"},"interaction":{"options":[{"id":"o0","label":"oi"},{"id":"o1","label":"le"},{"id":"o2","label":"t"}]},"evaluation":{"method":"choice","hint":"Cherche les lettres qui font un seul son.","explanation":"Dans « toile », le groupe « oi » écrit le son final de « roi ».","expected":"o0"}}},
+  {"id":"reading.sounds-p1-4-v1","skillId":"reading.sounds","variant":"p1-4","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"choice","prompt":"Quel groupe écrit le son final de « train » ?","stimulus":{"kind":"sound","text":"pain"},"interaction":{"options":[{"id":"o0","label":"ain"},{"id":"o1","label":"p"}]},"evaluation":{"method":"choice","hint":"Cherche les lettres qui font un seul son.","explanation":"Dans « pain », le groupe « ain » écrit le son final de « train ».","expected":"o0"}}},
+  {"id":"reading.sounds-p1-5-v1","skillId":"reading.sounds","variant":"p1-5","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"choice","prompt":"Quel groupe écrit le son juste après le « i » dans « vigne » ?","stimulus":{"kind":"sound","text":"ligne"},"interaction":{"options":[{"id":"o0","label":"li"},{"id":"o1","label":"gn"},{"id":"o2","label":"e"}]},"evaluation":{"method":"choice","hint":"Cherche les lettres qui font un seul son.","explanation":"Dans « ligne », le groupe « gn » écrit le son juste après le « i » dans « vigne ».","expected":"o1"}}},
+  {"id":"reading.sounds-p1-6-v1","skillId":"reading.sounds","variant":"p1-6","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"choice","prompt":"Quelle fin du verbe reste muette ?","stimulus":{"kind":"sound","text":"Les enfants jouent."},"interaction":{"options":[{"id":"o0","label":"ou"},{"id":"o1","label":"ent"},{"id":"o2","label":"j"}]},"evaluation":{"method":"choice","hint":"Lis le mot en entier, puis regarde sa fin.","explanation":"La fin du verbe indique le pluriel. On ne la prononce pas.","expected":"o1"}}},
+  {"id":"reading.sounds-p1-7-v1","skillId":"reading.sounds","variant":"p1-7","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"choice","prompt":"Quelle lettre finale ne se prononce pas ?","stimulus":{"kind":"sound","text":"renard"},"interaction":{"options":[{"id":"o0","label":"d"},{"id":"o1","label":"re"},{"id":"o2","label":"nar"}]},"evaluation":{"method":"choice","hint":"Lis le mot en entier, puis regarde sa fin.","explanation":"Le d final est muet dans « renard ».","expected":"o0"}}},
+  {"id":"reading.sounds-p1-8-v1","skillId":"reading.sounds","variant":"p1-8","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"choice","prompt":"Quel groupe écrit le son final de « roi » ?","stimulus":{"kind":"sound","text":"poire"},"interaction":{"options":[{"id":"o0","label":"p"},{"id":"o1","label":"oi"},{"id":"o2","label":"re"}]},"evaluation":{"method":"choice","hint":"Cherche les lettres qui font un seul son.","explanation":"Dans « poire », le groupe « oi » écrit le son final de « roi ».","expected":"o1"}}},
+  {"id":"reading.sounds-p2-1-v1","skillId":"reading.sounds","variant":"p2-1","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"choice","prompt":"Quel groupe écrit le son juste après le « i » dans « vigne » ?","stimulus":{"kind":"sound","text":"ligne"},"interaction":{"options":[{"id":"o0","label":"gn"},{"id":"o1","label":"e"},{"id":"o2","label":"li"}]},"evaluation":{"method":"choice","hint":"Cherche les lettres qui font un seul son.","explanation":"Dans « ligne », le groupe « gn » écrit le son juste après le « i » dans « vigne ».","expected":"o0"}}},
+  {"id":"reading.sounds-p2-2-v1","skillId":"reading.sounds","variant":"p2-2","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"choice","prompt":"Quelle fin du verbe reste muette ?","stimulus":{"kind":"sound","text":"Les enfants jouent."},"interaction":{"options":[{"id":"o0","label":"ent"},{"id":"o1","label":"j"},{"id":"o2","label":"ou"}]},"evaluation":{"method":"choice","hint":"Lis le mot en entier, puis regarde sa fin.","explanation":"La fin du verbe indique le pluriel. On ne la prononce pas.","expected":"o0"}}},
+  {"id":"reading.sounds-p2-3-v1","skillId":"reading.sounds","variant":"p2-3","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"choice","prompt":"Quelle lettre finale ne se prononce pas ?","stimulus":{"kind":"sound","text":"renard"},"interaction":{"options":[{"id":"o0","label":"re"},{"id":"o1","label":"nar"},{"id":"o2","label":"d"}]},"evaluation":{"method":"choice","hint":"Lis le mot en entier, puis regarde sa fin.","explanation":"Le d final est muet dans « renard ».","expected":"o2"}}},
+  {"id":"reading.sounds-p2-4-v1","skillId":"reading.sounds","variant":"p2-4","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"choice","prompt":"Quel groupe écrit le son final de « roi » ?","stimulus":{"kind":"sound","text":"poire"},"interaction":{"options":[{"id":"o0","label":"oi"},{"id":"o1","label":"re"},{"id":"o2","label":"p"}]},"evaluation":{"method":"choice","hint":"Cherche les lettres qui font un seul son.","explanation":"Dans « poire », le groupe « oi » écrit le son final de « roi ».","expected":"o0"}}},
+  {"id":"reading.sounds-p2-5-v1","skillId":"reading.sounds","variant":"p2-5","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"choice","prompt":"Quel groupe écrit le son final de « vélo » ?","stimulus":{"kind":"sound","text":"rideau"},"interaction":{"options":[{"id":"o0","label":"eau"},{"id":"o1","label":"ri"},{"id":"o2","label":"d"}]},"evaluation":{"method":"choice","hint":"Cherche les lettres qui font un seul son.","explanation":"Dans « rideau », le groupe « eau » écrit le son final de « vélo ».","expected":"o0"}}},
+  {"id":"reading.sounds-p2-6-v1","skillId":"reading.sounds","variant":"p2-6","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"choice","prompt":"Quel groupe écrit le son de « roue » ?","stimulus":{"kind":"sound","text":"mouton"},"interaction":{"options":[{"id":"o0","label":"m"},{"id":"o1","label":"ou"},{"id":"o2","label":"ton"}]},"evaluation":{"method":"choice","hint":"Cherche les lettres qui font un seul son.","explanation":"Dans « mouton », le groupe « ou » écrit le son de « roue ».","expected":"o1"}}},
+  {"id":"reading.sounds-p2-7-v1","skillId":"reading.sounds","variant":"p2-7","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"choice","prompt":"Quel groupe écrit le son final de « train » ?","stimulus":{"kind":"sound","text":"main"},"interaction":{"options":[{"id":"o0","label":"m"},{"id":"o1","label":"ain"}]},"evaluation":{"method":"choice","hint":"Cherche les lettres qui font un seul son.","explanation":"Dans « main », le groupe « ain » écrit le son final de « train ».","expected":"o1"}}},
+  {"id":"reading.sounds-p2-8-v1","skillId":"reading.sounds","variant":"p2-8","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"choice","prompt":"Quel groupe écrit le son juste après le « i » dans « vigne » ?","stimulus":{"kind":"sound","text":"montagne"},"interaction":{"options":[{"id":"o0","label":"e"},{"id":"o1","label":"mon"},{"id":"o2","label":"ta"},{"id":"o3","label":"gn"}]},"evaluation":{"method":"choice","hint":"Cherche les lettres qui font un seul son.","explanation":"Dans « montagne », le groupe « gn » écrit le son juste après le « i » dans « vigne ».","expected":"o3"}}},
+  {"id":"reading.sounds-p3-1-v1","skillId":"reading.sounds","variant":"p3-1","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"choice","prompt":"Quel groupe écrit le son final de « vélo » ?","stimulus":{"kind":"sound","text":"rideau"},"interaction":{"options":[{"id":"o0","label":"ri"},{"id":"o1","label":"d"},{"id":"o2","label":"eau"}]},"evaluation":{"method":"choice","hint":"Cherche les lettres qui font un seul son.","explanation":"Dans « rideau », le groupe « eau » écrit le son final de « vélo ».","expected":"o2"}}},
+  {"id":"reading.sounds-p3-2-v1","skillId":"reading.sounds","variant":"p3-2","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"choice","prompt":"Quel groupe écrit le son de « roue » ?","stimulus":{"kind":"sound","text":"mouton"},"interaction":{"options":[{"id":"o0","label":"ou"},{"id":"o1","label":"ton"},{"id":"o2","label":"m"}]},"evaluation":{"method":"choice","hint":"Cherche les lettres qui font un seul son.","explanation":"Dans « mouton », le groupe « ou » écrit le son de « roue ».","expected":"o0"}}},
+  {"id":"reading.sounds-p3-3-v1","skillId":"reading.sounds","variant":"p3-3","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"choice","prompt":"Quel groupe écrit le son final de « train » ?","stimulus":{"kind":"sound","text":"main"},"interaction":{"options":[{"id":"o0","label":"m"},{"id":"o1","label":"ain"}]},"evaluation":{"method":"choice","hint":"Cherche les lettres qui font un seul son.","explanation":"Dans « main », le groupe « ain » écrit le son final de « train ».","expected":"o1"}}},
+  {"id":"reading.sounds-p3-4-v1","skillId":"reading.sounds","variant":"p3-4","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"choice","prompt":"Quel groupe écrit le son juste après le « i » dans « vigne » ?","stimulus":{"kind":"sound","text":"montagne"},"interaction":{"options":[{"id":"o0","label":"ta"},{"id":"o1","label":"gn"},{"id":"o2","label":"e"},{"id":"o3","label":"mon"}]},"evaluation":{"method":"choice","hint":"Cherche les lettres qui font un seul son.","explanation":"Dans « montagne », le groupe « gn » écrit le son juste après le « i » dans « vigne ».","expected":"o1"}}},
+  {"id":"reading.sounds-p3-5-v1","skillId":"reading.sounds","variant":"p3-5","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"choice","prompt":"Quelle lettre finale ne se prononce pas ?","stimulus":{"kind":"sound","text":"petit"},"interaction":{"options":[{"id":"o0","label":"ti"},{"id":"o1","label":"t"},{"id":"o2","label":"pe"}]},"evaluation":{"method":"choice","hint":"Lis le mot en entier, puis regarde sa fin.","explanation":"Le t final est muet dans « petit ».","expected":"o1"}}},
+  {"id":"reading.sounds-p3-6-v1","skillId":"reading.sounds","variant":"p3-6","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"choice","prompt":"Quelle fin du verbe reste muette ?","stimulus":{"kind":"sound","text":"Les chats dorment."},"interaction":{"options":[{"id":"o0","label":"ent"},{"id":"o1","label":"dor"},{"id":"o2","label":"m"}]},"evaluation":{"method":"choice","hint":"Lis le mot en entier, puis regarde sa fin.","explanation":"La fin du verbe indique le pluriel. On ne la prononce pas.","expected":"o0"}}},
+  {"id":"reading.sounds-p3-7-v1","skillId":"reading.sounds","variant":"p3-7","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"choice","prompt":"Quel groupe écrit le son final de « roi » ?","stimulus":{"kind":"sound","text":"oiseau"},"interaction":{"options":[{"id":"o0","label":"oi"},{"id":"o1","label":"s"},{"id":"o2","label":"eau"}]},"evaluation":{"method":"choice","hint":"Cherche les lettres qui font un seul son.","explanation":"Dans « oiseau », le groupe « oi » écrit le son final de « roi ».","expected":"o0"}}},
+  {"id":"reading.sounds-p3-8-v1","skillId":"reading.sounds","variant":"p3-8","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"choice","prompt":"Quelle fin du verbe reste muette ?","stimulus":{"kind":"sound","text":"Les filles chantent."},"interaction":{"options":[{"id":"o0","label":"an"},{"id":"o1","label":"t"},{"id":"o2","label":"ent"},{"id":"o3","label":"ch"}]},"evaluation":{"method":"choice","hint":"Lis le mot en entier, puis regarde sa fin.","explanation":"La fin du verbe indique le pluriel. On ne la prononce pas.","expected":"o2"}}},
+  {"id":"reading.inference-p1-1-v1","skillId":"reading.inference","variant":"p1-1","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Quel temps fait-il probablement ?","stimulus":{"kind":"passage","text":"Noé secoue son parapluie mouillé en entrant."},"interaction":{"options":[{"id":"o0","label":"Il pleut"},{"id":"o1","label":"Il neige"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Il pleut. Le parapluie mouillé suggère la pluie.","expected":"o0"}}},
+  {"id":"reading.inference-p1-2-v1","skillId":"reading.inference","variant":"p1-2","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Où sont les élèves ?","stimulus":{"kind":"passage","text":"Les élèves ouvrent leurs cahiers. Le maître écrit au tableau."},"interaction":{"options":[{"id":"o0","label":"Au parc"},{"id":"o1","label":"En classe"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"En classe. Le tableau et les cahiers font penser à une classe.","expected":"o1"}}},
+  {"id":"reading.inference-p1-3-v1","skillId":"reading.inference","variant":"p1-3","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Que fête Inès ?","stimulus":{"kind":"passage","text":"Inès souffle les bougies du gâteau. Ses amis lui offrent des cadeaux."},"interaction":{"options":[{"id":"o0","label":"Son anniversaire"},{"id":"o1","label":"Une victoire au foot"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Son anniversaire. Les bougies et les cadeaux sont des indices.","expected":"o0"}}},
+  {"id":"reading.inference-p1-4-v1","skillId":"reading.inference","variant":"p1-4","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Que va faire Milo ?","stimulus":{"kind":"passage","text":"Milo enfile son maillot. Il ajuste ses lunettes de piscine."},"interaction":{"options":[{"id":"o0","label":"Skier"},{"id":"o1","label":"Nager"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Nager. Son équipement sert à nager.","expected":"o1"}}},
+  {"id":"reading.inference-p1-5-v1","skillId":"reading.inference","variant":"p1-5","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Comment se sent Lina ?","stimulus":{"kind":"passage","text":"Lina baille. Ses yeux se ferment et elle pose son livre."},"interaction":{"options":[{"id":"o0","label":"Fatiguée"},{"id":"o1","label":"En colère"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Fatiguée. Ses yeux se ferment de fatigue.","expected":"o0"}}},
+  {"id":"reading.inference-p1-6-v1","skillId":"reading.inference","variant":"p1-6","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"À quel moment sommes-nous ?","stimulus":{"kind":"passage","text":"Le réveil sonne. Anis ouvre les volets et prépare son petit déjeuner."},"interaction":{"options":[{"id":"o0","label":"À minuit"},{"id":"o1","label":"Le matin"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Le matin. Le réveil et le petit déjeuner suggèrent le matin.","expected":"o1"}}},
+  {"id":"reading.inference-p1-7-v1","skillId":"reading.inference","variant":"p1-7","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Où se trouve Nour ?","stimulus":{"kind":"passage","text":"Le sable colle aux pieds de Nour. Elle écoute les vagues et cherche des coquillages."},"interaction":{"options":[{"id":"o0","label":"À la plage"},{"id":"o1","label":"Au cinéma"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"À la plage. Le sable, les vagues et les coquillages indiquent la plage.","expected":"o0"}}},
+  {"id":"reading.inference-p1-8-v1","skillId":"reading.inference","variant":"p1-8","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Que vient-il de se passer ?","stimulus":{"kind":"passage","text":"Le ballon entre dans le filet. Le gardien soupire et les autres joueurs crient de joie."},"interaction":{"options":[{"id":"o0","label":"Une panne"},{"id":"o1","label":"Un but"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Un but. Le ballon dans le filet indique un but.","expected":"o1"}}},
+  {"id":"reading.inference-p2-1-v1","skillId":"reading.inference","variant":"p2-1","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Quel temps fait-il probablement ?","stimulus":{"kind":"passage","text":"Noé secoue son parapluie mouillé en entrant."},"interaction":{"options":[{"id":"o0","label":"Il neige"},{"id":"o1","label":"Il fait très sec"},{"id":"o2","label":"Il pleut"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Il pleut. Le parapluie mouillé suggère la pluie.","expected":"o2"}}},
+  {"id":"reading.inference-p2-2-v1","skillId":"reading.inference","variant":"p2-2","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Où sont les élèves ?","stimulus":{"kind":"passage","text":"Les élèves ouvrent leurs cahiers. Le maître écrit au tableau."},"interaction":{"options":[{"id":"o0","label":"À la piscine"},{"id":"o1","label":"En classe"},{"id":"o2","label":"Au parc"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"En classe. Le tableau et les cahiers font penser à une classe.","expected":"o1"}}},
+  {"id":"reading.inference-p2-3-v1","skillId":"reading.inference","variant":"p2-3","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Que fête Inès ?","stimulus":{"kind":"passage","text":"Inès souffle les bougies du gâteau. Ses amis lui offrent des cadeaux."},"interaction":{"options":[{"id":"o0","label":"Son anniversaire"},{"id":"o1","label":"Une victoire au foot"},{"id":"o2","label":"La rentrée"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Son anniversaire. Les bougies et les cadeaux sont des indices.","expected":"o0"}}},
+  {"id":"reading.inference-p2-4-v1","skillId":"reading.inference","variant":"p2-4","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Que va faire Milo ?","stimulus":{"kind":"passage","text":"Milo enfile son maillot. Il ajuste ses lunettes de piscine."},"interaction":{"options":[{"id":"o0","label":"Skier"},{"id":"o1","label":"Dormir"},{"id":"o2","label":"Nager"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Nager. Son équipement sert à nager.","expected":"o2"}}},
+  {"id":"reading.inference-p2-5-v1","skillId":"reading.inference","variant":"p2-5","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Comment se sent Lina ?","stimulus":{"kind":"passage","text":"Lina baille. Ses yeux se ferment et elle pose son livre."},"interaction":{"options":[{"id":"o0","label":"Affamée"},{"id":"o1","label":"Fatiguée"},{"id":"o2","label":"En colère"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Fatiguée. Ses yeux se ferment de fatigue.","expected":"o1"}}},
+  {"id":"reading.inference-p2-6-v1","skillId":"reading.inference","variant":"p2-6","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"À quel moment sommes-nous ?","stimulus":{"kind":"passage","text":"Le réveil sonne. Anis ouvre les volets et prépare son petit déjeuner."},"interaction":{"options":[{"id":"o0","label":"Le matin"},{"id":"o1","label":"À minuit"},{"id":"o2","label":"Le soir"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Le matin. Le réveil et le petit déjeuner suggèrent le matin.","expected":"o0"}}},
+  {"id":"reading.inference-p2-7-v1","skillId":"reading.inference","variant":"p2-7","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Où se trouve Nour ?","stimulus":{"kind":"passage","text":"Le sable colle aux pieds de Nour. Elle écoute les vagues et cherche des coquillages."},"interaction":{"options":[{"id":"o0","label":"Au cinéma"},{"id":"o1","label":"À la ferme"},{"id":"o2","label":"À la plage"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"À la plage. Le sable, les vagues et les coquillages indiquent la plage.","expected":"o2"}}},
+  {"id":"reading.inference-p2-8-v1","skillId":"reading.inference","variant":"p2-8","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Que vient-il de se passer ?","stimulus":{"kind":"passage","text":"Le ballon entre dans le filet. Le gardien soupire et les autres joueurs crient de joie."},"interaction":{"options":[{"id":"o0","label":"Une chute"},{"id":"o1","label":"Un but"},{"id":"o2","label":"Une panne"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Un but. Le ballon dans le filet indique un but.","expected":"o1"}}},
+  {"id":"reading.inference-p3-1-v1","skillId":"reading.inference","variant":"p3-1","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Quel indice suggère cette réponse ? « Il pleut »","stimulus":{"kind":"passage","text":"Noé et sa sœur rentrent à la maison. Ils ont pris le bus après la classe. Ils ont acheté deux petits pains. Ils ont traversé la place du village. Le marchand a fermé sa boutique. La rue est calme. Noé secoue son parapluie mouillé en entrant. Sa sœur accroche son manteau. Le chien les attend près du tapis. Il remue la queue. Les enfants enlèvent leurs chaussures. Noé range son sac. Il pose les petits pains sur la table. Le goûter est prêt. Tout le monde s’installe."},"interaction":{"options":[{"id":"o0","label":"le parapluie mouillé"},{"id":"o1","label":"le parapluie fermé"},{"id":"o2","label":"un dessert au chocolat"}]},"evaluation":{"method":"choice","hint":"Repère les mots qui expliquent le mieux la réponse.","explanation":"Le parapluie mouillé suggère la pluie.","expected":"o0"}}},
+  {"id":"reading.inference-p3-2-v1","skillId":"reading.inference","variant":"p3-2","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Quel indice suggère cette réponse ? « En classe »","stimulus":{"kind":"passage","text":"Les élèves ouvrent leurs cahiers. Le maître écrit au tableau."},"interaction":{"options":[{"id":"o0","label":"une table de cuisine"},{"id":"o1","label":"des baskets neuves"},{"id":"o2","label":"le maître et le tableau"}]},"evaluation":{"method":"choice","hint":"Repère les mots qui expliquent le mieux la réponse.","explanation":"Le tableau et les cahiers font penser à une classe.","expected":"o2"}}},
+  {"id":"reading.inference-p3-3-v1","skillId":"reading.inference","variant":"p3-3","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Quel indice suggère cette réponse ? « Son anniversaire »","stimulus":{"kind":"passage","text":"Inès souffle les bougies du gâteau. Ses amis lui offrent des cadeaux."},"interaction":{"options":[{"id":"o0","label":"son livre est ouvert"},{"id":"o1","label":"les bougies du gâteau"},{"id":"o2","label":"un dessert au chocolat"}]},"evaluation":{"method":"choice","hint":"Repère les mots qui expliquent le mieux la réponse.","explanation":"Les bougies et les cadeaux sont des indices.","expected":"o1"}}},
+  {"id":"reading.inference-p3-4-v1","skillId":"reading.inference","variant":"p3-4","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Quel indice suggère cette réponse ? « Nager »","stimulus":{"kind":"passage","text":"Milo enfile son maillot. Il ajuste ses lunettes de piscine."},"interaction":{"options":[{"id":"o0","label":"les lunettes de piscine"},{"id":"o1","label":"des baskets neuves"},{"id":"o2","label":"la lumière du soir"}]},"evaluation":{"method":"choice","hint":"Repère les mots qui expliquent le mieux la réponse.","explanation":"Son équipement sert à nager.","expected":"o0"}}},
+  {"id":"reading.inference-p3-5-v1","skillId":"reading.inference","variant":"p3-5","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Quel indice suggère cette réponse ? « Fatiguée »","stimulus":{"kind":"passage","text":"Lina baille. Ses yeux se ferment et elle pose son livre."},"interaction":{"options":[{"id":"o0","label":"son livre est ouvert"},{"id":"o1","label":"des arbres et des prés"},{"id":"o2","label":"ses yeux se ferment"}]},"evaluation":{"method":"choice","hint":"Repère les mots qui expliquent le mieux la réponse.","explanation":"Ses yeux se ferment de fatigue.","expected":"o2"}}},
+  {"id":"reading.inference-p3-6-v1","skillId":"reading.inference","variant":"p3-6","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Quel indice suggère cette réponse ? « Le matin »","stimulus":{"kind":"passage","text":"Le réveil sonne. Anis ouvre les volets et prépare son petit déjeuner."},"interaction":{"options":[{"id":"o0","label":"le ballon sous le banc"},{"id":"o1","label":"le petit déjeuner"},{"id":"o2","label":"la lumière du soir"}]},"evaluation":{"method":"choice","hint":"Repère les mots qui expliquent le mieux la réponse.","explanation":"Le réveil et le petit déjeuner suggèrent le matin.","expected":"o1"}}},
+  {"id":"reading.inference-p3-7-v1","skillId":"reading.inference","variant":"p3-7","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Quel indice suggère cette réponse ? « À la plage »","stimulus":{"kind":"passage","text":"Le sable colle aux pieds de Nour. Elle écoute les vagues et cherche des coquillages."},"interaction":{"options":[{"id":"o0","label":"les vagues et les coquillages"},{"id":"o1","label":"des arbres et des prés"},{"id":"o2","label":"le parapluie fermé"}]},"evaluation":{"method":"choice","hint":"Repère les mots qui expliquent le mieux la réponse.","explanation":"Le sable, les vagues et les coquillages indiquent la plage.","expected":"o0"}}},
+  {"id":"reading.inference-p3-8-v1","skillId":"reading.inference","variant":"p3-8","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Quel indice suggère cette réponse ? « Un but »","stimulus":{"kind":"passage","text":"Le ballon entre dans le filet. Le gardien soupire et les autres joueurs crient de joie."},"interaction":{"options":[{"id":"o0","label":"le ballon sous le banc"},{"id":"o1","label":"une table de cuisine"},{"id":"o2","label":"le ballon dans le filet"}]},"evaluation":{"method":"choice","hint":"Repère les mots qui expliquent le mieux la réponse.","explanation":"Le ballon dans le filet indique un but.","expected":"o2"}}},
+  {"id":"reading.explicit-p1-1-v1","skillId":"reading.explicit","variant":"p1-1","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Quand le hérisson cherche-t-il sa nourriture ?","stimulus":{"kind":"passage","text":"Le hérisson dort le jour. Il cherche sa nourriture la nuit."},"interaction":{"options":[{"id":"o0","label":"La nuit"},{"id":"o1","label":"Le jour"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"La nuit. La seconde phrase le dit.","expected":"o0"}}},
+  {"id":"reading.explicit-p1-2-v1","skillId":"reading.explicit","variant":"p1-2","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Que fais-tu en premier ?","stimulus":{"kind":"passage","text":"Plie la feuille. Découpe ensuite le triangle."},"interaction":{"options":[{"id":"o0","label":"Découpe le triangle"},{"id":"o1","label":"Plie la feuille"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Plie la feuille. Le mot « ensuite » annonce la deuxième action.","expected":"o1"}}},
+  {"id":"reading.explicit-p1-3-v1","skillId":"reading.explicit","variant":"p1-3","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Quel oiseau se pose ?","stimulus":{"kind":"passage","text":"Un arbre pousse dans le jardin. Un merle se pose sur une branche."},"interaction":{"options":[{"id":"o0","label":"Un merle"},{"id":"o1","label":"Un pigeon"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Un merle. Relis la deuxième phrase.","expected":"o0"}}},
+  {"id":"reading.explicit-p1-4-v1","skillId":"reading.explicit","variant":"p1-4","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Que fais-tu en dernier ?","stimulus":{"kind":"passage","text":"Lave la pomme. Coupe-la puis enlève les pépins."},"interaction":{"options":[{"id":"o0","label":"Lave la pomme"},{"id":"o1","label":"Enlève les pépins"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Enlève les pépins. Le mot « puis » introduit la dernière action.","expected":"o1"}}},
+  {"id":"reading.explicit-p1-5-v1","skillId":"reading.explicit","variant":"p1-5","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Pourquoi remonte-t-elle ?","stimulus":{"kind":"passage","text":"La baleine vit dans la mer. Elle remonte à la surface pour respirer."},"interaction":{"options":[{"id":"o0","label":"Pour respirer"},{"id":"o1","label":"Pour dormir"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Pour respirer. La fin de la seconde phrase donne le but.","expected":"o0"}}},
+  {"id":"reading.explicit-p1-6-v1","skillId":"reading.explicit","variant":"p1-6","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Que fais-tu juste avant de passer la carte ?","stimulus":{"kind":"passage","text":"Prends une carte. Lis le mot puis passe la carte à ton voisin."},"interaction":{"options":[{"id":"o0","label":"Range la carte"},{"id":"o1","label":"Lis le mot"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Lis le mot. La lecture vient avant le passage de la carte.","expected":"o1"}}},
+  {"id":"reading.explicit-p1-7-v1","skillId":"reading.explicit","variant":"p1-7","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Où sèche son duvet ?","stimulus":{"kind":"passage","text":"Le poussin sort de son œuf. Son duvet sèche sous les ailes de la poule."},"interaction":{"options":[{"id":"o0","label":"Sous les ailes"},{"id":"o1","label":"Dans le pré"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Sous les ailes. La deuxième phrase précise le lieu.","expected":"o0"}}},
+  {"id":"reading.explicit-p1-8-v1","skillId":"reading.explicit","variant":"p1-8","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Que faut-il tracer en rouge ?","stimulus":{"kind":"passage","text":"Trace un rond rouge. Ajoute deux points bleus au centre."},"interaction":{"options":[{"id":"o0","label":"Deux points"},{"id":"o1","label":"Un rond"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Un rond. La première phrase indique la couleur du rond.","expected":"o1"}}},
+  {"id":"reading.explicit-p2-1-v1","skillId":"reading.explicit","variant":"p2-1","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Quand le hérisson cherche-t-il sa nourriture ?","stimulus":{"kind":"passage","text":"Le hérisson dort le jour. Il cherche sa nourriture la nuit."},"interaction":{"options":[{"id":"o0","label":"Le jour"},{"id":"o1","label":"À midi"},{"id":"o2","label":"La nuit"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"La nuit. La seconde phrase le dit.","expected":"o2"}}},
+  {"id":"reading.explicit-p2-2-v1","skillId":"reading.explicit","variant":"p2-2","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Que fais-tu en premier ?","stimulus":{"kind":"passage","text":"Plie la feuille. Découpe ensuite le triangle."},"interaction":{"options":[{"id":"o0","label":"Colorie le triangle"},{"id":"o1","label":"Plie la feuille"},{"id":"o2","label":"Découpe le triangle"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Plie la feuille. Le mot « ensuite » annonce la deuxième action.","expected":"o1"}}},
+  {"id":"reading.explicit-p2-3-v1","skillId":"reading.explicit","variant":"p2-3","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Quel oiseau se pose ?","stimulus":{"kind":"passage","text":"Un arbre pousse dans le jardin. Un merle se pose sur une branche."},"interaction":{"options":[{"id":"o0","label":"Un merle"},{"id":"o1","label":"Un pigeon"},{"id":"o2","label":"Une pie"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Un merle. Relis la deuxième phrase.","expected":"o0"}}},
+  {"id":"reading.explicit-p2-4-v1","skillId":"reading.explicit","variant":"p2-4","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Que fais-tu en dernier ?","stimulus":{"kind":"passage","text":"Lave la pomme. Coupe-la puis enlève les pépins."},"interaction":{"options":[{"id":"o0","label":"Lave la pomme"},{"id":"o1","label":"Coupe la pomme"},{"id":"o2","label":"Enlève les pépins"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Enlève les pépins. Le mot « puis » introduit la dernière action.","expected":"o2"}}},
+  {"id":"reading.explicit-p2-5-v1","skillId":"reading.explicit","variant":"p2-5","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Pourquoi remonte-t-elle ?","stimulus":{"kind":"passage","text":"La baleine vit dans la mer. Elle remonte à la surface pour respirer."},"interaction":{"options":[{"id":"o0","label":"Pour jouer"},{"id":"o1","label":"Pour respirer"},{"id":"o2","label":"Pour dormir"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Pour respirer. La fin de la seconde phrase donne le but.","expected":"o1"}}},
+  {"id":"reading.explicit-p2-6-v1","skillId":"reading.explicit","variant":"p2-6","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Que fais-tu juste avant de passer la carte ?","stimulus":{"kind":"passage","text":"Prends une carte. Lis le mot puis passe la carte à ton voisin."},"interaction":{"options":[{"id":"o0","label":"Lis le mot"},{"id":"o1","label":"Range la carte"},{"id":"o2","label":"Ferme les yeux"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Lis le mot. La lecture vient avant le passage de la carte.","expected":"o0"}}},
+  {"id":"reading.explicit-p2-7-v1","skillId":"reading.explicit","variant":"p2-7","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Où sèche son duvet ?","stimulus":{"kind":"passage","text":"Le poussin sort de son œuf. Son duvet sèche sous les ailes de la poule."},"interaction":{"options":[{"id":"o0","label":"Dans le pré"},{"id":"o1","label":"Sur un mur"},{"id":"o2","label":"Sous les ailes"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Sous les ailes. La deuxième phrase précise le lieu.","expected":"o2"}}},
+  {"id":"reading.explicit-p2-8-v1","skillId":"reading.explicit","variant":"p2-8","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Que faut-il tracer en rouge ?","stimulus":{"kind":"passage","text":"Trace un rond rouge. Ajoute deux points bleus au centre."},"interaction":{"options":[{"id":"o0","label":"Un carré"},{"id":"o1","label":"Un rond"},{"id":"o2","label":"Deux points"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Un rond. La première phrase indique la couleur du rond.","expected":"o1"}}},
+  {"id":"reading.explicit-p3-1-v1","skillId":"reading.explicit","variant":"p3-1","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Quand le hérisson cherche-t-il sa nourriture ?","stimulus":{"kind":"passage","text":"Le hérisson dort le jour. Il cherche sa nourriture la nuit. En hiver, il se met à l’abri."},"interaction":{"options":[{"id":"o0","label":"La nuit"},{"id":"o1","label":"Le jour"},{"id":"o2","label":"À midi"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"La nuit. La seconde phrase le dit.","expected":"o0"}}},
+  {"id":"reading.explicit-p3-2-v1","skillId":"reading.explicit","variant":"p3-2","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Que fais-tu en premier ?","stimulus":{"kind":"passage","text":"Plie la feuille. Découpe ensuite le triangle. Colle le triangle dans ton cahier."},"interaction":{"options":[{"id":"o0","label":"Découpe le triangle"},{"id":"o1","label":"Colorie le triangle"},{"id":"o2","label":"Plie la feuille"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Plie la feuille. Le mot « ensuite » annonce la deuxième action.","expected":"o2"}}},
+  {"id":"reading.explicit-p3-3-v1","skillId":"reading.explicit","variant":"p3-3","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Quel oiseau se pose ?","stimulus":{"kind":"passage","text":"Un arbre pousse dans le jardin. Un merle se pose sur une branche. Il chante un long moment."},"interaction":{"options":[{"id":"o0","label":"Une pie"},{"id":"o1","label":"Un merle"},{"id":"o2","label":"Un pigeon"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Un merle. Relis la deuxième phrase.","expected":"o1"}}},
+  {"id":"reading.explicit-p3-4-v1","skillId":"reading.explicit","variant":"p3-4","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Que fais-tu en dernier ?","stimulus":{"kind":"passage","text":"Lave la pomme. Coupe-la puis enlève les pépins. Dépose les morceaux dans un bol."},"interaction":{"options":[{"id":"o0","label":"Enlève les pépins"},{"id":"o1","label":"Lave la pomme"},{"id":"o2","label":"Coupe la pomme"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Enlève les pépins. Le mot « puis » introduit la dernière action.","expected":"o0"}}},
+  {"id":"reading.explicit-p3-5-v1","skillId":"reading.explicit","variant":"p3-5","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Pourquoi remonte-t-elle ?","stimulus":{"kind":"passage","text":"La baleine vit dans la mer. Elle remonte à la surface pour respirer. Elle replonge ensuite."},"interaction":{"options":[{"id":"o0","label":"Pour dormir"},{"id":"o1","label":"Pour jouer"},{"id":"o2","label":"Pour respirer"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Pour respirer. La fin de la seconde phrase donne le but.","expected":"o2"}}},
+  {"id":"reading.explicit-p3-6-v1","skillId":"reading.explicit","variant":"p3-6","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Que fais-tu juste avant de passer la carte ?","stimulus":{"kind":"passage","text":"Prends une carte. Lis le mot puis passe la carte à ton voisin. Attends ensuite ton tour."},"interaction":{"options":[{"id":"o0","label":"Ferme les yeux"},{"id":"o1","label":"Lis le mot"},{"id":"o2","label":"Range la carte"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Lis le mot. La lecture vient avant le passage de la carte.","expected":"o1"}}},
+  {"id":"reading.explicit-p3-7-v1","skillId":"reading.explicit","variant":"p3-7","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Où sèche son duvet ?","stimulus":{"kind":"passage","text":"Le poussin sort de son œuf. Son duvet sèche sous les ailes de la poule. Il se blottit contre elle."},"interaction":{"options":[{"id":"o0","label":"Sous les ailes"},{"id":"o1","label":"Dans le pré"},{"id":"o2","label":"Sur un mur"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Sous les ailes. La deuxième phrase précise le lieu.","expected":"o0"}}},
+  {"id":"reading.explicit-p3-8-v1","skillId":"reading.explicit","variant":"p3-8","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":7,"scope":"CE1"},"type":"choice","prompt":"Que faut-il tracer en rouge ?","stimulus":{"kind":"passage","text":"Trace un rond rouge. Ajoute deux points bleus au centre. Pose ton dessin sur la table."},"interaction":{"options":[{"id":"o0","label":"Deux points"},{"id":"o1","label":"Un carré"},{"id":"o2","label":"Un rond"}]},"evaluation":{"method":"choice","hint":"Cherche dans le texte ce qui peut justifier ta réponse.","explanation":"Un rond. La première phrase indique la couleur du rond.","expected":"o2"}}},
+  {"id":"reading.oral-p1-1-v1","skillId":"reading.oral","variant":"p1-1","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"observation","prompt":"Lis à voix haute avec un adulte.","stimulus":{"kind":"oral","text":"Le vent souffle."},"interaction":{},"evaluation":{"method":"observation","hint":"Fais une pause au point. Donne le ton de la phrase.","explanation":"Un adulte peut maintenant noter ta lecture.","rubric":["accuracy","punctuation","expression"]}}},
+  {"id":"reading.oral-p1-2-v1","skillId":"reading.oral","variant":"p1-2","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"observation","prompt":"Lis à voix haute avec un adulte.","stimulus":{"kind":"oral","text":"Lina pose un bol sur la table."},"interaction":{},"evaluation":{"method":"observation","hint":"Fais une pause au point. Donne le ton de la phrase.","explanation":"Un adulte peut maintenant noter ta lecture.","rubric":["accuracy","punctuation","expression"]}}},
+  {"id":"reading.oral-p1-3-v1","skillId":"reading.oral","variant":"p1-3","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"observation","prompt":"Lis à voix haute avec un adulte.","stimulus":{"kind":"oral","text":"Le chaton avance sans bruit."},"interaction":{},"evaluation":{"method":"observation","hint":"Fais une pause au point. Donne le ton de la phrase.","explanation":"Un adulte peut maintenant noter ta lecture.","rubric":["accuracy","punctuation","expression"]}}},
+  {"id":"reading.oral-p1-4-v1","skillId":"reading.oral","variant":"p1-4","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"observation","prompt":"Lis à voix haute avec un adulte.","stimulus":{"kind":"oral","text":"La lune brille."},"interaction":{},"evaluation":{"method":"observation","hint":"Fais une pause au point. Donne le ton de la phrase.","explanation":"Un adulte peut maintenant noter ta lecture.","rubric":["accuracy","punctuation","expression"]}}},
+  {"id":"reading.oral-p1-5-v1","skillId":"reading.oral","variant":"p1-5","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"observation","prompt":"Lis à voix haute avec un adulte.","stimulus":{"kind":"oral","text":"Le car arrive."},"interaction":{},"evaluation":{"method":"observation","hint":"Fais une pause au point. Donne le ton de la phrase.","explanation":"Un adulte peut maintenant noter ta lecture.","rubric":["accuracy","punctuation","expression"]}}},
+  {"id":"reading.oral-p1-6-v1","skillId":"reading.oral","variant":"p1-6","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"observation","prompt":"Lis à voix haute avec un adulte.","stimulus":{"kind":"oral","text":"Les enfants regardent les nuages."},"interaction":{},"evaluation":{"method":"observation","hint":"Fais une pause au point. Donne le ton de la phrase.","explanation":"Un adulte peut maintenant noter ta lecture.","rubric":["accuracy","punctuation","expression"]}}},
+  {"id":"reading.oral-p1-7-v1","skillId":"reading.oral","variant":"p1-7","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"observation","prompt":"Lis à voix haute avec un adulte.","stimulus":{"kind":"oral","text":"Le jardin sent bon."},"interaction":{},"evaluation":{"method":"observation","hint":"Fais une pause au point. Donne le ton de la phrase.","explanation":"Un adulte peut maintenant noter ta lecture.","rubric":["accuracy","punctuation","expression"]}}},
+  {"id":"reading.oral-p1-8-v1","skillId":"reading.oral","variant":"p1-8","level":1,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"observation","prompt":"Lis à voix haute avec un adulte.","stimulus":{"kind":"oral","text":"Une cloche sonne."},"interaction":{},"evaluation":{"method":"observation","hint":"Fais une pause au point. Donne le ton de la phrase.","explanation":"Un adulte peut maintenant noter ta lecture.","rubric":["accuracy","punctuation","expression"]}}},
+  {"id":"reading.oral-p2-1-v1","skillId":"reading.oral","variant":"p2-1","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"observation","prompt":"Lis à voix haute avec un adulte.","stimulus":{"kind":"oral","text":"Le vent souffle. Tom retient son chapeau."},"interaction":{},"evaluation":{"method":"observation","hint":"Fais une pause au point. Donne le ton de la phrase.","explanation":"Un adulte peut maintenant noter ta lecture.","rubric":["accuracy","punctuation","expression"]}}},
+  {"id":"reading.oral-p2-2-v1","skillId":"reading.oral","variant":"p2-2","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"observation","prompt":"Lis à voix haute avec un adulte.","stimulus":{"kind":"oral","text":"Lina pose un bol sur la table. Où est le lait ?"},"interaction":{},"evaluation":{"method":"observation","hint":"Fais une pause au point. Donne le ton de la phrase.","explanation":"Un adulte peut maintenant noter ta lecture.","rubric":["accuracy","punctuation","expression"]}}},
+  {"id":"reading.oral-p2-3-v1","skillId":"reading.oral","variant":"p2-3","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"observation","prompt":"Lis à voix haute avec un adulte.","stimulus":{"kind":"oral","text":"Le chaton avance sans bruit. Soudain, une feuille tombe."},"interaction":{},"evaluation":{"method":"observation","hint":"Fais une pause au point. Donne le ton de la phrase.","explanation":"Un adulte peut maintenant noter ta lecture.","rubric":["accuracy","punctuation","expression"]}}},
+  {"id":"reading.oral-p2-4-v1","skillId":"reading.oral","variant":"p2-4","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"observation","prompt":"Lis à voix haute avec un adulte.","stimulus":{"kind":"oral","text":"La lune brille. Deux étoiles apparaissent."},"interaction":{},"evaluation":{"method":"observation","hint":"Fais une pause au point. Donne le ton de la phrase.","explanation":"Un adulte peut maintenant noter ta lecture.","rubric":["accuracy","punctuation","expression"]}}},
+  {"id":"reading.oral-p2-5-v1","skillId":"reading.oral","variant":"p2-5","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"observation","prompt":"Lis à voix haute avec un adulte.","stimulus":{"kind":"oral","text":"Le car arrive. Les portes s’ouvrent."},"interaction":{},"evaluation":{"method":"observation","hint":"Fais une pause au point. Donne le ton de la phrase.","explanation":"Un adulte peut maintenant noter ta lecture.","rubric":["accuracy","punctuation","expression"]}}},
+  {"id":"reading.oral-p2-6-v1","skillId":"reading.oral","variant":"p2-6","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"observation","prompt":"Lis à voix haute avec un adulte.","stimulus":{"kind":"oral","text":"Les enfants regardent les nuages. Est-ce un dragon ?"},"interaction":{},"evaluation":{"method":"observation","hint":"Fais une pause au point. Donne le ton de la phrase.","explanation":"Un adulte peut maintenant noter ta lecture.","rubric":["accuracy","punctuation","expression"]}}},
+  {"id":"reading.oral-p2-7-v1","skillId":"reading.oral","variant":"p2-7","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"observation","prompt":"Lis à voix haute avec un adulte.","stimulus":{"kind":"oral","text":"Le jardin sent bon. Papa coupe une rose."},"interaction":{},"evaluation":{"method":"observation","hint":"Fais une pause au point. Donne le ton de la phrase.","explanation":"Un adulte peut maintenant noter ta lecture.","rubric":["accuracy","punctuation","expression"]}}},
+  {"id":"reading.oral-p2-8-v1","skillId":"reading.oral","variant":"p2-8","level":2,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"observation","prompt":"Lis à voix haute avec un adulte.","stimulus":{"kind":"oral","text":"Une cloche sonne. Les élèves se rangent."},"interaction":{},"evaluation":{"method":"observation","hint":"Fais une pause au point. Donne le ton de la phrase.","explanation":"Un adulte peut maintenant noter ta lecture.","rubric":["accuracy","punctuation","expression"]}}},
+  {"id":"reading.oral-p3-1-v1","skillId":"reading.oral","variant":"p3-1","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"observation","prompt":"Lis à voix haute avec un adulte.","stimulus":{"kind":"oral","text":"Le vent se lève dans la cour. Tom marche vers le portail. Une feuille tourbillonne. Son chapeau s’envole aussi ! Il court derrière lui. Le chapeau monte très haut. Où va-t-il tomber ? Tom observe le grand arbre. Une branche bouge. Le chapeau glisse le long du tronc. Il roule sur le chemin. Le chien de Tom le voit. Il le rapporte à son maître. Tom éclate de rire. Merci, mon ami !"},"interaction":{},"evaluation":{"method":"observation","hint":"Fais une pause au point. Donne le ton de la phrase.","explanation":"Un adulte peut maintenant noter ta lecture.","rubric":["accuracy","punctuation","expression"]}}},
+  {"id":"reading.oral-p3-2-v1","skillId":"reading.oral","variant":"p3-2","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"observation","prompt":"Lis à voix haute avec un adulte.","stimulus":{"kind":"oral","text":"Lina pose un bol sur la table. Où est le lait ? Elle ouvre le frigo."},"interaction":{},"evaluation":{"method":"observation","hint":"Fais une pause au point. Donne le ton de la phrase.","explanation":"Un adulte peut maintenant noter ta lecture.","rubric":["accuracy","punctuation","expression"]}}},
+  {"id":"reading.oral-p3-3-v1","skillId":"reading.oral","variant":"p3-3","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"observation","prompt":"Lis à voix haute avec un adulte.","stimulus":{"kind":"oral","text":"Le chaton avance sans bruit. Soudain, une feuille tombe. Quel bond !"},"interaction":{},"evaluation":{"method":"observation","hint":"Fais une pause au point. Donne le ton de la phrase.","explanation":"Un adulte peut maintenant noter ta lecture.","rubric":["accuracy","punctuation","expression"]}}},
+  {"id":"reading.oral-p3-4-v1","skillId":"reading.oral","variant":"p3-4","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"observation","prompt":"Lis à voix haute avec un adulte.","stimulus":{"kind":"oral","text":"La lune brille. Deux étoiles apparaissent. Combien en vois-tu ?"},"interaction":{},"evaluation":{"method":"observation","hint":"Fais une pause au point. Donne le ton de la phrase.","explanation":"Un adulte peut maintenant noter ta lecture.","rubric":["accuracy","punctuation","expression"]}}},
+  {"id":"reading.oral-p3-5-v1","skillId":"reading.oral","variant":"p3-5","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"observation","prompt":"Lis à voix haute avec un adulte.","stimulus":{"kind":"oral","text":"Le car arrive. Les portes s’ouvrent. Nina dit bonjour."},"interaction":{},"evaluation":{"method":"observation","hint":"Fais une pause au point. Donne le ton de la phrase.","explanation":"Un adulte peut maintenant noter ta lecture.","rubric":["accuracy","punctuation","expression"]}}},
+  {"id":"reading.oral-p3-6-v1","skillId":"reading.oral","variant":"p3-6","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"observation","prompt":"Lis à voix haute avec un adulte.","stimulus":{"kind":"oral","text":"Les enfants regardent les nuages. Est-ce un dragon ? On dirait un lapin !"},"interaction":{},"evaluation":{"method":"observation","hint":"Fais une pause au point. Donne le ton de la phrase.","explanation":"Un adulte peut maintenant noter ta lecture.","rubric":["accuracy","punctuation","expression"]}}},
+  {"id":"reading.oral-p3-7-v1","skillId":"reading.oral","variant":"p3-7","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"observation","prompt":"Lis à voix haute avec un adulte.","stimulus":{"kind":"oral","text":"Le jardin sent bon. Papa coupe une rose. Attention aux épines !"},"interaction":{},"evaluation":{"method":"observation","hint":"Fais une pause au point. Donne le ton de la phrase.","explanation":"Un adulte peut maintenant noter ta lecture.","rubric":["accuracy","punctuation","expression"]}}},
+  {"id":"reading.oral-p3-8-v1","skillId":"reading.oral","variant":"p3-8","level":3,"version":1,"source":"bank","spec":{"schemaVersion":1,"provenance":{"annex":3,"page":6,"scope":"CE1"},"type":"observation","prompt":"Lis à voix haute avec un adulte.","stimulus":{"kind":"oral","text":"Une cloche sonne. Les élèves se rangent. La maîtresse leur sourit."},"interaction":{},"evaluation":{"method":"observation","hint":"Fais une pause au point. Donne le ton de la phrase.","explanation":"Un adulte peut maintenant noter ta lecture.","rubric":["accuracy","punctuation","expression"]}}}
 ]
