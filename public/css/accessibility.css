@@ -1,0 +1,35 @@
+@font-face {
+  font-family: Lexend;
+  src: url('/assets/fonts/Lexend.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Atkinson;
+  src: url('/assets/fonts/Atkinson.woff2') format('woff2');
+  font-display: swap;
+}
+:focus-visible {
+  outline: 4px solid var(--focus);
+  outline-offset: 4px;
+}
+.guide .prompt p,
+.guide label:focus-within,
+.guide label:hover {
+  background: var(--guide);
+  border-radius: 10px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.quiet) button {
+    transition: background-color 0.12s;
+  }
+}
+@media (forced-colors: active) {
+  button {
+    border-color: ButtonText;
+  }
+}
+.guide .prompt p {
+  background: linear-gradient(to bottom, var(--guide) 0 90%, transparent 90%);
+  background-size: 100% 1lh;
+}

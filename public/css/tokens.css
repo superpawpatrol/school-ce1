@@ -1,0 +1,13 @@
+:root {
+  --ink: #213e42;
+  --green: #165c52;
+  --paper: #fffbef;
+  --mint: #e5f4ed;
+  --rule: #657f7c;
+  --focus: #993c19;
+  --guide: #ffecaa;
+  --font: Lexend;
+  --size: 20px;
+  --leading: 1.6;
+  --spacing: 0.05em;
+}

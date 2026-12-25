@@ -1,0 +1,90 @@
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  cursor: pointer;
+  background: var(--mint);
+  border: 2px solid transparent;
+  border-radius: 16px;
+  padding: 0.5em 0.9em;
+  min-height: 48px;
+  font-weight: 600;
+  color: var(--green);
+}
+button:hover {
+  border-color: currentColor;
+}
+button:active {
+  background: #c2e6d5;
+}
+button.primary,
+button[aria-pressed='true'] {
+  background: var(--green);
+  color: var(--paper);
+}
+.primary:hover {
+  background: #0e463e;
+}
+.prompt {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+}
+.audio {
+  border-radius: 50%;
+  padding: 0;
+  width: 48px;
+  flex: none;
+}
+.tools,
+.row,
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  flex-wrap: wrap;
+}
+.row > * {
+  flex: 1 1 7em;
+}
+.brand {
+  font-weight: 700;
+  font-size: 1.2em;
+  gap: 0.35em;
+}
+.brand strong {
+  background: #ffdd91;
+  border-radius: 12px;
+  padding: 0 0.32em;
+}
+.tools button {
+  font-size: max(18px, 0.9em);
+}
+#message:not(:empty),
+#voice:not(:empty) {
+  padding: 0.55em 1em;
+  text-align: center;
+  background: #ffedbb;
+  max-width: 55em;
+  margin: 0 auto;
+  border-radius: 14px;
+}
+#message:not(:empty) {
+  position: sticky;
+  bottom: 0;
+}
+
+select {
+  appearance: none;
+  line-height: var(--leading);
+  padding-right: 2em;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--green) 50%),
+    linear-gradient(135deg, var(--green) 50%, transparent 50%);
+  background-size: 0.4em 0.4em;
+  background-position:
+    right 1em center,
+    right 0.61em center;
+  background-repeat: no-repeat;
+}

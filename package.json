@@ -1,0 +1,13 @@
+{
+  "name": "school-ce1",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24 <25" },
+  "scripts": {
+    "db:init": "node server/scripts/db-init.js",
+    "start": "node server/main.js",
+    "test": "node --test"
+  },
+  "dependencies": { "better-sqlite3": "13.2.0" }
+}

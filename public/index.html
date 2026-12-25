@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mon carnet CE1</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/base.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/views.css" />
+    <link rel="stylesheet" href="/css/accessibility.css" />
+    <script type="module" src="/js/main.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg aria-hidden="true" viewBox="0 0 52 48" width="50" height="48">
+          <path
+            d="M3 9Q13 5 26 13Q39 5 49 9V41Q39 37 26 45Q14 37 3 41Z"
+            fill="#28736b"
+          />
+          <path
+            d="M8 5Q17 4 24 10V37Q17 32 8 33M44 5Q35 4 28 10V37Q35 32 44 33"
+            fill="#ffb951"
+            stroke="#174640"
+            stroke-width="2"
+          /></svg
+        >Mon carnet <strong>CE1</strong>
+      </div>
+      <div class="tools">
+        <button id="listen" aria-pressed="false">Écouter un bouton</button>
+        <button id="stop" hidden>Arrêter la lecture</button>
+        <button id="lock" hidden>Verrouiller</button>
+      </div>
+    </header>
+    <div id="voice" role="status"></div>
+    <main>
+      <aside aria-hidden="true">
+        <svg
+          viewBox="0 0 420 385"
+          width="420"
+          fill="none"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="208" cy="195" r="167" fill="#cfeae0" />
+          <circle cx="100" cy="96" r="38" fill="#ffcf70" />
+          <path
+            d="M261 70h100q17-3 5-18q-8-7-18-3q-12-30-36-16q-12 5-14 16q-29-8-37 21"
+            fill="#fffbef"
+          />
+          <path
+            d="M49 288Q110 229 206 277Q304 208 376 288Q312 357 201 358Q102 359 49 288"
+            fill="#89c5aa"
+          />
+          <ellipse cx="211" cy="336" rx="162" ry="22" fill="#61a58b" />
+          <path
+            d="M284 308Q365 305 358 227Q385 254 378 286Q371 337 300 337"
+            fill="#d7602c"
+          />
+          <path
+            d="M358 227Q381 251 378 277L361 262L350 268L349 257Z"
+            fill="#fff1d2"
+          />
+          <path d="M132 311Q124 220 205 203Q290 216 284 309" fill="#e36b34" />
+          <path
+            d="M102 164Q76 59 112 77L177 122H238L306 73Q338 70 312 170Q356 246 208 267Q91 255 86 208Z"
+            fill="#f58842"
+          />
+          <path
+            d="M112 149L104 94L149 127M268 127L311 91L303 151"
+            fill="#773e34"
+          />
+          <path
+            d="M91 183Q169 163 208 223Q251 165 326 183Q346 242 208 267Q87 249 86 208Z"
+            fill="#fff1d2"
+          />
+          <g stroke="#283d40" stroke-width="6">
+            <path
+              d="M145 189Q154 174 165 188M251 188Q262 174 272 189M196 234Q208 246 220 234"
+            />
+            <circle cx="155" cy="185" r="37" />
+            <circle cx="261" cy="185" r="37" />
+            <path d="M192 181Q208 168 224 181" />
+          </g>
+          <path
+            d="M197 218Q208 210 219 218Q216 230 208 230Q200 230 197 218"
+            fill="#283d40"
+          />
+          <path
+            d="M110 263L208 280L306 263V340L208 357L110 340Z"
+            fill="#22675f"
+            stroke="#174640"
+            stroke-width="4"
+          />
+          <path
+            d="M115 263Q167 247 208 278Q249 247 302 263Q260 259 208 287Q165 260 115 263"
+            fill="#fff4d8"
+          />
+          <path d="M208 284V354" stroke="#69ad96" stroke-width="5" />
+          <path
+            d="M257 283L262 295L275 297L265 306L267 319L256 312L244 319L247 306L237 297L250 295Z"
+            fill="#ffcf70"
+          />
+          <g fill="#703e34">
+            <ellipse cx="112" cy="307" rx="16" ry="23" />
+            <ellipse cx="305" cy="307" rx="16" ry="23" />
+          </g>
+          <path
+            d="M51 193v26M38 206h26M368 128v26M355 141h26"
+            stroke="#cf842d"
+            stroke-width="6"
+          />
+        </svg>
+      </aside>
+      <section id="panel" aria-labelledby="title"></section>
+    </main>
+    <p id="message" role="status"></p>
+    <noscript>Active JavaScript pour ouvrir ton carnet.</noscript>
+  </body>
+</html>

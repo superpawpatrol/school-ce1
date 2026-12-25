@@ -1,8 +1,8 @@
 # 04 · Plan de développement et de recette de school-ce1
 
-**Version 0.3 • 25 décembre 2026 • En attente du feu vert pour l’itération 1**
+**Version 0.3 • 25 décembre 2026 • Itération 1 livrée • Itérations 2 à 5 non lancées**
 
-Aucune tâche de développement n’est lancée. Ce plan remplace le découpage provisoire 0.2. Il s’appuie sur les copies 0.3 de [la constitution](01-constitution.md), des [spécifications fonctionnelles](02-functional-spec.md) et de [l’architecture](03-architecture-spec.md). Ces trois fichiers restent à publier sur la branche cible. Ne pas traiter une proposition de seuil ou de barème comme une exigence scolaire.
+Ce plan remplace le découpage provisoire 0.2. Il s’appuie sur les copies 0.3 de [la constitution](01-constitution.md), des [spécifications fonctionnelles](02-functional-spec.md) et de [l’architecture](03-architecture-spec.md). Ces trois fichiers ont été relus sur main à la révision b75a6af. Ne pas traiter une proposition de seuil ou de barème comme une exigence scolaire.
 
 ## Livraisons
 
@@ -16,7 +16,7 @@ Aucune tâche de développement n’est lancée. Ce plan remplace le découpage 
 
 ## Lecture du plan
 
-- Les **80 tâches** sont à faire. Le premier démarrage nécessite le feu vert du porteur. C06 impose de disposer de la référence fonctionnelle avant de coder. Vérifier la concordance des trois documents 0.3 sur la branche de travail. En cas de manque, rétablir la documentation concernée avant le développement.
+- Sur **80 tâches**, 14 sont réalisées et 66 restent à faire. Le porteur a autorisé uniquement l’itération 1. C06 impose de disposer de la référence fonctionnelle avant de coder. Vérifier la concordance des trois documents 0.3 sur la branche de travail. En cas de manque, rétablir la documentation concernée avant le développement.
 - Les chemins partent de la racine. **+** indique les fichiers à créer, **Δ** ceux à modifier. Chaque symbole vaut jusqu’au suivant. Les accolades développent un chemin par nom. Le premier intervenant crée le fichier partagé, les suivants le complètent. La base et ses fichiers temporaires sont produits à l’exécution et restent hors Git.
 - Les dépendances sont cumulatives. Un numéro court reprend l’itération de la ligne, par exemple 03 dans I2-04 signifie I2-03. Les références entre itérations sont écrites en entier. Pour les fichiers partagés, intégrer les changements dans l’ordre du tableau. La clôture de chaque itération conditionne l’ouverture de la suivante.
 - Une référence fonctionnelle dans une ligne lie le travail à la story 0.3. Les références C01 à C06 restent applicables à toutes les tâches. Le tableau final affecte les 99 scénarios à leurs tâches de recette de référence. Une tâche intermédiaire ne clôt pas à elle seule une story transversale.
@@ -26,6 +26,27 @@ Aucune tâche de développement n’est lancée. Ce plan remplace le découpage 
 ## Itération 1 · Socle local, profils et accessibilité
 
 Livrer une interface française utilisable depuis le navigateur, sur le serveur Debian 13. Le seed minimal réserve les deux domaines. Une banque vide ne doit provoquer ni échec pédagogique ni séance vide.
+
+### Suivi de livraison
+
+- [x] I1-01 · Initialiser le projet ES Modules
+- [x] I1-02 · Encadrer le schéma SQLite
+- [x] I1-03 · Amorcer la base locale
+- [x] I1-04 · Servir la racine publique
+- [x] I1-05 · Initialiser l’identité adulte
+- [x] I1-06 · Protéger les accès
+- [x] I1-07 · Garantir le rejeu des mutations
+- [x] I1-08 · Gérer les profils enfants
+- [x] I1-09 · Exposer les réglages
+- [x] I1-10 · Construire le cadre de navigation
+- [x] I1-11 · Installer la typographie et les contrastes
+- [x] I1-12 · Brancher le panneau Dys et TDAH
+- [x] I1-13 · Intégrer la voix française
+- [x] I1-14 · Recetter le socle
+
+[Recette I1 et limites des contrôles](../tests/manual/accessibility.md) · 15 tests automatisés réussis. Parcours clavier et tactile émulé sous Chromium. Commandes audio testées avec voix simulée et en absence de voix. Son réel et tactile physique à confirmer sur l’appareil cible.
+
+### Détail des tâches
 
 | ID | Travail et références | Fichiers créés ou modifiés | Dépendances | Critère de validation |
 | --- | --- | --- | --- | --- |
@@ -195,4 +216,4 @@ Le suffixe reprend la lettre de la ligne Given/When/Then du document 02. G08-d f
 
 ## Décision de livraison
 
-La recette finale distingue les tests automatisés de la vérification humaine des textes, aides vocales, contrastes et interactions tactiles. Pour chaque anomalie, indiquer l’ID concerné, l’écart et le résultat du nouveau contrôle. Une suite automatisée verte seule ne clôt pas la recette manuelle. Le lancement de l’itération 1 reste soumis au feu vert explicite du porteur.
+La recette finale distingue les tests automatisés de la vérification humaine des textes, aides vocales, contrastes et interactions tactiles. Pour chaque anomalie, indiquer l’ID concerné, l’écart et le résultat du nouveau contrôle. Une suite automatisée verte seule ne clôt pas la recette manuelle. L’itération 2 reste en attente du feu vert du porteur.
