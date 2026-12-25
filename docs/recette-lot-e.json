@@ -1,0 +1,1678 @@
+{
+  "revision": null,
+  "dirty": null,
+  "sha256": "ef4ddaabef1d1c20cbab8ca569b796bccad9da9c24b673046b4b1d88bab77e1b",
+  "node": "v24.24.0",
+  "platform": "linux",
+  "arch": "x64",
+  "chromium": "Chromium 158.0.8127.0",
+  "results": [
+    {
+      "file": "tests/api/attempts.test.js",
+      "line": 5,
+      "name": "I2-09 T02-a/d • erreur, nouvel essai aidé et rejeu après coupure",
+      "ok": true,
+      "number": 1
+    },
+    {
+      "file": "tests/api/attempts.test.js",
+      "line": 28,
+      "name": "I2-10 T02-c G04-b • deux erreurs, correction retrouvée et rang inchangé",
+      "ok": true,
+      "number": 2
+    },
+    {
+      "file": "tests/api/attempts.test.js",
+      "line": 45,
+      "name": "I2-09 T02-b • 8 + 5, réponse 12, passage par 10 et réussite aidée",
+      "ok": true,
+      "number": 3
+    },
+    {
+      "file": "tests/api/attempts.test.js",
+      "line": 66,
+      "name": "F01 F03-a/b • consigne neutre, cible aidée et reprise du texte identique",
+      "ok": true,
+      "number": 4
+    },
+    {
+      "file": "tests/api/attempts.test.js",
+      "line": 95,
+      "name": "F04-a/b • accents en NFC et réécoutes sans essai ni aide",
+      "ok": true,
+      "number": 5
+    },
+    {
+      "file": "tests/api/attempts.test.js",
+      "line": 122,
+      "name": "F03-c G09-b • dépôt, droits, grille unique datée, ancien palier et gains",
+      "ok": true,
+      "number": 6
+    },
+    {
+      "file": "tests/api/dashboard.test.js",
+      "line": 6,
+      "name": "G08-a/b/d G09-a • statut global, filtres, preuves et journal paginé",
+      "ok": true,
+      "number": 7
+    },
+    {
+      "file": "tests/api/dashboard.test.js",
+      "line": 75,
+      "name": "G03-c G08-c • variantes insuffisantes, révision sans pénalité et durée hors pause",
+      "ok": true,
+      "number": 8
+    },
+    {
+      "file": "tests/api/dashboard.test.js",
+      "line": 113,
+      "name": "G08 • dates civiles de Paris",
+      "ok": true,
+      "number": 9
+    },
+    {
+      "file": "tests/api/dashboard.test.js",
+      "line": 117,
+      "name": "T03-b G07 • une nouvelle correction ne change pas la preuve consultée",
+      "ok": true,
+      "number": 10
+    },
+    {
+      "file": "tests/api/exercises.test.js",
+      "line": 5,
+      "name": "I2-03 • catalogue privé, une seule présentation et deux lectures identiques",
+      "ok": true,
+      "number": 11
+    },
+    {
+      "file": "tests/api/exercises.test.js",
+      "line": 24,
+      "name": "I2-03 • catalogue vide sans séance résiduelle",
+      "ok": true,
+      "number": 12
+    },
+    {
+      "file": "tests/api/exercises.test.js",
+      "line": 31,
+      "name": "I3-23 • terminer les 22 défis via HTTP et vérifier les gains",
+      "ok": true,
+      "number": 13
+    },
+    {
+      "file": "tests/api/exercises.test.js",
+      "line": 44,
+      "name": "G02-a/b G04-a • chaque monde ouvre sa première mission et une correction suffit pour avancer",
+      "ok": true,
+      "number": 14
+    },
+    {
+      "file": "tests/api/exercises.test.js",
+      "line": 83,
+      "name": "T01-c G02 • reporter F04 sans gain ni saut des autres missions",
+      "ok": true,
+      "number": 15
+    },
+    {
+      "file": "tests/api/exercises.test.js",
+      "line": 122,
+      "name": "G03-a • trois variantes de comparaison font avancer cet objectif seul",
+      "ok": true,
+      "number": 16
+    },
+    {
+      "file": "tests/api/profiles.test.js",
+      "line": 5,
+      "name": "I1-06 G07 • origine, jeton, cookie et révocation",
+      "ok": true,
+      "number": 17
+    },
+    {
+      "file": "tests/api/profiles.test.js",
+      "line": 34,
+      "name": "I1-06 • cinq échecs, temporisation et expiration adulte",
+      "ok": true,
+      "number": 18
+    },
+    {
+      "file": "tests/api/profiles.test.js",
+      "line": 48,
+      "name": "I1-08 G01/G07 • homonymes, rôles, changement de profil",
+      "ok": true,
+      "number": 19
+    },
+    {
+      "file": "tests/api/profiles.test.js",
+      "line": 93,
+      "name": "I1-07/08 • contrôle du périmètre avant la restitution du reçu",
+      "ok": true,
+      "number": 20
+    },
+    {
+      "file": "tests/api/profiles.test.js",
+      "line": 108,
+      "name": "G07-a/b • enseignant restreint, code erroné et ancien jeton",
+      "ok": true,
+      "number": 21
+    },
+    {
+      "file": "tests/api/rewards.test.js",
+      "line": 5,
+      "name": "I2-13 G05-a • acquisition sur deux séances, badge daté et non dupliqué",
+      "ok": true,
+      "number": 22
+    },
+    {
+      "file": "tests/api/rewards.test.js",
+      "line": 28,
+      "name": "G06-a/b • achats simultanés, rejeu, équipement et solde insuffisant",
+      "ok": true,
+      "number": 23
+    },
+    {
+      "file": "tests/api/rewards.test.js",
+      "line": 57,
+      "name": "I5-04 • deux accessoires différents en concurrence pour les mêmes pièces",
+      "ok": true,
+      "number": 24
+    },
+    {
+      "file": "tests/api/sessions.test.js",
+      "line": 5,
+      "name": "I2-03/04 • bornes, conflit, pause, reprise et abandon",
+      "ok": true,
+      "number": 25
+    },
+    {
+      "file": "tests/api/sessions.test.js",
+      "line": 34,
+      "name": "I2-14 G10-b/c • accord, choix volontaire, pause, temps partiel et retrait adulte",
+      "ok": true,
+      "number": 26
+    },
+    {
+      "file": "tests/api/sessions.test.js",
+      "line": 67,
+      "name": "I2-15 • 5 et 8 questions, QCM, rangement, saisie, clôtures rejouées",
+      "ok": true,
+      "number": 27
+    },
+    {
+      "file": "tests/api/sessions.test.js",
+      "line": 83,
+      "name": "I2-08 T01-b • une erreur au rang 3 sur 6 ne déclenche pas la clôture après 5 minutes",
+      "ok": true,
+      "number": 28
+    },
+    {
+      "file": "tests/api/settings.test.js",
+      "line": 6,
+      "name": "I1-09 G01/G10 • réglages persistants et limites de rôle",
+      "ok": true,
+      "number": 29
+    },
+    {
+      "file": "tests/api/settings.test.js",
+      "line": 47,
+      "name": "I2-14 • le retrait de la Fluence en pause conserve le défi et ses étoiles",
+      "ok": true,
+      "number": 30
+    },
+    {
+      "file": "tests/api/static.test.js",
+      "line": 4,
+      "name": "I1-04 • seule la racine publique est servie",
+      "ok": true,
+      "number": 31
+    },
+    {
+      "file": "tests/api/static.test.js",
+      "line": 28,
+      "name": "I1-04 • contrats du transport JSON",
+      "ok": true,
+      "number": 32
+    },
+    {
+      "file": "tests/api/static.test.js",
+      "line": 41,
+      "name": "I1-11 • contrastes des textes sur les fonds réellement déclarés",
+      "ok": true,
+      "number": 33
+    },
+    {
+      "file": "tests/contracts/bank.test.js",
+      "line": 25,
+      "name": "I4-01 • métadonnées, portée CP, variantes et couverture",
+      "ok": true,
+      "number": 34
+    },
+    {
+      "file": "tests/contracts/bank.test.js",
+      "line": 51,
+      "name": "F01-a/b F02-a/b/c/d • unités graphiques, récits, information et consignes",
+      "ok": true,
+      "number": 35
+    },
+    {
+      "file": "tests/contracts/bank.test.js",
+      "line": 59,
+      "name": "F04-a/b F05-a/b F06-a/b • accents, sons et graphies",
+      "ok": true,
+      "number": 36
+    },
+    {
+      "file": "tests/contracts/bank.test.js",
+      "line": 74,
+      "name": "F07-a F08-a/b F09-a • groupes, types, formes et six classes",
+      "ok": true,
+      "number": 37
+    },
+    {
+      "file": "tests/contracts/bank.test.js",
+      "line": 96,
+      "name": "F10-a/b F11-a/b/c • accords et 72 formes du premier palier",
+      "ok": true,
+      "number": 38
+    },
+    {
+      "file": "tests/contracts/bank.test.js",
+      "line": 127,
+      "name": "F12-a/b F13-a/b • affixes, relations et inclusion",
+      "ok": true,
+      "number": 39
+    },
+    {
+      "file": "tests/contracts/bank.test.js",
+      "line": 136,
+      "name": "I4-15 • défis de huit questions par objectif corrigé automatiquement",
+      "ok": true,
+      "number": 40
+    },
+    {
+      "file": "tests/contracts/bank.test.js",
+      "line": 148,
+      "name": "F04 • une deuxième séance courte donne accès aux mots suivants",
+      "ok": true,
+      "number": 41
+    },
+    {
+      "file": "tests/contracts/exercise.test.js",
+      "line": 14,
+      "name": "I2-01 T03-a • rejeter une référence absente, une solution absente ou une source arbitraire",
+      "ok": true,
+      "number": 42
+    },
+    {
+      "file": "tests/contracts/exercise.test.js",
+      "line": 30,
+      "name": "I2-01 T03-b • publication v2 sans altération de la présentation v1",
+      "ok": true,
+      "number": 43
+    },
+    {
+      "file": "tests/contracts/exercise.test.js",
+      "line": 60,
+      "name": "I2-02 • trois pilotes et au moins cinq variantes par palier",
+      "ok": true,
+      "number": 44
+    },
+    {
+      "file": "tests/contracts/redaction.test.js",
+      "line": 5,
+      "name": "I2-01 • la projection avant réponse ne livre ni graine ni correction",
+      "ok": true,
+      "number": 45
+    },
+    {
+      "file": "tests/contracts/redaction.test.js",
+      "line": 23,
+      "name": "I4-15 • aucune correction dans les 696 projections françaises",
+      "ok": true,
+      "number": 46
+    },
+    {
+      "file": "tests/helpers/oracle.js",
+      "line": 20,
+      "name": "I3-23 • calculation.tables • 3 × 1 000 graines",
+      "ok": true,
+      "number": 47
+    },
+    {
+      "file": "tests/helpers/oracle.js",
+      "line": 20,
+      "name": "I3-23 • calculation.facts • 3 × 1 000 graines",
+      "ok": true,
+      "number": 48
+    },
+    {
+      "file": "tests/helpers/oracle.js",
+      "line": 20,
+      "name": "I3-23 • calculation.shifts • 3 × 1 000 graines",
+      "ok": true,
+      "number": 49
+    },
+    {
+      "file": "tests/helpers/oracle.js",
+      "line": 20,
+      "name": "I3-23 • calculation.compensate • 3 × 1 000 graines",
+      "ok": true,
+      "number": 50
+    },
+    {
+      "file": "tests/helpers/oracle.js",
+      "line": 20,
+      "name": "I3-23 • calculation.columns • 3 × 1 000 graines",
+      "ok": true,
+      "number": 51
+    },
+    {
+      "file": "tests/helpers/oracle.js",
+      "line": 20,
+      "name": "I3-23 • calculation.rows • 3 × 1 000 graines",
+      "ok": true,
+      "number": 52
+    },
+    {
+      "file": "tests/generators/calculation.test.js",
+      "line": 46,
+      "name": "M09-a/b M10-a/b • égalités uniques et répertoire complet",
+      "ok": true,
+      "number": 53
+    },
+    {
+      "file": "tests/generators/calculation.test.js",
+      "line": 65,
+      "name": "M11-a/b M12-a M13-a/b M14-a • transformations, pose et rotation",
+      "ok": true,
+      "number": 54
+    },
+    {
+      "file": "tests/helpers/oracle.js",
+      "line": 20,
+      "name": "I3-23 • data.read • 3 × 1 000 graines",
+      "ok": true,
+      "number": 55
+    },
+    {
+      "file": "tests/generators/data.test.js",
+      "line": 14,
+      "name": "M22-a/b • intersection et graduation",
+      "ok": true,
+      "number": 56
+    },
+    {
+      "file": "tests/helpers/oracle.js",
+      "line": 20,
+      "name": "I3-23 • fraction.share • 3 × 1 000 graines",
+      "ok": true,
+      "number": 57
+    },
+    {
+      "file": "tests/helpers/oracle.js",
+      "line": 20,
+      "name": "I3-23 • fraction.compare • 3 × 1 000 graines",
+      "ok": true,
+      "number": 58
+    },
+    {
+      "file": "tests/helpers/oracle.js",
+      "line": 20,
+      "name": "I3-23 • fraction.operations • 3 × 1 000 graines",
+      "ok": true,
+      "number": 59
+    },
+    {
+      "file": "tests/generators/fractions.test.js",
+      "line": 26,
+      "name": "M06-a/b M07-a/b M08-a/b • parts de même aire et opérations autorisées",
+      "ok": true,
+      "number": 60
+    },
+    {
+      "file": "tests/generators/fractions.test.js",
+      "line": 47,
+      "name": "M06-a/b M07-a/b • découverte unitaire puis extension progressive",
+      "ok": true,
+      "number": 61
+    },
+    {
+      "file": "tests/helpers/oracle.js",
+      "line": 20,
+      "name": "I3-23 • geometry.shapes • 3 × 1 000 graines",
+      "ok": true,
+      "number": 62
+    },
+    {
+      "file": "tests/helpers/oracle.js",
+      "line": 20,
+      "name": "I3-23 • geometry.robot • 3 × 1 000 graines",
+      "ok": true,
+      "number": 63
+    },
+    {
+      "file": "tests/generators/geometry.test.js",
+      "line": 35,
+      "name": "M20-a/b M21-a • orientations, rotation et limites",
+      "ok": true,
+      "number": 64
+    },
+    {
+      "file": "tests/helpers/oracle.js",
+      "line": 20,
+      "name": "I3-23 • measures.units • 3 × 1 000 graines",
+      "ok": true,
+      "number": 65
+    },
+    {
+      "file": "tests/helpers/oracle.js",
+      "line": 20,
+      "name": "I3-23 • measures.money • 3 × 1 000 graines",
+      "ok": true,
+      "number": 66
+    },
+    {
+      "file": "tests/helpers/oracle.js",
+      "line": 20,
+      "name": "I3-23 • measures.clock • 3 × 1 000 graines",
+      "ok": true,
+      "number": 67
+    },
+    {
+      "file": "tests/generators/measures.test.js",
+      "line": 43,
+      "name": "M17-a/b M18-a/b M19-a/b • mesures entières, caisse et heures",
+      "ok": true,
+      "number": 68
+    },
+    {
+      "file": "tests/helpers/oracle.js",
+      "line": 20,
+      "name": "I3-23 • numbers.count • 3 × 1 000 graines",
+      "ok": true,
+      "number": 69
+    },
+    {
+      "file": "tests/helpers/oracle.js",
+      "line": 20,
+      "name": "I3-23 • numbers.writing • 3 × 1 000 graines",
+      "ok": true,
+      "number": 70
+    },
+    {
+      "file": "tests/helpers/oracle.js",
+      "line": 20,
+      "name": "I3-23 • numbers.compare • 3 × 1 000 graines",
+      "ok": true,
+      "number": 71
+    },
+    {
+      "file": "tests/helpers/oracle.js",
+      "line": 20,
+      "name": "I3-23 • numbers.line • 3 × 1 000 graines",
+      "ok": true,
+      "number": 72
+    },
+    {
+      "file": "tests/helpers/oracle.js",
+      "line": 20,
+      "name": "I3-23 • numbers.rank • 3 × 1 000 graines",
+      "ok": true,
+      "number": 73
+    },
+    {
+      "file": "tests/generators/numbers.test.js",
+      "line": 77,
+      "name": "M01-a/b M02-a/b • échanges, bornes et graphies",
+      "ok": true,
+      "number": 74
+    },
+    {
+      "file": "tests/generators/numbers.test.js",
+      "line": 89,
+      "name": "M03-a/b M04-a M05-a • repères et orientations",
+      "ok": true,
+      "number": 75
+    },
+    {
+      "file": "tests/generators/numbers.test.js",
+      "line": 119,
+      "name": "M01-a/b • centaines en découverte puis 1 000 et échanges",
+      "ok": true,
+      "number": 76
+    },
+    {
+      "file": "tests/helpers/oracle.js",
+      "line": 20,
+      "name": "I3-23 • problems.additive • 3 × 1 000 graines",
+      "ok": true,
+      "number": 77
+    },
+    {
+      "file": "tests/helpers/oracle.js",
+      "line": 20,
+      "name": "I3-23 • problems.groups • 3 × 1 000 graines",
+      "ok": true,
+      "number": 78
+    },
+    {
+      "file": "tests/generators/problems.test.js",
+      "line": 20,
+      "name": "M15-a/b M16-a/b • unités et étapes",
+      "ok": true,
+      "number": 79
+    },
+    {
+      "file": "tests/generators/problems.test.js",
+      "line": 38,
+      "name": "M16-b • un indice, deux étapes, une seule décision SQLite",
+      "ok": true,
+      "number": 80
+    },
+    {
+      "file": "tests/sqlite/migrations.test.js",
+      "line": 8,
+      "name": "I1-02 • refus des migrations modifiées et rollback du DDL interrompu",
+      "ok": true,
+      "number": 81
+    },
+    {
+      "file": "tests/sqlite/restart.test.js",
+      "line": 15,
+      "name": "G01-a G09-a T01-b • réinitialiser deux fois et reprendre sur une autre instance",
+      "ok": true,
+      "number": 82
+    },
+    {
+      "file": "tests/sqlite/restore.test.js",
+      "line": 21,
+      "name": "I5-10 • chemin de production refusé",
+      "ok": true,
+      "number": 83
+    },
+    {
+      "file": "tests/sqlite/restore.test.js",
+      "line": 23,
+      "name": "G01-a G09 I5-09 • WAL, profils homonymes, copie isolée et reprise",
+      "ok": true,
+      "number": 84
+    },
+    {
+      "file": "tests/sqlite/schema.test.js",
+      "line": 4,
+      "name": "I1-02 • schéma sur disque et intégrité",
+      "ok": true,
+      "number": 85
+    },
+    {
+      "file": "tests/sqlite/seed.test.js",
+      "line": 7,
+      "name": "I1-03/05 • catalogue idempotent et premier adulte conservé",
+      "ok": true,
+      "number": 86
+    },
+    {
+      "file": "tests/sqlite/seed.test.js",
+      "line": 27,
+      "name": "I2-02 • mise à niveau du catalogue I1 sans perdre les préférences",
+      "ok": true,
+      "number": 87
+    },
+    {
+      "file": "tests/sqlite/seed.test.js",
+      "line": 46,
+      "name": "I3-23 • conserver les pilotes v1 et publier une seule v2 par palier",
+      "ok": true,
+      "number": 88
+    },
+    {
+      "file": "tests/sqlite/transactions.test.js",
+      "line": 5,
+      "name": "I1-07 • même clé et même intention, une création, conflit sur corps différent",
+      "ok": true,
+      "number": 89
+    },
+    {
+      "file": "tests/sqlite/transactions.test.js",
+      "line": 24,
+      "name": "I1-07 • une panne ne laisse ni reçu ni mutation",
+      "ok": true,
+      "number": 90
+    },
+    {
+      "file": "tests/sqlite/transactions.test.js",
+      "line": 50,
+      "name": "I2-12 • panne avant étoile, aucun résultat ni reçu partiel",
+      "ok": true,
+      "number": 91
+    },
+    {
+      "file": "tests/sqlite/transactions.test.js",
+      "line": 84,
+      "name": "I5-04 • panne après débit avant reçu, aucun changement",
+      "ok": true,
+      "number": 92
+    },
+    {
+      "file": "tests/unit/accessibility.test.js",
+      "line": 50,
+      "name": "T01-a/c • refus sans voix locale, écoute sans activation du bilan et des missions",
+      "ok": true,
+      "number": 93
+    },
+    {
+      "file": "tests/unit/accessibility.test.js",
+      "line": 93,
+      "name": "T01-d • deux polices locales dans les deux sens et taille de profil",
+      "ok": true,
+      "number": 94
+    },
+    {
+      "file": "tests/unit/adaptation.test.js",
+      "line": 13,
+      "name": "I2-11 G03-a/b G08 • quatre statuts, reprise, répétitions et bornes",
+      "ok": true,
+      "number": 95
+    },
+    {
+      "file": "tests/unit/grading.test.js",
+      "line": 13,
+      "name": "I2-06 • deux occurrences interchangeables, identifiant répété refusé",
+      "ok": true,
+      "number": 96
+    },
+    {
+      "file": "tests/unit/grading.test.js",
+      "line": 19,
+      "name": "I2-05 • deux choix sans ordre imposé",
+      "ok": true,
+      "number": 97
+    },
+    {
+      "file": "tests/unit/grading.test.js",
+      "line": 25,
+      "name": "I2-07 • accents, NFC et différences entre saisie invalide et erreur",
+      "ok": true,
+      "number": 98
+    },
+    {
+      "file": "tests/unit/grading.test.js",
+      "line": 32,
+      "name": "M13-a/b M15-b • distinguer placement, calcul et unité",
+      "ok": true,
+      "number": 99
+    },
+    {
+      "file": "tests/unit/grading.test.js",
+      "line": 56,
+      "name": "M18-b • toute composition de la même valeur et centimes entiers",
+      "ok": true,
+      "number": 100
+    },
+    {
+      "file": "tests/unit/grading.test.js",
+      "line": 63,
+      "name": "F10-b • accord du groupe nominal distinct du verbe",
+      "ok": true,
+      "number": 101
+    },
+    {
+      "file": "tests/unit/rewards.test.js",
+      "line": 6,
+      "name": "I2-12 • aucun gain hors séance complète",
+      "ok": true,
+      "number": 102
+    },
+    {
+      "file": "tests/unit/settings.test.js",
+      "line": 4,
+      "name": "I1-09 C02 • bornes et champs autorisés",
+      "ok": true,
+      "number": 103
+    },
+    {
+      "file": "tests/unit/settings.test.js",
+      "line": 20,
+      "name": "I1-13 T01-a/c • voix fr-FR locale, arrêt et absence de voix",
+      "ok": true,
+      "number": 104
+    },
+    {
+      "file": "tests/e2e/browser.mjs",
+      "line": 104,
+      "name": "T01-c G02-b • sans voix, reporter F04, terminer F05 et ouvrir F06",
+      "ok": true,
+      "number": 105
+    },
+    {
+      "file": "tests/e2e/browser.mjs",
+      "line": 141,
+      "name": "F04-a/b T01-c • voix tardive, réécoute, correction et reprise après rechargement",
+      "ok": true,
+      "number": 106
+    },
+    {
+      "file": "tests/e2e/browser.mjs",
+      "line": 184,
+      "name": "G02-a T01-d • mission verrouillée, guidage, agrandissement et pause",
+      "ok": true,
+      "number": 107
+    },
+    {
+      "file": "tests/e2e/browser.mjs",
+      "line": 220,
+      "name": "T01-a G10-a • écoute sans validation au rang 3 sur 6 puis bilan protégé",
+      "ok": true,
+      "number": 108
+    },
+    {
+      "file": "tests/e2e/browser.mjs",
+      "line": 276,
+      "name": "G07-b • verrouiller pendant le retour au carnet ne relance pas les récompenses",
+      "ok": true,
+      "number": 109
+    },
+    {
+      "file": "tests/e2e/browser.mjs",
+      "line": 311,
+      "name": "T01-d • projections à 320 px",
+      "ok": true,
+      "number": 110
+    },
+    {
+      "file": "tests/e2e/browser.mjs",
+      "line": 311,
+      "name": "T01-d • projections à 390 px",
+      "ok": true,
+      "number": 111
+    },
+    {
+      "file": "tests/e2e/browser.mjs",
+      "line": 311,
+      "name": "T01-d • projections à 768 px",
+      "ok": true,
+      "number": 112
+    },
+    {
+      "file": "tests/e2e/browser.mjs",
+      "line": 311,
+      "name": "T01-d • projections à 1280 px",
+      "ok": true,
+      "number": 113
+    }
+  ],
+  "screens": [
+    {
+      "width": 320,
+      "family": "Lexend",
+      "minSize": 32,
+      "minLeading": 1.6,
+      "audio": 1224
+    },
+    {
+      "width": 390,
+      "family": "Atkinson",
+      "minSize": 24,
+      "minLeading": 1.6,
+      "audio": 1224
+    },
+    {
+      "width": 768,
+      "family": "Atkinson",
+      "minSize": 18,
+      "minLeading": 1.6,
+      "audio": 1224
+    },
+    {
+      "width": 1280,
+      "family": "Lexend",
+      "minSize": 20,
+      "minLeading": 1.6,
+      "audio": 1224
+    }
+  ],
+  "cases": {
+    "T01-a": {
+      "criterion": "Le nom est prononcé sans validation ni changement de rang.",
+      "tests": [
+        93,
+        104,
+        108
+      ],
+      "task": "I2-15",
+      "manual": "Appareil requis"
+    },
+    "T01-b": {
+      "criterion": "La progression et l’écran validé sont conservés sans pénalité.",
+      "tests": [
+        28,
+        82
+      ],
+      "task": "I2-15",
+      "manual": "Suite"
+    },
+    "T01-c": {
+      "criterion": "Prévenir l’adulte, proposer une activité disponible et ne compter aucune erreur. Aucun envoi distant.",
+      "tests": [
+        15,
+        93,
+        104,
+        105,
+        106
+      ],
+      "task": "I2-15",
+      "manual": "Appareil requis"
+    },
+    "T01-d": {
+      "criterion": "La ligne reste identifiable, les commandes accessibles et les minima typographiques respectés.",
+      "tests": [
+        94,
+        107,
+        110,
+        111,
+        112,
+        113
+      ],
+      "task": "I2-15",
+      "manual": "Appareil requis"
+    },
+    "T02-a": {
+      "criterion": "Inviter à écrire un nombre sans avancer ni compter d’essai.",
+      "tests": [
+        1
+      ],
+      "task": "I2-15",
+      "manual": "Suite"
+    },
+    "T02-b": {
+      "criterion": "Afficher une réussite aidée, une seule question terminée et deux essais.",
+      "tests": [
+        3
+      ],
+      "task": "I2-15",
+      "manual": "Suite"
+    },
+    "T02-c": {
+      "criterion": "Montrer une démarche simple, enregistrer une seule activité à revoir et ne retirer aucune récompense.",
+      "tests": [
+        2
+      ],
+      "task": "I2-15",
+      "manual": "Suite"
+    },
+    "T02-d": {
+      "criterion": "Un seul résultat, un seul avancement et aucun gain supplémentaire.",
+      "tests": [
+        1
+      ],
+      "task": "I2-15",
+      "manual": "Suite"
+    },
+    "T03-a": {
+      "criterion": "L’item reste indisponible et le motif est communiqué au relecteur.",
+      "tests": [
+        42
+      ],
+      "task": "I2-01",
+      "manual": "Suite"
+    },
+    "T03-b": {
+      "criterion": "Il retrouve l’énoncé et les critères de la version jouée.",
+      "tests": [
+        10,
+        43
+      ],
+      "task": "I2-01",
+      "manual": "Suite"
+    },
+    "M01-a": {
+      "criterion": "3 centaines, 3 dizaines, 4 unités et 334 sont reconnus.",
+      "tests": [
+        74,
+        76
+      ],
+      "task": "I3-01",
+      "manual": "Suite"
+    },
+    "M01-b": {
+      "criterion": "Valider la borne et exclure toute collection supérieure.",
+      "tests": [
+        74,
+        76
+      ],
+      "task": "I3-01",
+      "manual": "Suite"
+    },
+    "M02-a": {
+      "criterion": "Valider et expliquer le zéro des dizaines.",
+      "tests": [
+        74
+      ],
+      "task": "I3-02",
+      "manual": "Suite"
+    },
+    "M02-b": {
+      "criterion": "Reconnaître la forme correcte ainsi que « deux-cent-quatre-vingts ».",
+      "tests": [
+        74
+      ],
+      "task": "I3-02",
+      "manual": "Suite"
+    },
+    "M03-a": {
+      "criterion": "Les signes attendus sont respectivement <, = et >.",
+      "tests": [
+        75
+      ],
+      "task": "I3-03",
+      "manual": "Suite"
+    },
+    "M03-b": {
+      "criterion": "310, 301, 130 est validé. En ordre croissant, attendre 130, 301, 310.",
+      "tests": [
+        75
+      ],
+      "task": "I3-03",
+      "manual": "Suite"
+    },
+    "M04-a": {
+      "criterion": "Accepter la troisième graduation après 200 et expliquer le pas de 10.",
+      "tests": [
+        75
+      ],
+      "task": "I3-04",
+      "manual": "Suite"
+    },
+    "M05-a": {
+      "criterion": "Le centième est sélectionné et la différence entre rang et quantité est expliquée.",
+      "tests": [
+        75
+      ],
+      "task": "I3-05",
+      "manual": "Suite"
+    },
+    "M06-a": {
+      "criterion": "Valider et expliquer le rôle de 3 et de 4.",
+      "tests": [
+        60,
+        61
+      ],
+      "task": "I3-06",
+      "manual": "Suite"
+    },
+    "M06-b": {
+      "criterion": "Valider l’unité. Un dessin en parts inégales ne peut pas servir de partage correct.",
+      "tests": [
+        60,
+        61
+      ],
+      "task": "I3-06",
+      "manual": "Suite"
+    },
+    "M07-a": {
+      "criterion": "Valider en comparant le nombre de cinquièmes.",
+      "tests": [
+        60,
+        61
+      ],
+      "task": "I3-07",
+      "manual": "Suite"
+    },
+    "M07-b": {
+      "criterion": "Montrer que partager davantage réduit chaque part. Exclure 2/3 contre 3/5.",
+      "tests": [
+        60,
+        61
+      ],
+      "task": "I3-07",
+      "manual": "Suite"
+    },
+    "M08-a": {
+      "criterion": "Accepter 5/8 et conserver huit parts.",
+      "tests": [
+        60
+      ],
+      "task": "I3-08",
+      "manual": "Suite"
+    },
+    "M08-b": {
+      "criterion": "Valider 1/5. Refuser à la génération 4/5 + 2/5 et 1/3 − 1/2.",
+      "tests": [
+        60
+      ],
+      "task": "I3-08",
+      "manual": "Suite"
+    },
+    "M09-a": {
+      "criterion": "Valider le calcul direct et la recherche du terme.",
+      "tests": [
+        53
+      ],
+      "task": "I3-09",
+      "manual": "Suite"
+    },
+    "M09-b": {
+      "criterion": "Valider les deux sens. Ne jamais présenter 0 × □ = 0 à réponse unique.",
+      "tests": [
+        53
+      ],
+      "task": "I3-09",
+      "manual": "Suite"
+    },
+    "M10-a": {
+      "criterion": "Les deux résultats sont validés séparément.",
+      "tests": [
+        53
+      ],
+      "task": "I3-10",
+      "manual": "Suite"
+    },
+    "M10-b": {
+      "criterion": "Afficher 25 + 25 + 25 et le lien avec 3 × 25.",
+      "tests": [
+        53
+      ],
+      "task": "I3-10",
+      "manual": "Suite"
+    },
+    "M11-a": {
+      "criterion": "Attendre 314, 264, 564 et 264.",
+      "tests": [
+        54
+      ],
+      "task": "I3-11",
+      "manual": "Suite"
+    },
+    "M11-b": {
+      "criterion": "720 est validé et les 72 dizaines sont représentées.",
+      "tests": [
+        54
+      ],
+      "task": "I3-11",
+      "manual": "Suite"
+    },
+    "M12-a": {
+      "criterion": "Obtenir 55, 65, 75 et 37. Pour +19, l’indice montre 46 + 20 − 1.",
+      "tests": [
+        54
+      ],
+      "task": "I3-12",
+      "manual": "Suite"
+    },
+    "M13-a": {
+      "criterion": "Valider l’alignement et 315. Un résultat juste seul ne valide pas la pose.",
+      "tests": [
+        54,
+        99
+      ],
+      "task": "I3-13",
+      "manual": "Suite"
+    },
+    "M13-b": {
+      "criterion": "Valider la différence et proposer la vérification par addition.",
+      "tests": [
+        54,
+        99
+      ],
+      "task": "I3-13",
+      "manual": "Suite"
+    },
+    "M14-a": {
+      "criterion": "Montrer 3 × 4 = 4 × 3 = 12 sans confondre nombre de rangées et taille d’une rangée.",
+      "tests": [
+        54
+      ],
+      "task": "I3-14",
+      "manual": "Suite"
+    },
+    "M15-a": {
+      "criterion": "Valider 11 perles bleues et vérifier 7 + 11 = 18.",
+      "tests": [
+        79
+      ],
+      "task": "I3-15",
+      "manual": "Suite"
+    },
+    "M15-b": {
+      "criterion": "Attendre 15 cartes à la fin et un seul résultat de problème.",
+      "tests": [
+        79,
+        99
+      ],
+      "task": "I3-15",
+      "manual": "Suite"
+    },
+    "M16-a": {
+      "criterion": "Accepter 6 billes par sachet. Avec 6 billes par sachet, attendre 4 sachets.",
+      "tests": [
+        79
+      ],
+      "task": "I3-16",
+      "manual": "Suite"
+    },
+    "M16-b": {
+      "criterion": "Montrer 3 groupes et 2 unités, valider la solution aidée et conserver le détail 18 + 2.",
+      "tests": [
+        79,
+        80
+      ],
+      "task": "I3-16",
+      "manual": "Suite"
+    },
+    "M17-a": {
+      "criterion": "Valider 125 cm puis 1 000 m.",
+      "tests": [
+        68
+      ],
+      "task": "I3-17",
+      "manual": "Suite"
+    },
+    "M17-b": {
+      "criterion": "Confirmer 1 kg avec l’équivalence en grammes.",
+      "tests": [
+        68
+      ],
+      "task": "I3-17",
+      "manual": "Suite"
+    },
+    "M18-a": {
+      "criterion": "Accepter 205 centimes équivalents quand le format est libre. Distinguer 2,50 €.",
+      "tests": [
+        68
+      ],
+      "task": "I3-18",
+      "manual": "Suite"
+    },
+    "M18-b": {
+      "criterion": "Accepter toute composition disponible totalisant 1,30 €.",
+      "tests": [
+        68,
+        100
+      ],
+      "task": "I3-18",
+      "manual": "Suite"
+    },
+    "M19-a": {
+      "criterion": "Valider. Le même cadran le matin vaut 2 h 15.",
+      "tests": [
+        68
+      ],
+      "task": "I3-19",
+      "manual": "Suite"
+    },
+    "M19-b": {
+      "criterion": "Valider 1 h 45 et montrer les passages par 10 h et 11 h.",
+      "tests": [
+        68
+      ],
+      "task": "I3-19",
+      "manual": "Suite"
+    },
+    "M20-a": {
+      "criterion": "Accepter carré et triangle rectangle, indépendamment de la rotation.",
+      "tests": [
+        64
+      ],
+      "task": "I3-20",
+      "manual": "Suite"
+    },
+    "M20-b": {
+      "criterion": "Attendre boule, cube et pavé droit. Ne pas classer la balle comme cercle.",
+      "tests": [
+        64
+      ],
+      "task": "I3-20",
+      "manual": "Suite"
+    },
+    "M21-a": {
+      "criterion": "Le robot termine en C2. Une sortie de grille est signalée sans déplacement impossible.",
+      "tests": [
+        64
+      ],
+      "task": "I3-21",
+      "manual": "Suite"
+    },
+    "M22-a": {
+      "criterion": "Valider 7 chats dans la classe de CE1.",
+      "tests": [
+        56
+      ],
+      "task": "I3-22",
+      "manual": "Suite"
+    },
+    "M22-b": {
+      "criterion": "Valider 8 votes et expliquer l’échelle.",
+      "tests": [
+        56
+      ],
+      "task": "I3-22",
+      "manual": "Suite"
+    },
+    "F01-a": {
+      "criterion": "Le groupe « eau » est validé ensemble et prononcé dans le mot.",
+      "tests": [
+        35
+      ],
+      "task": "I4-02",
+      "manual": "Suite"
+    },
+    "F01-b": {
+      "criterion": "Valider « ent » et faire écouter « jouent » sans prononcer la terminaison séparément.",
+      "tests": [
+        35
+      ],
+      "task": "I4-02",
+      "manual": "Suite"
+    },
+    "F02-a": {
+      "criterion": "Valider Lina et permettre de montrer son nom.",
+      "tests": [
+        35
+      ],
+      "task": "I4-03",
+      "manual": "Suite"
+    },
+    "F02-b": {
+      "criterion": "Accepter la pluie et relier la réponse au parapluie mouillé, en précisant que le texte le suggère.",
+      "tests": [
+        35
+      ],
+      "task": "I4-03",
+      "manual": "Suite"
+    },
+    "F02-c": {
+      "criterion": "Valider « la nuit » et montrer la seconde phrase.",
+      "tests": [
+        35
+      ],
+      "task": "I4-03",
+      "manual": "Suite"
+    },
+    "F02-d": {
+      "criterion": "Valider « Plie la feuille ».",
+      "tests": [
+        35
+      ],
+      "task": "I4-03",
+      "manual": "Suite"
+    },
+    "F03-a": {
+      "criterion": "La réussite peut rester autonome.",
+      "tests": [
+        4
+      ],
+      "task": "I4-04",
+      "manual": "Appareil requis"
+    },
+    "F03-b": {
+      "criterion": "Inscrire compréhension avec audio. Ne valider ni décodage autonome ni fluence orale.",
+      "tests": [
+        4
+      ],
+      "task": "I4-04",
+      "manual": "Appareil requis"
+    },
+    "F03-c": {
+      "criterion": "Conserver l’observation datée sans enregistrer la voix. Le repère de 70 mots par minute ne suffit pas à valider la compréhension.",
+      "tests": [
+        6
+      ],
+      "task": "I4-04",
+      "manual": "Suite"
+    },
+    "F04-a": {
+      "criterion": "Signaler l’accent à vérifier, permettre un second essai puis montrer « école ».",
+      "tests": [
+        5,
+        36,
+        106
+      ],
+      "task": "I4-05",
+      "manual": "Appareil requis"
+    },
+    "F04-b": {
+      "criterion": "Valider sans pénaliser les réécoutes.",
+      "tests": [
+        5,
+        36,
+        106
+      ],
+      "task": "I4-05",
+      "manual": "Appareil requis"
+    },
+    "F05-a": {
+      "criterion": "Distinguer le c de car de celui de citron, rapprocher ç du c de citron et distinguer les deux sons de g.",
+      "tests": [
+        36
+      ],
+      "task": "I4-06",
+      "manual": "Suite"
+    },
+    "F05-b": {
+      "criterion": "Valider les deux associations et attirer l’attention sur ss et s entre voyelles.",
+      "tests": [
+        36
+      ],
+      "task": "I4-06",
+      "manual": "Suite"
+    },
+    "F06-a": {
+      "criterion": "Valider emmener, jambe et lampe. Ne jamais corriger « bonbon » en « bombon ».",
+      "tests": [
+        36
+      ],
+      "task": "I4-07",
+      "manual": "Suite"
+    },
+    "F06-b": {
+      "criterion": "Montrer la consonne entendue dans « petite » et muette à la fin de « petit ».",
+      "tests": [
+        36
+      ],
+      "task": "I4-07",
+      "manual": "Suite"
+    },
+    "F07-a": {
+      "criterion": "Valider « Le petit chat », « regarde » et « la lune » dans leurs rôles respectifs.",
+      "tests": [
+        37
+      ],
+      "task": "I4-08",
+      "manual": "Suite"
+    },
+    "F08-a": {
+      "criterion": "Valider respectivement déclaratif, interrogatif et impératif.",
+      "tests": [
+        37
+      ],
+      "task": "I4-09",
+      "manual": "Suite"
+    },
+    "F08-b": {
+      "criterion": "Accepter impératif, négative et exclamative. Le point d’exclamation ne crée pas un quatrième type.",
+      "tests": [
+        37
+      ],
+      "task": "I4-09",
+      "manual": "Suite"
+    },
+    "F09-a": {
+      "criterion": "Attendre nom propre, verbe, déterminant, adjectif, nom commun et pronom personnel sujet.",
+      "tests": [
+        37
+      ],
+      "task": "I4-10",
+      "manual": "Suite"
+    },
+    "F10-a": {
+      "criterion": "Valider « les petites voisines » et identifier les marques correspondantes.",
+      "tests": [
+        38
+      ],
+      "task": "I4-11",
+      "manual": "Suite"
+    },
+    "F10-b": {
+      "criterion": "Attendre « Les chattes jouent. ». Une réponse « Les chattes joue » conserve la réussite du groupe nominal et cible l’accord verbal à reprendre.",
+      "tests": [
+        38,
+        101
+      ],
+      "task": "I4-11",
+      "manual": "Suite"
+    },
+    "F11-a": {
+      "criterion": "Accepter « suis, étais, serai, ai été » et « ai, avais, aurai, ai eu » avec les élisions adaptées dans les phrases.",
+      "tests": [
+        38
+      ],
+      "task": "I4-12",
+      "manual": "Suite"
+    },
+    "F11-b": {
+      "criterion": "Accepter « jouons, jouions, jouerons, avons joué ». Refuser le participe seul au passé composé.",
+      "tests": [
+        38
+      ],
+      "task": "I4-12",
+      "manual": "Suite"
+    },
+    "F11-c": {
+      "criterion": "Pour chaque famille et chacun des quatre temps, les six personnes sont représentées ou la lacune est signalée avant diffusion.",
+      "tests": [
+        38
+      ],
+      "task": "I4-12",
+      "manual": "Suite"
+    },
+    "F12-a": {
+      "criterion": "Valider « farine » et comparer le sens des deux préfixes.",
+      "tests": [
+        39
+      ],
+      "task": "I4-13",
+      "manual": "Suite"
+    },
+    "F12-b": {
+      "criterion": "Montrer le sens de petite maison apporté par le suffixe.",
+      "tests": [
+        39
+      ],
+      "task": "I4-13",
+      "manual": "Suite"
+    },
+    "F13-a": {
+      "criterion": "Accepter « véloce » et « lent » dans ce contexte.",
+      "tests": [
+        39
+      ],
+      "task": "I4-14",
+      "manual": "Suite"
+    },
+    "F13-b": {
+      "criterion": "Valider animal, chien, caniche et expliquer le lien d’inclusion.",
+      "tests": [
+        39
+      ],
+      "task": "I4-14",
+      "manual": "Suite"
+    },
+    "G01-a": {
+      "criterion": "Seul le profil sélectionné retrouve mes choix, même après redémarrage du serveur local.",
+      "tests": [
+        82,
+        84
+      ],
+      "task": "I5-02",
+      "manual": "Suite"
+    },
+    "G02-a": {
+      "criterion": "Le premier défi est ouvert et son objectif annoncé. Le premier défi de Maths reste accessible.",
+      "tests": [
+        14,
+        107
+      ],
+      "task": "I5-01",
+      "manual": "Navigateur"
+    },
+    "G02-b": {
+      "criterion": "L’étape suivante est disponible, une révision est proposée et les étapes ouvertes restent accessibles.",
+      "tests": [
+        14,
+        105
+      ],
+      "task": "I5-01",
+      "manual": "Navigateur"
+    },
+    "G03-a": {
+      "criterion": "Proposer le palier 2 en comparaison uniquement. Mon niveau en dictée ne change pas.",
+      "tests": [
+        16,
+        95
+      ],
+      "task": "I2-11",
+      "manual": "Suite"
+    },
+    "G03-b": {
+      "criterion": "Proposer une variante guidée du palier 1, conserver les résultats et les badges.",
+      "tests": [
+        95
+      ],
+      "task": "I2-11",
+      "manual": "Suite"
+    },
+    "G03-c": {
+      "criterion": "Ne retenir qu’une preuve et signaler au tableau adulte le manque de variantes.",
+      "tests": [
+        8
+      ],
+      "task": "I2-11",
+      "manual": "Suite"
+    },
+    "G04-a": {
+      "criterion": "Cinq étoiles et cinq pièces sont comptabilisées une seule fois.",
+      "tests": [
+        14
+      ],
+      "task": "I2-12",
+      "manual": "Suite"
+    },
+    "G04-b": {
+      "criterion": "Une seule étoile, sans retrait de pièce.",
+      "tests": [
+        2
+      ],
+      "task": "I2-12",
+      "manual": "Suite"
+    },
+    "G05-a": {
+      "criterion": "Aucun doublon. Le badge initial et sa date restent visibles.",
+      "tests": [
+        22
+      ],
+      "task": "I5-03",
+      "manual": "Suite"
+    },
+    "G06-a": {
+      "criterion": "Un chapeau disponible, 2 pièces restantes et possibilité de l’équiper sans payer à nouveau.",
+      "tests": [
+        23
+      ],
+      "task": "I5-05",
+      "manual": "Suite"
+    },
+    "G06-b": {
+      "criterion": "Solde et collection inchangés. Expliquer simplement combien de pièces manquent.",
+      "tests": [
+        23
+      ],
+      "task": "I5-05",
+      "manual": "Suite"
+    },
+    "G07-a": {
+      "criterion": "Aucune donnée adulte ni commande de réglage n’est accessible.",
+      "tests": [
+        21
+      ],
+      "task": "I5-08",
+      "manual": "Suite"
+    },
+    "G07-b": {
+      "criterion": "Seul le profil associé est accessible. Après retour au jeu, revenir à l’écran précédent exige de nouveau le code.",
+      "tests": [
+        21,
+        109
+      ],
+      "task": "I5-08",
+      "manual": "Navigateur"
+    },
+    "G08-a": {
+      "criterion": "Afficher « Non évalué » et proposer un premier exercice, sans afficher 0 % d’échec.",
+      "tests": [
+        7
+      ],
+      "task": "I5-06",
+      "manual": "Suite"
+    },
+    "G08-b": {
+      "criterion": "Afficher « Acquis dans l’application » et les preuves datées. Un filtre limité à hier ne recalcule pas le statut courant.",
+      "tests": [
+        7
+      ],
+      "task": "I5-06",
+      "manual": "Suite"
+    },
+    "G08-c": {
+      "criterion": "Afficher « À retravailler » et proposer une reprise ciblée, sans pénalité liée au délai.",
+      "tests": [
+        8
+      ],
+      "task": "I5-06",
+      "manual": "Suite"
+    },
+    "G09-a": {
+      "criterion": "Retrouver sa version, ses essais et le motif du résultat sans modifier le suivi.",
+      "tests": [
+        7,
+        82
+      ],
+      "task": "I5-07",
+      "manual": "Suite"
+    },
+    "G09-b": {
+      "criterion": "Une seule observation datée est ajoutée. Le bilan est actualisé si elle est éligible.",
+      "tests": [
+        6
+      ],
+      "task": "I5-07",
+      "manual": "Suite"
+    },
+    "G10-a": {
+      "criterion": "Zen seul est disponible. La vitesse n’influence ni progression ni récompense.",
+      "tests": [
+        108
+      ],
+      "task": "I5-08",
+      "manual": "Navigateur"
+    },
+    "G10-b": {
+      "criterion": "Le défi reste en Zen.",
+      "tests": [
+        26
+      ],
+      "task": "I5-08",
+      "manual": "Suite"
+    },
+    "G10-c": {
+      "criterion": "Arrêter la mesure, masquer le chronomètre et conserver les réponses. Le relevé partiel reste identifié comme tel.",
+      "tests": [
+        26
+      ],
+      "task": "I5-08",
+      "manual": "Suite"
+    },
+    "G08-d": {
+      "criterion": "afficher « En cours de consolidation », sans délivrer de badge avant une confirmation sur une autre séance.",
+      "tests": [
+        7
+      ],
+      "task": "I5-06",
+      "manual": "Suite"
+    }
+  },
+  "reserve": "AUD-A07",
+  "physicalChecks": [
+    "T01-a",
+    "T01-c",
+    "T01-d",
+    "F03-a",
+    "F03-b",
+    "F04-a",
+    "F04-b"
+  ],
+  "pending": [
+    "AUD-A07",
+    "AUD-S03",
+    "AUD-F04",
+    "AUD-M03"
+  ],
+  "success": true
+}

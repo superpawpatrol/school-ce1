@@ -2,6 +2,8 @@
 
 Application locale de mathématiques et de français pour un enfant de CE1 accompagné par un adulte. Deux mondes, 51 objectifs, des défis de 5 à 8 questions et un bilan par profil. L’interface et les polices sont servies localement. Le serveur Node.js 24 utilise HTTP natif et SQLite via better-sqlite3. Le navigateur exécute des modules JavaScript sans compilation.
 
+[Recette finale du lot E](docs/recette-finale.md) · Essais supervisés possibles. La validation sur appareil reste ouverte.
+
 ## Par où commencer ?
 
 | Votre besoin | Guide |
@@ -111,14 +113,14 @@ Sur [la copie de contrôle](http://127.0.0.1:3100), comparer bilan, soldes, pré
 
 ## Tests et dépannage
 
-Pour la qualification du lot C sur Linux x64, exécuter les commandes suivantes depuis le dépôt après `npm ci`. Les dépendances de test navigateur restent facultatives pour jouer.
+Pour la qualification étendue du lot E sur Linux x64, exécuter les commandes suivantes depuis le dépôt après `npm ci`. Les dépendances de test navigateur restent facultatives pour jouer.
 
 ```bash
 npm ci --prefix tests/e2e
-npm run test:lot-c
+npm run test:lot-e
 ```
 
-Le rapport est généré dans `tests/reports/lot-c.json`. Voir le [protocole](tests/e2e/README.md) et les [preuves des 99 scénarios](tests/manual/lot-c.md). La synthèse simulée et le toucher émulé ne permettent pas de conclure sur l’appareil de l’enfant.
+Le rapport est généré dans `tests/reports/lot-e.json`. La commande `npm run test:lot-c` reste disponible sans les quatre séries de rendus. Voir le [protocole](tests/e2e/README.md) et les [preuves des 99 scénarios](tests/manual/lot-c.md). La synthèse simulée et le toucher émulé ne permettent pas de conclure sur l’appareil de l’enfant.
 
 - `node --test` ou `npm test` utilise des bases temporaires. `node --test tests/sqlite/restore.test.js` contrôle la restauration. Les manipulations navigateur sont documentées séparément dans la [recette](tests/manual/accessibility.md).
 - Si le pilote natif échoue, vérifier Node 24, l’architecture et les outils de compilation, puis réinstaller les dépendances sur la machine cible. Ne pas transférer des modules compilés pour une autre plateforme.
